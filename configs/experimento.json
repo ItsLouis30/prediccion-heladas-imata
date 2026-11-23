@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "station": "IMATA",
+  "source_csv": "data/raw/senamhi_estaciones.csv",
+  "test_start": "2023-01-01",
+  "validation_years": [2019, 2020, 2021, 2022],
+  "minimum_valid_temperature_hours_per_day": 20,
+  "frost_celsius_threshold_inclusive": 0.0,
+  "decision_threshold": 0.5,
+  "seasonal_prior_strength": 20,
+  "tree_max_depth": 4,
+  "tree_min_samples_leaf": 30,
+  "forest_estimators": 200,
+  "forest_min_samples_leaf": 10
+}

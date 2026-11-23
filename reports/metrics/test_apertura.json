@@ -1,0 +1,12 @@
+{
+  "opened_at_peru": "2026-11-23T18:05:42.235590-05:00",
+  "authorization": "Fase 2 autorizada expresamente por el usuario",
+  "test_target_start": "2023-01-01",
+  "test_target_end": "2024-06-30",
+  "n_train": 2715,
+  "config_sha256": "e9ef675742151f170a0ad82e38b90e4864fdcd1324acfd875956506c5b5a39c7",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "model_sha256": "9ef78ae332a20eb7a0507261b77054dc8a2c10a33ed463e8268c41c14b7e086f",
+  "evaluator_sha256": "3b2fbc05ebba5d94c47c1a6feae3ab0a7ed37e9b05c54db51cbee319319f7c5f",
+  "single_use": true
+}

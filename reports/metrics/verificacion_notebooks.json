@@ -1,0 +1,13 @@
+{
+  "verified_pretest_notebooks": [
+    "01_definicion_problema.ipynb",
+    "02_recoleccion_datos.ipynb",
+    "03_preparacion_datos.ipynb",
+    "04_division_cronologica.ipynb",
+    "05_seleccion_entrenamiento.ipynb",
+    "06_validacion_comparacion.ipynb",
+    "08_interpretabilidad_pretest.ipynb"
+  ],
+  "final_test_notebook_executed": false,
+  "method": "sequential code cells in one Python process per notebook; no Jupyter kernel"
+}

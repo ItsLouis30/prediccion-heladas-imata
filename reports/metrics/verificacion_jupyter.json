@@ -1,0 +1,132 @@
+{
+  "kernel": "heladas-imata",
+  "records": [
+    {
+      "pass": "individual_inverso",
+      "notebook": "08_interpretabilidad_pretest.ipynb",
+      "code_cells": 2,
+      "output_blocks": 3,
+      "image_png_outputs": 1,
+      "text_outputs": 3,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "06_validacion_comparacion.ipynb",
+      "code_cells": 2,
+      "output_blocks": 5,
+      "image_png_outputs": 4,
+      "text_outputs": 5,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "05_seleccion_entrenamiento.ipynb",
+      "code_cells": 1,
+      "output_blocks": 2,
+      "image_png_outputs": 0,
+      "text_outputs": 2,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "04_division_cronologica.ipynb",
+      "code_cells": 1,
+      "output_blocks": 1,
+      "image_png_outputs": 0,
+      "text_outputs": 1,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "03_preparacion_datos.ipynb",
+      "code_cells": 2,
+      "output_blocks": 2,
+      "image_png_outputs": 1,
+      "text_outputs": 2,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "02_recoleccion_datos.ipynb",
+      "code_cells": 2,
+      "output_blocks": 4,
+      "image_png_outputs": 3,
+      "text_outputs": 4,
+      "errors": 0
+    },
+    {
+      "pass": "individual_inverso",
+      "notebook": "01_definicion_problema.ipynb",
+      "code_cells": 1,
+      "output_blocks": 1,
+      "image_png_outputs": 0,
+      "text_outputs": 1,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "01_definicion_problema.ipynb",
+      "code_cells": 1,
+      "output_blocks": 1,
+      "image_png_outputs": 0,
+      "text_outputs": 1,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "02_recoleccion_datos.ipynb",
+      "code_cells": 2,
+      "output_blocks": 4,
+      "image_png_outputs": 3,
+      "text_outputs": 4,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "03_preparacion_datos.ipynb",
+      "code_cells": 2,
+      "output_blocks": 2,
+      "image_png_outputs": 1,
+      "text_outputs": 2,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "04_division_cronologica.ipynb",
+      "code_cells": 1,
+      "output_blocks": 1,
+      "image_png_outputs": 0,
+      "text_outputs": 1,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "05_seleccion_entrenamiento.ipynb",
+      "code_cells": 1,
+      "output_blocks": 2,
+      "image_png_outputs": 0,
+      "text_outputs": 2,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "06_validacion_comparacion.ipynb",
+      "code_cells": 2,
+      "output_blocks": 5,
+      "image_png_outputs": 4,
+      "text_outputs": 5,
+      "errors": 0
+    },
+    {
+      "pass": "ordenado",
+      "notebook": "08_interpretabilidad_pretest.ipynb",
+      "code_cells": 2,
+      "output_blocks": 3,
+      "image_png_outputs": 1,
+      "text_outputs": 3,
+      "errors": 0
+    }
+  ],
+  "final_test_notebook_executed": false
+}
