@@ -1,5 +1,7 @@
 # Arquitectura y contratos previstos
 
+> Esta arquitectura fue el plan de fase 1. La implementación FastAPI de fase 3 y sus rutas efectivas se describen en [06_backend_api.md](06_backend_api.md).
+
 ## Separación de responsabilidades
 
 El paquete `src/heladas_imata/` contiene una sola implementación de carga pretest, agregación/atributos, modelos, métricas e interpretación. Los notebooks importan ese paquete y explican las etapas; `scripts/reproducir_validacion.py` ejecuta la validación sin depender de gráficos ni de la ejecución previa de notebooks. `configs/experimento.json` replica la configuración congelada. `reports/` contiene salidas reproducibles. `data/` reserva datos locales ignorados por Git; en `models/` se permiten explícitamente el pipeline definitivo y su JSON, y se ignoran otros modelos. El CSV fuente de esta auditoría permaneció en su directorio original: `IMATA_SOURCE_CSV` permite reutilizarlo sin copiarlo; por defecto se busca en `data/raw/`.
