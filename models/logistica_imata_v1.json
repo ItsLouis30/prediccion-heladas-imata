@@ -1,0 +1,90 @@
+{
+  "model_version": "1.0.0",
+  "model_file": "logistica_imata_v1.joblib",
+  "model_sha256": "9ef78ae332a20eb7a0507261b77054dc8a2c10a33ed463e8268c41c14b7e086f",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "train_source_dates": [
+    "2015-01-01",
+    "2022-12-31"
+  ],
+  "train_target_dates": [
+    "2015-01-02",
+    "2022-12-31"
+  ],
+  "test_target_dates": [
+    "2023-01-01",
+    "2024-06-30"
+  ],
+  "n_train": 2715,
+  "n_test": 545,
+  "features_ordered": [
+    "tmin_t",
+    "tmax_t",
+    "tmean_t",
+    "rh_t",
+    "rain_t",
+    "tmin_lag1",
+    "tmin_lag2",
+    "tmin_lag7",
+    "tmin_mean3",
+    "rh_lag1",
+    "day_sin",
+    "day_cos"
+  ],
+  "feature_units": {
+    "tmin_t": "°C",
+    "tmax_t": "°C",
+    "tmean_t": "°C",
+    "rh_t": "%",
+    "rain_t": "mm/día",
+    "tmin_lag1": "°C",
+    "tmin_lag2": "°C",
+    "tmin_lag7": "°C",
+    "tmin_mean3": "°C",
+    "rh_lag1": "%",
+    "day_sin": "adimensional",
+    "day_cos": "adimensional"
+  },
+  "decision_threshold": 0.5,
+  "eligibility": "fechas consecutivas t y t+1 con >=20 TEMP horarias válidas cada una",
+  "label": "1 si mínima de lecturas TEMP horarias observadas en t+1 <=0 °C",
+  "pipeline_steps": [
+    "imputer",
+    "scale",
+    "model"
+  ],
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "3.0.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0"
+  },
+  "test_metrics_logistica": {
+    "n_train": 2715.0,
+    "n_test": 545.0,
+    "positivos_test": 380.0,
+    "negativos_test": 165.0,
+    "tn": 143.0,
+    "fp": 22.0,
+    "fn": 42.0,
+    "tp": 338.0,
+    "balanced_accuracy": 0.8780701754385964,
+    "recall_helada": 0.8894736842105263,
+    "especificidad_no_helada": 0.8666666666666667,
+    "f1_no_helada": 0.8171428571428572,
+    "f1_helada": 0.9135135135135135,
+    "brier": 0.08556332466573019
+  },
+  "scope": "evaluación retrospectiva en Imata; siguiente FECHA del CSV SENAMHI",
+  "limitations": [
+    "zona horaria del producto no confirmada",
+    "latencia de publicación no confirmada",
+    "mínima horaria observada, no mínima continua",
+    "métricas condicionadas a cobertura >=20 horas en ambos días",
+    "sin inferencia sobre daños agrícolas ni alerta operativa"
+  ],
+  "trained_artifact_saved_at_peru": "2026-11-23T18:05:42.222568-05:00",
+  "test_opened_at_peru": "2026-11-23T18:05:42.235590-05:00"
+}

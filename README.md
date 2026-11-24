@@ -25,7 +25,7 @@ El análisis íntegro de las diez fases y las referencias a páginas está en [d
 - `notebooks/`: recorrido académico por fases; el notebook 07 contiene la ejecución final y sus salidas reales. Conserva `PENDIENTE` en el nombre por trazabilidad histórica.
 - `scripts/`: reproducción de validación, apertura única de test, verificación de métricas guardadas e inferencia histórica.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
-- `data/`: datos locales ignorados por Git; `models/`: pipeline definitivo y metadatos locales ignorados por Git.
+- `data/`: datos locales ignorados por Git; `models/`: el pipeline definitivo y su JSON están permitidos explícitamente en `.gitignore` por su tamaño pequeño, mientras que otros modelos permanecen ignorados.
 - `backend/` y `frontend/`: contratos y planificación en [docs/02_arquitectura.md](docs/02_arquitectura.md); todavía no hay aplicaciones.
 
 ## Instalación y ejecución
@@ -66,4 +66,4 @@ La etiqueta usa el mínimo de **lecturas horarias**, no el mínimo continuo. El 
 
 ## Preparación para GitHub
 
-El código y la documentación están organizados para inicializar Git más adelante. Revisar antes de publicar: licencia/atribución de SENAMHI, ausencia de CSV y modelos locales, ausencia de rutas privadas y coherencia del entorno reproducido. Este proceso **no inicializó Git ni subió archivos**.
+El código y la documentación están organizados para inicializar Git más adelante. Revisar antes de publicar: licencia/atribución de SENAMHI, ausencia del CSV original, inclusión intencional de `logistica_imata_v1.joblib` y su JSON, ausencia de rutas privadas y coherencia del entorno reproducido. Este proceso **no inicializó Git ni subió archivos**.

@@ -21,3 +21,5 @@ models/*
 *.parquet
 !data/README.md
 !models/README.md
+!models/logistica_imata_v1.joblib
+!models/logistica_imata_v1.json

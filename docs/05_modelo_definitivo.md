@@ -38,4 +38,4 @@ El pipeline cargado contiene imputador, escalador y clasificador; cada transform
 
 El backend FastAPI futuro puede consumir una **matriz tabular con nombres y orden exactos**, cargar el `.joblib` una vez y llamar a `predict_features`; también deberá verificar estación IMATA, fecha, cobertura de `t`, versión y procedencia de datos. La cobertura de `t+1` no puede exigirse para inferencia, pues solo se conoce después. El desarrollo de endpoints pertenece a la fase 3 y no se realizó aquí. Mientras no se confirmen zona horaria y latencia de SENAMHI, el ámbito es **retrospectivo**, sin alerta meteorológica oficial ni uso en tiempo real.
 
-El archivo binario está ignorado por Git según `.gitignore`; si se decide distribuirlo después, acompañarlo siempre de metadatos, versiones compatibles y verificación de fuente/licencia. No se guardaron credenciales.
+`.gitignore` permite incluir en Git únicamente este `.joblib` y su JSON de metadatos; otros modelos y el CSV original permanecen ignorados. Al distribuirlo, conservar los metadatos, versiones compatibles y la verificación de fuente/licencia. No se guardaron credenciales.

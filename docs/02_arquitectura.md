@@ -2,7 +2,7 @@
 
 ## Separación de responsabilidades
 
-El paquete `src/heladas_imata/` contiene una sola implementación de carga pretest, agregación/atributos, modelos, métricas e interpretación. Los notebooks importan ese paquete y explican las etapas; `scripts/reproducir_validacion.py` ejecuta la validación sin depender de gráficos ni de la ejecución previa de notebooks. `configs/experimento.json` replica la configuración congelada. `reports/` contiene salidas reproducibles. `data/` y `models/` quedan reservados para artefactos locales ignorados por Git. El CSV fuente de esta auditoría permaneció en su directorio original: `IMATA_SOURCE_CSV` permite reutilizarlo sin copiarlo; por defecto se busca en `data/raw/`.
+El paquete `src/heladas_imata/` contiene una sola implementación de carga pretest, agregación/atributos, modelos, métricas e interpretación. Los notebooks importan ese paquete y explican las etapas; `scripts/reproducir_validacion.py` ejecuta la validación sin depender de gráficos ni de la ejecución previa de notebooks. `configs/experimento.json` replica la configuración congelada. `reports/` contiene salidas reproducibles. `data/` reserva datos locales ignorados por Git; en `models/` se permiten explícitamente el pipeline definitivo y su JSON, y se ignoran otros modelos. El CSV fuente de esta auditoría permaneció en su directorio original: `IMATA_SOURCE_CSV` permite reutilizarlo sin copiarlo; por defecto se busca en `data/raw/`.
 
 El paquete está bajo `src/heladas_imata/` en lugar de usar paquetes globales llamados `data` o `models`, para evitar colisiones de importación. La estructura prevista para backend y frontend está documentada aquí; no se crean archivos vacíos ni servicios prematuros.
 
