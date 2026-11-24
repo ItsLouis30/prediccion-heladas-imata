@@ -8,7 +8,7 @@ Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. **Nombr
 
 ## Estado de las fases
 
-Las **fases 1 y 2 están completadas**: notebooks, validación 2019–2022, entrenamiento definitivo en 2 715 pares y **primera y única evaluación** de 545 pares elegibles con objetivos 2023-01-01 a 2024-06-30. La apertura irreversible está registrada en [test_apertura.json](reports/metrics/test_apertura.json); el evaluador bloquea nuevas corridas. La regresión logística seleccionada antes del test se exportó con metadatos. Backend FastAPI y frontend React/TypeScript siguen planificados, sin implementar. No existe servicio de predicción actual.
+Las **fases 1–3 están completadas**: notebooks, validación 2019–2022, entrenamiento definitivo en 2 715 pares, **primera y única evaluación** de 545 pares elegibles con objetivos 2023-01-01 a 2024-06-30, y API FastAPI retrospectiva. La apertura irreversible está registrada en [test_apertura.json](reports/metrics/test_apertura.json); el evaluador bloquea nuevas corridas. La regresión logística seleccionada antes del test se exportó con metadatos. El frontend React/TypeScript sigue pendiente. La API no es una alerta operativa.
 
 ## Fuente y condiciones de uso
 
@@ -26,7 +26,7 @@ El análisis íntegro de las diez fases y las referencias a páginas está en [d
 - `scripts/`: reproducción de validación, apertura única de test, verificación de métricas guardadas e inferencia histórica.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
 - `data/`: datos locales ignorados por Git; `models/`: el pipeline definitivo y su JSON están permitidos explícitamente en `.gitignore` por su tamaño pequeño, mientras que otros modelos permanecen ignorados.
-- `backend/` y `frontend/`: contratos y planificación en [docs/02_arquitectura.md](docs/02_arquitectura.md); todavía no hay aplicaciones.
+- `backend/`: API FastAPI implementada, documentada en [docs/06_backend_api.md](docs/06_backend_api.md). `frontend/`: React/TypeScript pendiente.
 
 ## Instalación y ejecución
 
@@ -62,7 +62,11 @@ En **545** pares test elegibles (380 positivos, 165 negativos), la logística ob
 
 ## Limitaciones y trabajo futuro
 
-La etiqueta usa el mínimo de **lecturas horarias**, no el mínimo continuo. El corte de ≥20 horas excluye días con mala cobertura; 2016 tiene una interrupción extensa y dos fechas objetivo del test quedaron excluidas. La ficha consultada no confirma zona horaria ni latencia de cada observación. Por ello el horizonte se formula como **siguiente fecha del CSV**, sin capacidad operativa demostrada. No generalizar automáticamente a otras estaciones. En mayo–septiembre del test solo hubo dos casos negativos, lo que limita la lectura de la balanced accuracy estacional. Backend, frontend, monitoreo y ampliación espacial son fases posteriores.
+La etiqueta usa el mínimo de **lecturas horarias**, no el mínimo continuo. El corte de ≥20 horas excluye días con mala cobertura; 2016 tiene una interrupción extensa y dos fechas objetivo del test quedaron excluidas. La ficha consultada no confirma zona horaria ni latencia de cada observación. Por ello el horizonte se formula como **siguiente fecha del CSV**, sin capacidad operativa demostrada. No generalizar automáticamente a otras estaciones. En mayo–septiembre del test solo hubo dos casos negativos, lo que limita la lectura de la balanced accuracy estacional. Frontend, monitoreo y ampliación espacial son fases posteriores.
+
+## Backend retrospectivo
+
+La API carga el `.joblib` existente y sirve inferencias por características o fecha histórica, observaciones reales cuando se configura el CSV, métricas finales guardadas y explicaciones lineales. No reentrena ni reevalúa el test. Para iniciarla desde la raíz: `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload`; OpenAPI: `http://127.0.0.1:8000/docs`. Instalar primero `backend/requirements.txt` y el paquete local (`pip install -e .`). Configurar `IMATA_SOURCE_CSV` para las rutas históricas y `IMATA_CORS_ORIGINS` para React. Instrucciones completas en [backend/README.md](backend/README.md); **10/10 pruebas HTTP** pasaron con datos sintéticos para historia y el modelo real.
 
 ## Preparación para GitHub
 
