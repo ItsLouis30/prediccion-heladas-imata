@@ -8,7 +8,7 @@ API retrospectiva real bajo `/api/v1`. Carga una vez `models/logistica_imata_v1.
 .venv\Scripts\Activate.ps1
 python -m pip install -r backend/requirements.txt
 python -m pip install -e .
-python scripts/descargar_datos.py
+python scripts/data/descargar_datos.py
 $env:IMATA_CORS_ORIGINS='http://localhost:5173'
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
@@ -25,6 +25,6 @@ Las diez pruebas HTTP usan un CSV sintético para historia y el modelo exportado
 
 ## Render
 
-Raíz del servicio: `prediccion_heladas_imata/`. Build: `pip install -r backend/requirements.txt && pip install --no-deps -e .`. Start: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`. Fijar Python 3.12 y `IMATA_CORS_ORIGINS` al origen exacto del frontend. El `.joblib` y JSON pequeños se permiten en Git. Para consultas históricas, ejecutar `python scripts/descargar_datos.py` durante la preparación del servicio o montar `data/raw/senamhi_estaciones.csv` en almacenamiento persistente. Sin el CSV, la API conserva inferencia por 12 características y métricas, pero las rutas históricas responden 503.
+Raíz del servicio: `prediccion_heladas_imata/`. Build: `pip install -r backend/requirements.txt && pip install --no-deps -e .`. Start: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`. Fijar Python 3.12 y `IMATA_CORS_ORIGINS` al origen exacto del frontend. El `.joblib` y JSON pequeños se permiten en Git. Para consultas históricas, ejecutar `python scripts/data/descargar_datos.py` durante la preparación del servicio o montar `data/raw/senamhi_estaciones.csv` en almacenamiento persistente. Sin el CSV, la API conserva inferencia por 12 características y métricas, pero las rutas históricas responden 503.
 
 `IMATA_CORS_ORIGINS` solo admite orígenes HTTP(S) concretos, separados por comas; se rechazan `*` y rutas. La lectura del CSV recorre la fuente en cada consulta histórica: medir latencia bajo la carga real prevista antes de ofrecer la interfaz públicamente. La disponibilidad y el derecho de redistribución del CSV siguen siendo decisiones necesarias para habilitar la historia en Render.

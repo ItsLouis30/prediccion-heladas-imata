@@ -26,10 +26,10 @@ El orquestador no ejecuta `notebooks/07_evaluacion_final_PENDIENTE.ipynb`, no ll
 
 | Etapa | Entrada | Código | Salida principal |
 |---|---|---|---|
-| Adquisición | Repositorio institucional SENAMHI | `scripts/descargar_datos.py` | `data/raw/senamhi_estaciones.csv` y manifiesto |
+| Adquisición | Repositorio institucional SENAMHI | `scripts/data/descargar_datos.py` | `data/raw/senamhi_estaciones.csv` y manifiesto |
 | Preparación | CSV horario | `src/heladas_imata/data.py`, `features.py` | Pares diarios en memoria, 12 X e `y` futura |
-| Validación | Pares con objetivo anterior a 2023 | `scripts/reproducir_validacion.py` | `reports/metrics/validacion_por_fold.csv` y figuras |
-| Entrenamiento reproducido | 2.715 pares 2015–2022 | `scripts/reproducir_modelo.py` | `models/reproduccion/` |
-| Modelo definitivo | Artefacto ya evaluado | `scripts/verificar_final_guardado.py` | Comprobación de hash, contrato y métricas guardadas |
+| Validación | Pares con objetivo anterior a 2023 | `scripts/training/reproducir_validacion.py` | `reports/metrics/validacion_por_fold.csv` y figuras |
+| Entrenamiento reproducido | 2.715 pares 2015–2022 | `scripts/training/reproducir_modelo.py` | `models/reproduccion/` |
+| Modelo definitivo | Artefacto ya evaluado | `scripts/verification/verificar_final_guardado.py` | Comprobación de hash, contrato y métricas guardadas |
 
 El CSV grande y `models/reproduccion/` se ignoran en Git. Pueden reconstruirse con los scripts. El pipeline definitivo pequeño y sus metadatos sí están versionados. La licencia del dataset es Open Data Commons Attribution según la ficha de SENAMHI; la atribución y URLs se guardan en el manifiesto.

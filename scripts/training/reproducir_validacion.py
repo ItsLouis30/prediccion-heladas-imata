@@ -1,6 +1,6 @@
 """Reproduce los cuatro folds y gráficos sin abrir el test.
 
-Desde el repositorio: python scripts/reproducir_validacion.py
+Desde el repositorio: python scripts/training/reproducir_validacion.py
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import platform
 import sys
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT / "src"))
 
 import matplotlib

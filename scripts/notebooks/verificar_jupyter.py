@@ -12,7 +12,7 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-project = Path(__file__).resolve().parents[1]
+project = Path(__file__).resolve().parents[2]
 names = ["01_definicion_problema.ipynb", "02_recoleccion_datos.ipynb",
          "03_preparacion_datos.ipynb", "04_division_cronologica.ipynb",
          "05_seleccion_entrenamiento.ipynb", "06_validacion_comparacion.ipynb",

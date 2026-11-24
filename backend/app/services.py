@@ -30,7 +30,7 @@ def valid_date(value: date):
 def read_hourly(start: date, end: date) -> pd.DataFrame:
     path = source_path()
     if not path.is_file():
-        raise HTTPException(503, detail="CSV histórico SENAMHI no disponible; ejecute scripts/descargar_datos.py")
+        raise HTTPException(503, detail="CSV histórico SENAMHI no disponible; ejecute scripts/data/descargar_datos.py")
     lower, upper = int(start.strftime("%Y%m%d")), int(end.strftime("%Y%m%d"))
     parts = []
     columns = ["ESTACION", "FECHA", "HORA", "TEMP", "HR", "PP"]

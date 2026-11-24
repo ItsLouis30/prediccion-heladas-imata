@@ -1,8 +1,8 @@
 """Descarga y verifica el CSV oficial SENAMHI usado por el proyecto.
 
 Uso desde la raíz:
-    python scripts/descargar_datos.py
-    python scripts/descargar_datos.py --verificar
+    python scripts/data/descargar_datos.py
+    python scripts/data/descargar_datos.py --verificar
 
 La escritura es atómica. Un archivo existente con hash distinto nunca se
 sobrescribe automáticamente.
@@ -17,7 +17,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 DESTINATION = PROJECT / "data" / "raw" / "senamhi_estaciones.csv"
 MANIFEST = PROJECT / "data" / "raw" / "senamhi_estaciones.manifest.json"
 URL = (
