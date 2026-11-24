@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "publisher": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
+  "dataset": "Variables meteorológicas de las estaciones automáticas de intercambio internacional",
+  "catalog_url": "https://www.datosabiertos.gob.pe/dataset/variables-meteorologicas-de-las-estaciones-autom%C3%A1ticas-de-intercambio-internacional-servicio",
+  "download_url": "https://repositorio.senamhi.gob.pe/bitstream/handle/20.500.12542/3635/Variables-meteorologicas-estaciones-autom%C3%A1ticas-intercambio-internacional_2024.csv?sequence=3&isAllowed=y",
+  "license": "Open Data Commons Attribution License (ODC-By), según la ficha del catálogo",
+  "local_file": "data/raw/senamhi_estaciones.csv",
+  "bytes": 50474012,
+  "md5": "4ccb872ae29d0d5da8bea5cdf6751b83",
+  "sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab"
+}

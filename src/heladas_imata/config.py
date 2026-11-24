@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
-WORKSPACE = PROJECT.parent
 FEATURES = ["tmin_t", "tmax_t", "tmean_t", "rh_t", "rain_t",
             "tmin_lag1", "tmin_lag2", "tmin_lag7", "tmin_mean3",
             "rh_lag1", "day_sin", "day_cos"]

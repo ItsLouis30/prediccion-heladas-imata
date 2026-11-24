@@ -28,7 +28,7 @@ nb.cells = [
         "a 2024-06-30. **PDF docente:** fase 7, pp. 8–9. La ejecución de la primera celda "
         "de código crea `reports/metrics/test_apertura.json` antes de leer las etiquetas "
         "reservadas; cualquier ejecución posterior falla. Esta apertura es metodológicamente "
-        "irreversible. El entorno debe tener `IMATA_SOURCE_CSV` o el CSV en `data/raw/`."
+        "irreversible. El CSV debe existir en `data/raw/`; se obtiene con `scripts/descargar_datos.py`."
     ),
     nbf.v4.new_code_cell(
         "from pathlib import Path\nimport subprocess, sys\n"

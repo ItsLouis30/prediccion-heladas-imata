@@ -12,11 +12,11 @@ Las **fases 1–3 están completadas**: notebooks, validación 2019–2022, entr
 
 ## Fuente y condiciones de uso
 
-Fuente: [SENAMHI, variables meteorológicas horarias GBON/RBON](https://www.datosabiertos.gob.pe/dataset/variables-meteorologicas-de-las-estaciones-autom%C3%A1ticas-de-intercambio-internacional-servicio), estación IMATA. El CSV existente se consultó desde la investigación previa mediante `IMATA_SOURCE_CSV`, sin copiarlo ni modificarlo. Por defecto el proyecto busca `data/raw/senamhi_estaciones.csv`; quien clone el repositorio debe obtenerlo desde la fuente oficial o definir `IMATA_SOURCE_CSV` con una ruta propia, **sin cambiar fechas ni parámetros**. No se publica el CSV ni se da por comprobado aquí el permiso de redistribuir esa copia concreta; verificar ficha/licencia y atribución antes de añadir datos a un repositorio público. No hay datos sensibles ni credenciales en este proyecto.
+Fuente: [SENAMHI, variables meteorológicas horarias GBON/RBON](https://www.datosabiertos.gob.pe/dataset/variables-meteorologicas-de-las-estaciones-autom%C3%A1ticas-de-intercambio-internacional-servicio), estación IMATA, licencia Open Data Commons Attribution según la ficha oficial. `scripts/descargar_datos.py` obtiene la versión auditada desde el repositorio institucional, verifica tamaño, MD5 y SHA-256 y la guarda en `data/raw/senamhi_estaciones.csv`. El CSV de 50,47 MB permanece fuera de Git; el código, sus hashes y el procedimiento de descarga sí forman parte del proyecto. No hay datos sensibles ni credenciales.
 
 ## Metodología docente y decisiones locales
 
-El análisis íntegro de las diez fases y las referencias a páginas está en [docs/01_analisis_ciclo_vida_profesora.md](docs/01_analisis_ciclo_vida_profesora.md). La división aleatoria ilustrativa del PDF se adapta a fechas futuras: entrenamiento creciente y cuatro validaciones anuales. El modelo y sus hiperparámetros ya estaban congelados en la investigación previa, por lo que no se hace búsqueda adicional. La definición completa de X, y, elegibilidad y límites está en `docs/` y en los cinco informes previos de `../proyecto_final_heladas_imata/`.
+El análisis íntegro de las diez fases y las referencias a páginas está en [docs/01_analisis_ciclo_vida_profesora.md](docs/01_analisis_ciclo_vida_profesora.md); la copia del PDF docente se conserva en `docs/referencias/`. La división aleatoria ilustrativa del PDF se adapta a fechas futuras mediante entrenamiento creciente y cuatro validaciones anuales. La definición completa de X, y, elegibilidad, parámetros, evaluación y límites está consolidada en `docs/`, `configs/` y `reports/` dentro de esta carpeta.
 
 ## Arquitectura
 
@@ -25,7 +25,7 @@ El análisis íntegro de las diez fases y las referencias a páginas está en [d
 - `notebooks/`: recorrido académico por fases; el notebook 07 contiene la ejecución final y sus salidas reales. Conserva `PENDIENTE` en el nombre por trazabilidad histórica.
 - `scripts/`: reproducción de validación, apertura única de test, verificación de métricas guardadas e inferencia histórica.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
-- `data/`: datos locales ignorados por Git; `models/`: el pipeline definitivo y su JSON están permitidos explícitamente en `.gitignore` por su tamaño pequeño, mientras que otros modelos permanecen ignorados.
+- `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: pipeline definitivo y metadatos versionados; reproducciones locales separadas.
 - `backend/`: API FastAPI implementada, documentada en [docs/06_backend_api.md](docs/06_backend_api.md). `frontend/`: React/TypeScript pendiente.
 
 ## Instalación y ejecución
@@ -38,17 +38,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip install -e .
 python -m ipykernel install --prefix .venv --name heladas-imata --display-name "Python (heladas Imata)"
-# Si ya existe una copia del CSV en el workspace, apuntar a ella sin copiarla:
-$env:IMATA_SOURCE_CSV='../investigacion_datasets_ods13/datos/senamhi_estaciones.csv'
+python scripts/descargar_datos.py
 python -m unittest discover -s tests -v
 python scripts/reproducir_validacion.py
 python scripts/comparar_piloto.py
+python scripts/reproducir_modelo.py
 python scripts/verificar_final_guardado.py
 python scripts/inferir_historico.py --fecha 2022-12-30
 jupyter lab
 ```
 
-El script de comparación requiere los resultados del piloto original en el workspace; la reproducción principal solo requiere el CSV SENAMHI en la ruta configurada. Los notebooks **01 a 06 y 08** siguen siendo recorridos pretest; el **07 ya se ejecutó una vez y no debe repetirse**. Sus resultados y figuras están guardados para lectura. Desde `notebooks/`, la ruta del proyecto se resuelve en la primera celda.
+Para ejecutar toda la reproducción segura con un solo comando después de instalar el entorno: `python scripts/reproducir_pipeline.py`. El detalle de entradas y salidas está en [docs/07_reproducibilidad_autonoma.md](docs/07_reproducibilidad_autonoma.md).
+
+Ningún comando anterior lee otra carpeta del workspace. `comparar_piloto.py` verifica el hash de las 24 filas congeladas contra `configs/integridad.json`. `reproducir_modelo.py` entrena únicamente con 2015–2022, guarda una copia bajo `models/reproduccion/` y comprueba parámetros contra el modelo definitivo; no abre el test. Los notebooks **01 a 06 y 08** son recorridos pretest; el **07 ya se ejecutó una vez y no debe repetirse**. Sus resultados y figuras se conservan para lectura.
 
 Los notebooks usan el kernel `heladas-imata`. El script `scripts/verificar_notebooks.py` comprueba también las celdas pretest sin kernel. Los resultados de la verificación final mediante Jupyter se documentan en `docs/03_verificacion_notebooks.md`.
 
@@ -66,8 +68,8 @@ La etiqueta usa el mínimo de **lecturas horarias**, no el mínimo continuo. El 
 
 ## Backend retrospectivo
 
-La API carga el `.joblib` existente y sirve inferencias por características o fecha histórica, observaciones reales cuando se configura el CSV, métricas finales guardadas y explicaciones lineales. No reentrena ni reevalúa el test. Para iniciarla desde la raíz: `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload`; OpenAPI: `http://127.0.0.1:8000/docs`. Instalar primero `backend/requirements.txt` y el paquete local (`pip install -e .`). Configurar `IMATA_SOURCE_CSV` para las rutas históricas y `IMATA_CORS_ORIGINS` para React. Instrucciones completas en [backend/README.md](backend/README.md); **10/10 pruebas HTTP** pasaron con datos sintéticos para historia y el modelo real.
+La API carga el `.joblib` existente y sirve inferencias por características o fecha histórica, observaciones del CSV local, métricas finales guardadas y explicaciones lineales. No reentrena ni reevalúa el test. Para iniciarla desde la raíz: `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload`; OpenAPI: `http://127.0.0.1:8000/docs`. Instalar primero `backend/requirements.txt`, el paquete local (`pip install -e .`) y descargar los datos. `IMATA_SOURCE_CSV` queda como opción para pruebas, no como dependencia normal. Instrucciones completas en [backend/README.md](backend/README.md); **10/10 pruebas HTTP** pasaron con datos sintéticos y el modelo real.
 
 ## Preparación para GitHub
 
-El código y la documentación están organizados para inicializar Git más adelante. Revisar antes de publicar: licencia/atribución de SENAMHI, ausencia del CSV original, inclusión intencional de `logistica_imata_v1.joblib` y su JSON, ausencia de rutas privadas y coherencia del entorno reproducido. Este proceso **no inicializó Git ni subió archivos**.
+El proyecto puede publicarse sin el CSV: el descargador y los hashes permiten reconstruir `data/raw/`. Deben conservarse la atribución ODC-By de SENAMHI, `logistica_imata_v1.joblib`, su JSON y `configs/integridad.json`. No hay rutas obligatorias hacia otras carpetas ni credenciales. Este proceso no realiza despliegues.
