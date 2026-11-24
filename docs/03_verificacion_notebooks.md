@@ -14,7 +14,7 @@ Fecha: 2026-11-23 (America/Lima). **Alcance:** notebooks 01–06 y 08, validaci�
 
 ## Ejecución real con Jupyter
 
-El [script de verificación](../scripts/verificar_jupyter.py) excluye `07_` mediante una lista explícita. Ejecutó cada notebook permitido con un **kernel nuevo** en dos recorridos: primero en orden inverso para comprobar independencia y luego 01–06, 08 en orden curricular. Guardó las salidas del segundo recorrido en los notebooks originales. [Registro estructurado](../reports/metrics/verificacion_jupyter.json): 14 recorridos, cero errores, todos los bloques de código con `execution_count` asignado.
+El [script de verificación](../scripts/notebooks/verificar_jupyter.py) excluye `07_` mediante una lista explícita. Ejecutó cada notebook permitido con un **kernel nuevo** en dos recorridos: primero en orden inverso para comprobar independencia y luego 01–06, 08 en orden curricular. Guardó las salidas del segundo recorrido en los notebooks originales. [Registro estructurado](../reports/metrics/verificacion_jupyter.json): 14 recorridos, cero errores, todos los bloques de código con `execution_count` asignado.
 
 | Notebook | Individual | Ordenado | Salidas visibles del pase ordenado |
 |---|---|---|---|
@@ -30,7 +30,7 @@ La inspección de gráficos confirmó distribución/faltantes y balance de clase
 
 ## Validación, pruebas y protección del test
 
-- `scripts/comparar_piloto.py` confirmó que las **24 filas** de `reports/metrics/validacion_por_fold.csv` coinciden exactamente con el CSV del piloto, diferencia máxima **0** bajo tolerancia `1e-10`. Logística: balanced accuracy media 0,847681; persistencia 0,788100; Brier logística 0,074005; climatología mensual 0,104201.
+- `scripts/verification/comparar_piloto.py` confirmó que las **24 filas** de `reports/metrics/validacion_por_fold.csv` coinciden exactamente con el CSV del piloto, diferencia máxima **0** bajo tolerancia `1e-10`. Logística: balanced accuracy media 0,847681; persistencia 0,788100; Brier logística 0,074005; climatología mensual 0,104201.
 - `python -m unittest discover -s tests -v` dentro del `.venv` pasó **4/4** pruebas: orden y rezagos de las 12 X, ausencia de futura información en X, exclusión por cobertura y rechazo de fechas del test en la preparación pretest.
 - `07_evaluacion_final_PENDIENTE.ipynb` conserva una sola celda de código que lanza `RuntimeError("TEST FINAL SELLADO...")`. Su `execution_count` es `null` y `outputs` está vacío. El script Jupyter no incluye ese archivo en ninguna secuencia.
 - Los cargadores de fase 1 filtran `FECHA < 2023-01-01` antes de las agregaciones y verifican que toda fecha objetivo sea anterior al test. No se calcularon métricas ni distribuciones del periodo reservado.
@@ -41,4 +41,4 @@ La inspección de gráficos confirmó distribución/faltantes y balance de clase
 
 ## Comprobación en otra computadora
 
-Con Python 3.12 y conexión a internet, seguir `README.md` para crear `.venv`, instalar dependencias y ejecutar `python scripts/descargar_datos.py`. La ruta predeterminada es `data/raw/senamhi_estaciones.csv`; no se necesita otra carpeta del workspace. Abrir JupyterLab con `.venv/Scripts/python.exe -m jupyter lab`, seleccionar **Python (heladas Imata)** y ejecutar 01–06 y 08. El notebook 07 conserva la evidencia de la evaluación única ya realizada y no debe repetirse. `scripts/verificar_jupyter.py` automatiza la verificación permitida si el entorno admite conexiones locales del kernel.
+Con Python 3.12 y conexión a internet, seguir `README.md` para crear `.venv`, instalar dependencias y ejecutar `python scripts/data/descargar_datos.py`. La ruta predeterminada es `data/raw/senamhi_estaciones.csv`; no se necesita otra carpeta del workspace. Abrir JupyterLab con `.venv/Scripts/python.exe -m jupyter lab`, seleccionar **Python (heladas Imata)** y ejecutar 01–06 y 08. El notebook 07 conserva la evidencia de la evaluación única ya realizada y no debe repetirse. `scripts/notebooks/verificar_jupyter.py` automatiza la verificación permitida si el entorno admite conexiones locales del kernel.

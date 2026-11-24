@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import nbformat as nbf
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 OUT = PROJECT / "notebooks"
 OUT.mkdir(exist_ok=True)
 if (PROJECT / "reports" / "metrics" / "test_apertura.json").exists():

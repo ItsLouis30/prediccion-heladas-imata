@@ -26,7 +26,7 @@ Orden exacto de las **12 características**, que debe respetar cualquier consumi
 El contrato de [inference.py](../src/heladas_imata/inference.py) exige una fila con ese orden, verifica los tres pasos y devuelve `(clase, probabilidad)` sin llamar a `fit`. Para calcular X desde observaciones horarias históricas, [inferir_historico.py](../scripts/inferir_historico.py) corta el CSV en la fecha de emisión antes de agregar y comprueba ≥20 TEMP de ese día; **no consulta la etiqueta futura ni reentrena**. Ejemplo reproducido:
 
 ```powershell
-python scripts/descargar_datos.py
+python scripts/data/descargar_datos.py
 .venv\Scripts\python.exe scripts/inferir_historico.py --fecha 2022-12-30
 ```
 
@@ -34,7 +34,7 @@ La salida histórica de comprobación fue clase 1 y probabilidad **0,5330675661*
 
 ## Verificaciones y futura API
 
-El pipeline cargado contiene imputador, escalador y clasificador; cada transformación espera 12 entradas y la logística tiene coeficientes `(1, 12)`. La inferencia sobre un ejemplo histórico produjo una probabilidad en `[0,1]`. [verificar_final_guardado.py](../scripts/verificar_final_guardado.py) recalculó todas las métricas desde predicciones guardadas con error numérico máximo 1,11×10⁻¹⁶, sin leer de nuevo el test. Las seis pruebas unitarias pasaron.
+El pipeline cargado contiene imputador, escalador y clasificador; cada transformación espera 12 entradas y la logística tiene coeficientes `(1, 12)`. La inferencia sobre un ejemplo histórico produjo una probabilidad en `[0,1]`. [verificar_final_guardado.py](../scripts/verification/verificar_final_guardado.py) recalculó todas las métricas desde predicciones guardadas con error numérico máximo 1,11×10⁻¹⁶, sin leer de nuevo el test. Las seis pruebas unitarias pasaron.
 
 El backend FastAPI futuro puede consumir una **matriz tabular con nombres y orden exactos**, cargar el `.joblib` una vez y llamar a `predict_features`; también deberá verificar estación IMATA, fecha, cobertura de `t`, versión y procedencia de datos. La cobertura de `t+1` no puede exigirse para inferencia, pues solo se conoce después. El desarrollo de endpoints pertenece a la fase 3 y no se realizó aquí. Mientras no se confirmen zona horaria y latencia de SENAMHI, el ámbito es **retrospectivo**, sin alerta meteorológica oficial ni uso en tiempo real.
 

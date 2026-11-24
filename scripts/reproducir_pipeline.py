@@ -19,12 +19,12 @@ def run(*arguments: str) -> None:
 
 
 def main() -> None:
-    run("scripts/descargar_datos.py")
+    run("scripts/data/descargar_datos.py")
     run("-m", "unittest", "discover", "-s", "tests", "-v")
-    run("scripts/reproducir_validacion.py")
-    run("scripts/comparar_piloto.py")
-    run("scripts/reproducir_modelo.py")
-    run("scripts/verificar_final_guardado.py")
+    run("scripts/training/reproducir_validacion.py")
+    run("scripts/verification/comparar_piloto.py")
+    run("scripts/training/reproducir_modelo.py")
+    run("scripts/verification/verificar_final_guardado.py")
     print(
         "\nReproducción completada sin reabrir el test. "
         "Modelo reproducido: models/reproduccion/logistica_imata_v1_reproducida.joblib"

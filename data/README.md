@@ -5,7 +5,7 @@
 La ruta normal es `data/raw/senamhi_estaciones.csv`. El archivo completo ocupa 50.474.012 bytes y se excluye de Git por tamaño, pero se obtiene sin depender de otras carpetas:
 
 ```powershell
-python scripts/descargar_datos.py
+python scripts/data/descargar_datos.py
 ```
 
 El script descarga desde el repositorio institucional de SENAMHI, escribe primero un archivo temporal, comprueba tamaño, MD5 y SHA-256 y solo después lo mueve a `data/raw/`. `--verificar` comprueba la copia local sin descargar. El manifiesto local registra fecha, URLs, licencia e identidad del archivo.

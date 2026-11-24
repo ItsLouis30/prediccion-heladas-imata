@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import nbformat
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 verified = []
 for path in sorted((root / "notebooks").glob("*.ipynb")):
     if path.name.startswith("07_"):
