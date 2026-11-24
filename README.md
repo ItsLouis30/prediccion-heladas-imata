@@ -6,6 +6,8 @@ Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema
 
 **Pregunta:** dadas observaciones horarias SENAMHI hasta la fecha `t` del CSV, ¿se observará una temperatura horaria ≤0 °C en `t+1`? La etiqueta `y` vale 1 si el mínimo de temperaturas horarias observadas en `t+1` es ≤0 °C y 0 en otro caso. Se exigen fechas consecutivas con al menos 20 temperaturas válidas en ambos días. Las 12 entradas `X` combinan temperatura, humedad y precipitación de `t`, rezagos anteriores y componentes cíclicas del día del año; su orden está fijado en [config.py](src/heladas_imata/config.py). La salida es una probabilidad y una clase al umbral 0,5. El estudio aporta evidencia para comprender condiciones de frío en la sierra peruana, en relación con el ODS 13.
 
+**Importancia del problema:** el monitoreo oficial de SENAMHI, difundido por el INEI, informó **22 días con heladas en Imata en abril de 2025** ([nota del INEI](https://www.gob.pe/institucion/inei/noticias/1175737-tacna-puno-y-arequipa-registraron-mas-dias-con-heladas-en-abril-de-2025)) y **28 días en septiembre de 2025**, con una mínima mensual de **−13,4 °C** ([informe de Estadísticas Ambientales, cuadro 35](https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_estadisticas-ambientales_oct2025.pdf)). Son evidencia de que las heladas siguen siendo frecuentes en la estación y motivan estudiar su anticipación. **No validan las predicciones del modelo en 2025**: los recuentos mensuales no contienen las 12 entradas anteriores a cada día ni garantizan la misma etiqueta basada en lecturas horarias.
+
 ## Estado de las fases
 
 Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. La siguiente fase de desarrollo es el frontend.
@@ -32,6 +34,19 @@ El proyecto sigue las diez fases del material de la profesora, documentadas con 
 | 10. Mantenimiento | Hashes, pruebas, scripts de reproducción y límites de uso documentados. El monitoreo con datos nuevos y cualquier reentrenamiento requieren una fuente reciente compatible y un protocolo nuevo; aún no son un servicio operativo. |
 
 La configuración exacta está en [experimento.json](configs/experimento.json). El `SimpleImputer` usa la mediana; `StandardScaler` se aplica a la logística. El árbol usa profundidad máxima 4 y mínimo 30 ejemplos por hoja; Random Forest usa 200 árboles y mínimo 10 por hoja. Los tres métodos usan la semilla 42. El umbral de decisión es 0,5. No se usaron SMOTE, Deep Learning ni redes neuronales.
+
+### División temporal: entrenamiento, validación y test
+
+**No se aplicó un 80/20 aleatorio.** Se separó por **fecha objetivo** para que ninguna etiqueta futura entrara en un ajuste anterior. Los **2 715 pares elegibles de 2015–2022** formaron el conjunto pretest; dentro de él se hicieron cuatro validaciones de entrenamiento creciente. Después de elegir la regresión logística, se entrenó desde cero con los 2 715 pares. El test reservado aportó **545 pares elegibles con objetivo entre 2023-01-01 y 2024-06-30**; dos de 547 fechas objetivo posibles quedaron fuera por cobertura horaria insuficiente. En el total elegible de 3 260 pares, esto equivale aproximadamente a **83,3 % entrenamiento y 16,7 % test**, porcentajes resultantes del corte cronológico, no de una cuota prefijada.
+
+| Fold de validación | Entrenamiento: años anteriores | Pares de entrenamiento | Pares de validación del año |
+|---|---|---:|---:|
+| 2019 | 2015–2018 | 1 304 | 331 |
+| 2020 | 2015–2019 | 1 635 | 360 |
+| 2021 | 2015–2020 | 1 995 | 356 |
+| 2022 | 2015–2021 | 2 351 | 364 |
+
+Los pares de validación son **parte de los 2 715 pretest**, no un tercer conjunto adicional que deba sumarse. Cada fold ajustó su propio imputador y modelo solo con los años anteriores; el test se abrió una única vez tras fijar el método. Los conteos por año están en [validacion_resumen.json](reports/metrics/validacion_resumen.json), y las exclusiones del test en [docs/04_evaluacion_final.md](docs/04_evaluacion_final.md).
 
 ## Arquitectura
 
