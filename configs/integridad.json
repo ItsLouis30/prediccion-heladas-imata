@@ -1,0 +1,9 @@
+{
+  "source_bytes": 50474012,
+  "source_md5": "4ccb872ae29d0d5da8bea5cdf6751b83",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "config_sha256": "e9ef675742151f170a0ad82e38b90e4864fdcd1324acfd875956506c5b5a39c7",
+  "validation_rows": 24,
+  "validation_sha256": "5f287ca1be93b946f9a76ff2a5ccb7b8e8d33388c2f3f0ca2ef17aea8c402a99",
+  "definitive_model_sha256": "9ef78ae332a20eb7a0507261b77054dc8a2c10a33ed463e8268c41c14b7e086f"
+}

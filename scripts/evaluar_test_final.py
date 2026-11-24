@@ -64,10 +64,12 @@ def preflight() -> tuple[dict, Path]:
     source = source_path(cfg)
     if not source.is_file():
         raise FileNotFoundError(source)
-    old = pd.read_csv(PROJECT.parent / "investigacion_ml_peru" / "experimentos" / "heladas_metricas_por_fold.csv")
-    current = pd.read_csv(METRICS / "validacion_por_fold.csv")
-    if not current.equals(old):
-        raise AssertionError("Las 24 filas pretest ya no coinciden con el piloto")
+    integrity = json.loads((PROJECT / "configs" / "integridad.json").read_text(encoding="utf-8"))
+    validation = METRICS / "validacion_por_fold.csv"
+    if sha256(validation) != integrity["validation_sha256"]:
+        raise AssertionError("Las 24 filas pretest ya no coinciden con la versión congelada")
+    if sha256(PROJECT / "configs" / "experimento.json") != integrity["config_sha256"]:
+        raise AssertionError("Cambió la configuración metodológica congelada")
     return cfg, source
 
 

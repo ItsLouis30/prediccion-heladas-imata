@@ -1,26 +1,29 @@
-"""Comprueba identidad numérica con las métricas históricas sin tocar sus archivos."""
+"""Comprueba la integridad de las 24 métricas congeladas dentro del proyecto."""
 from __future__ import annotations
 
-import sys
+import hashlib
+import json
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / "src"))
-import numpy as np
 import pandas as pd
-from heladas_imata.config import WORKSPACE
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main() -> None:
-    fresh = pd.read_csv(PROJECT / "reports" / "metrics" / "validacion_por_fold.csv")
-    pilot = pd.read_csv(WORKSPACE / "investigacion_ml_peru" / "experimentos" / "heladas_metricas_por_fold.csv")
-    fresh = fresh.sort_values(["fold_anio", "modelo"]).reset_index(drop=True)
-    pilot = pilot.sort_values(["fold_anio", "modelo"]).reset_index(drop=True)
-    assert fresh[["fold_anio", "modelo"]].equals(pilot[["fold_anio", "modelo"]])
-    numeric = [c for c in pilot.columns if c not in ("fold_anio", "modelo")]
-    maximum = max(float(np.max(np.abs(fresh[c] - pilot[c]))) for c in numeric)
-    assert maximum < 1e-10, f"Diferencia en métricas: {maximum}"
-    print(f"24 filas idénticas dentro de tolerancia 1e-10; diferencia máxima {maximum:.3g}")
+    expected = json.loads((PROJECT / "configs" / "integridad.json").read_text(encoding="utf-8"))
+    path = PROJECT / "reports" / "metrics" / "validacion_por_fold.csv"
+    frame = pd.read_csv(path)
+    if len(frame) != expected["validation_rows"]:
+        raise AssertionError(f"Se esperaban 24 filas y se encontraron {len(frame)}")
+    if sha256(path) != expected["validation_sha256"]:
+        raise AssertionError("Las métricas de validación no coinciden con la versión congelada")
+    if sorted(frame.fold_anio.unique().tolist()) != [2019, 2020, 2021, 2022]:
+        raise AssertionError("Cambió la división cronológica")
+    print("24 filas de validación verificadas mediante SHA-256; folds 2019–2022 intactos")
 
 
 if __name__ == "__main__":

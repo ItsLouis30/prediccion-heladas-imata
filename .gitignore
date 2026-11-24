@@ -20,6 +20,7 @@ models/*
 *.nc
 *.parquet
 !data/README.md
+!data/raw/senamhi_estaciones.manifest.json
 !models/README.md
 !models/logistica_imata_v1.joblib
 !models/logistica_imata_v1.json

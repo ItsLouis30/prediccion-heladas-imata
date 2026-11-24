@@ -13,7 +13,7 @@ opening = project / "reports" / "metrics" / "test_apertura.json"
 if opening.exists():
     raise RuntimeError("Test ya abierto: prohibida una segunda ejecución")
 if not os.environ.get("IMATA_SOURCE_CSV") and not (project / "data" / "raw" / "senamhi_estaciones.csv").exists():
-    raise RuntimeError("Configurar IMATA_SOURCE_CSV antes de ejecutar")
+    raise RuntimeError("Falta data/raw/senamhi_estaciones.csv; ejecutar scripts/descargar_datos.py")
 notebook = nbformat.read(path, as_version=4)
 codes = [cell for cell in notebook.cells if cell.cell_type == "code"]
 if len(codes) != 4 or any(cell.execution_count is not None or cell.outputs for cell in codes):

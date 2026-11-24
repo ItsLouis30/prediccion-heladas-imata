@@ -2,7 +2,7 @@
 
 > **Nota de trazabilidad:** la columna de estado refleja el cierre de la fase 1, antes de abrir el test. La fase 2 y su evaluación completada se documentan en [04_evaluacion_final.md](04_evaluacion_final.md).
 
-**Fuente primaria leída íntegramente:** [Notas de ML Supervisado - Ciclo de vida](<../../4. Notas de ML Supervisado - Ciclo de vida (1).pdf>), 15 páginas. La numeración indicada a continuación corresponde a páginas físicas del PDF. Se revisaron también las figuras y bloques de código incrustados como imágenes. La tabla conserva **el orden exacto de sus diez fases**. Su cuadro de síntesis está en p. 14.
+**Fuente primaria leída íntegramente:** [Notas de ML Supervisado - Ciclo de vida](referencias/notas_ml_supervisado_ciclo_vida.pdf), 15 páginas. La copia de referencia está dentro del proyecto. La numeración indicada a continuación corresponde a páginas físicas del PDF. Se revisaron también las figuras y bloques de código incrustados como imágenes. La tabla conserva **el orden exacto de sus diez fases**. Su cuadro de síntesis está en p. 14.
 
 | Fase del PDF | Página | Contenido real y criterio | Aplicación a Imata | Notebook | Estado fase 1 |
 |---|---:|---|---|---|---|

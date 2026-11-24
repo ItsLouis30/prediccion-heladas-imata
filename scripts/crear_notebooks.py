@@ -70,7 +70,7 @@ notebook("06_validacion_comparacion.ipynb", [
 
 if not (PROJECT / "reports" / "metrics" / "test_apertura.json").exists():
  notebook("07_evaluacion_final_PENDIENTE.ipynb", [
-    ("md", "# 7. Evaluación final — PENDIENTE DE FASE 2\n\n**PDF docente:** fase 7, pp. 8–9. Este notebook documenta la evaluación del conjunto no visto, pero **no contiene código para cargar o examinar el test**. La fase actual solo permite validar 2019–2022. Consulte `../proyecto_final_heladas_imata/05_plan_evaluacion_final.md` desde el workspace para el protocolo preespecificado."),
+    ("md", "# 7. Evaluación final — PENDIENTE DE FASE 2\n\n**PDF docente:** fase 7, pp. 8–9. Este notebook documenta la evaluación del conjunto no visto. El protocolo ejecutado y su apertura irreversible están consolidados en `docs/04_evaluacion_final.md` y `reports/metrics/test_apertura.json` dentro de este proyecto."),
     ("code", 'raise RuntimeError("TEST FINAL SELLADO: la fase 2 requiere autorización explícita; este notebook no carga datos 2023–2024-06")'),
     ("md", "**Pendiente:** después de autorizar fase 2, implementar carga controlada, ajustar pipeline final en 2015–2022, evaluar una sola vez fechas objetivo 2023–2024-06 y publicar todos los resultados. No sustituir esta celda por una ejecución accidental. No hay métricas de test en este repositorio."),
  ])

@@ -26,7 +26,7 @@ Orden exacto de las **12 características**, que debe respetar cualquier consumi
 El contrato de [inference.py](../src/heladas_imata/inference.py) exige una fila con ese orden, verifica los tres pasos y devuelve `(clase, probabilidad)` sin llamar a `fit`. Para calcular X desde observaciones horarias históricas, [inferir_historico.py](../scripts/inferir_historico.py) corta el CSV en la fecha de emisión antes de agregar y comprueba ≥20 TEMP de ese día; **no consulta la etiqueta futura ni reentrena**. Ejemplo reproducido:
 
 ```powershell
-$env:IMATA_SOURCE_CSV='../investigacion_datasets_ods13/datos/senamhi_estaciones.csv'
+python scripts/descargar_datos.py
 .venv\Scripts\python.exe scripts/inferir_historico.py --fecha 2022-12-30
 ```
 
