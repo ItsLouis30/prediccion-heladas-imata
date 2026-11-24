@@ -1,0 +1,34 @@
+{
+  "n_pretest": 2715,
+  "n_candidates": 20,
+  "n_inner_fits": 280,
+  "n_outer_fits": 8,
+  "mean_ba_original": 0.8476809067454614,
+  "mean_ba_tuned": 0.8477477665665345,
+  "mean_ba_delta": 6.685982107310084e-05,
+  "mean_brier_delta": -0.0001724005845859973,
+  "folds_ba_improved": 2,
+  "folds_ba_worse": 1,
+  "worst_ba_delta": -0.005451800492059844,
+  "selected_configuration_counts": {
+    "(1.0, 'l2', None)": 1,
+    "(1.0, 'l1', None)": 1,
+    "(10.0, 'l2', None)": 2
+  },
+  "elapsed_seconds": 8.726237999999285,
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "3.0.1",
+    "scikit_learn": "1.9.1"
+  },
+  "protected_hashes": {
+    "source": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+    "config": "e9ef675742151f170a0ad82e38b90e4864fdcd1324acfd875956506c5b5a39c7",
+    "model": "9ef78ae332a20eb7a0507261b77054dc8a2c10a33ed463e8268c41c14b7e086f"
+  },
+  "design_sha256": "a411230c8fe93e772b8e5d748d499359504281478e170e988f7b8d8a5ee7f252",
+  "experiment_script_sha256": "25d0fa797d7c922a2620297078e4b8b88978aa5167036b808268137d8148979e",
+  "test_labels_accessed": false,
+  "promising_rule_met": false
+}

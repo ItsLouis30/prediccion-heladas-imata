@@ -1,0 +1,14 @@
+{
+  "protocol": "nested_expanding_years_pretest_only",
+  "outer_validation_years": [2019, 2020, 2021, 2022],
+  "inner_first_validation_year": 2017,
+  "c_values": [0.01, 0.1, 1.0, 10.0, 100.0],
+  "penalties": ["l1", "l2"],
+  "solver": "liblinear",
+  "class_weights": [null, "balanced"],
+  "max_iter": 1000,
+  "decision_threshold": 0.5,
+  "seed": 42,
+  "selection": "Discard candidate if mean inner Brier exceeds original inner Brier by >0.01; then highest mean balanced accuracy, lowest population SD of balanced accuracy, lowest mean Brier, lower C, L2 before L1, None before balanced. No selection on outer-year outcomes.",
+  "recommendation": "Promising only if mean outer BA improvement >=0.01, at least 3 of 4 outer folds improve, no fold BA drops by more than 0.02, and mean Brier is no worse by >0.005. Otherwise retain official model; unstable or underpowered evidence is inconclusive."
+}

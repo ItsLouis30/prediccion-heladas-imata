@@ -1,0 +1,3822 @@
+[
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2019,
+    "stage": "selected_outer",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "stage": "selected_outer",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2020,
+    "stage": "selected_outer",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2021,
+    "stage": "selected_outer",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2017,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2018,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2019,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2020,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.01,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 1.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": null,
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l1",
+    "class_weight": "balanced",
+    "message": "Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "inner_year": 2021,
+    "stage": "candidate",
+    "C": 100.0,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  },
+  {
+    "outer_year": 2022,
+    "stage": "selected_outer",
+    "C": 10.0,
+    "penalty": "l2",
+    "class_weight": null,
+    "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+  }
+]
