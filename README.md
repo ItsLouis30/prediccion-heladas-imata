@@ -10,7 +10,7 @@ Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema
 
 ## Estado de las fases
 
-Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. La siguiente fase de desarrollo es el frontend.
+Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La **fase 8** también se investigó posteriormente, de forma aislada y solo con datos anteriores a 2023; no produjo una mejora material y no reemplazó el modelo oficial. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. La siguiente fase de desarrollo es el frontend.
 
 ## Fuente y condiciones de uso
 
@@ -29,7 +29,7 @@ El proyecto sigue las diez fases del material de la profesora, documentadas con 
 | 5. Selección de modelos | Regresión logística, árbol y Random Forest frente a persistencia, mayoría y climatología mensual. Notebook 05. |
 | 6. Entrenamiento | Pipelines ajustados dentro de cada fold; configuración y semilla 42 congeladas. Tras seleccionar logística en validación, entrenamiento definitivo con 2 715 pares de 2015–2022. Notebooks 05–06 y scripts de `scripts/training/`. |
 | 7. Evaluación | Cuatro folds cronológicos; balanced accuracy primaria, recall, especificidad, F1 de ambas clases, matriz de confusión y Brier. Test independiente evaluado una vez, registrado en el notebook 07 y [docs/04_evaluacion_final.md](docs/04_evaluacion_final.md). |
-| 8. Optimización de hiperparámetros | **No se realizó una búsqueda posterior**: los parámetros del piloto quedaron congelados antes de abrir el test. Cambiarlos ahora invalidaría la interpretación de esa evaluación. |
+| 8. Optimización de hiperparámetros | **Investigación experimental completada:** 20 configuraciones de regresión logística con validación temporal anidada usando solo datos pretest. La mejora fue marginal; se conserva el modelo oficial y el test histórico no se usó para seleccionar parámetros. Ver notebook 09 e [informe de fase 8](docs/11_optimizacion_hiperparametros.md). |
 | 9. Implementación | Pipeline `.joblib` con metadatos, inferencia y API FastAPI versionada con XAI. El frontend React/TypeScript es la siguiente fase. |
 | 10. Mantenimiento | Hashes, pruebas, scripts de reproducción y límites de uso documentados. El monitoreo con datos nuevos y cualquier reentrenamiento requieren una fuente reciente compatible y un protocolo nuevo; aún no son un servicio operativo. |
 
@@ -93,6 +93,8 @@ Los notebooks usan el kernel `heladas-imata`. El script `scripts/notebooks/verif
 ## Resultados de validación reproducidos
 
 Se obtuvieron **24 filas** (seis métodos × cuatro años), iguales a las métricas del piloto con diferencia máxima 0 dentro de tolerancia `1e-10`. Regresión logística: balanced accuracy media **0,847681**; persistencia **0,788100**. Logística superó persistencia en los cuatro folds. Brier medio logística **0,074005**; climatología mensual **0,104201**. Ver `reports/metrics/validacion_por_fold.csv` y `validacion_resumen.json`. La selección de logística se fijó antes de abrir el test.
+
+La fase 8 se realizó como experimento separado después de congelar la evaluación oficial: la selección anidada obtuvo balanced accuracy media **0,847748** frente a **0,847681** del procedimiento original en los mismos cuatro años externos, una diferencia de **+0,000067**. No alcanzó el criterio de mejora material fijado previamente. Sus resultados son de **validación pretest**, no un nuevo resultado de test; el [notebook 09](notebooks/09_optimizacion_hiperparametros.ipynb) y [docs/11_optimizacion_hiperparametros.md](docs/11_optimizacion_hiperparametros.md) contienen el protocolo y los límites.
 
 ## Resultados finales y modelo
 
