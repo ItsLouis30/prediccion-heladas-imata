@@ -9,22 +9,24 @@ from pydantic import BaseModel, ConfigDict, field_validator
 
 class FeaturesIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    tmin_t: float
-    tmax_t: float
-    tmean_t: float
-    rh_t: float
-    rain_t: float
-    tmin_lag1: float
-    tmin_lag2: float
-    tmin_lag7: float
-    tmin_mean3: float
-    rh_lag1: float
-    day_sin: float
-    day_cos: float
+    tmin_t: float | None
+    tmax_t: float | None
+    tmean_t: float | None
+    rh_t: float | None
+    rain_t: float | None
+    tmin_lag1: float | None
+    tmin_lag2: float | None
+    tmin_lag7: float | None
+    tmin_mean3: float | None
+    rh_lag1: float | None
+    day_sin: float | None
+    day_cos: float | None
 
     @field_validator("*", mode="before")
     @classmethod
     def numeric_finite(cls, value):
+        if value is None:
+            return None
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError("Se requiere un número finito; unidades: °C, %, mm/día o adimensional")
         return value
@@ -32,6 +34,8 @@ class FeaturesIn(BaseModel):
     @field_validator("rh_t", "rh_lag1")
     @classmethod
     def humidity(cls, value):
+        if value is None:
+            return None
         if not 0 <= value <= 100:
             raise ValueError("Humedad fuera de 0–100 %")
         return value
@@ -39,6 +43,8 @@ class FeaturesIn(BaseModel):
     @field_validator("rain_t")
     @classmethod
     def precipitation(cls, value):
+        if value is None:
+            return None
         if value < 0:
             raise ValueError("Precipitación negativa")
         return value
@@ -46,6 +52,8 @@ class FeaturesIn(BaseModel):
     @field_validator("day_sin", "day_cos")
     @classmethod
     def trigonometric(cls, value):
+        if value is None:
+            return None
         if not -1 <= value <= 1:
             raise ValueError("Valor trigonométrico fuera de [-1,1]")
         return value
@@ -154,14 +162,59 @@ class ComparisonOut(BaseModel):
 
 class FeatureContributionOut(BaseModel):
     name: str
-    input_value: float
+    input_value: float | None
+    used_value: float
+    imputed: bool
     transformed_value: float
     coefficient: float
     contribution_log_odds: float
+    direction: str
 
 
 class ExplanationOut(PredictionOut):
     intercept_log_odds: float
     total_log_odds: float
+    reconstructed_probability: float
+    pipeline_probability: float
+    numerical_difference: float
     features: list[FeatureContributionOut]
+    top_favoring: list[str]
+    top_opposing: list[str]
+    imputed_features: list[str]
     interpretation: str
+
+
+class GlobalFeatureOut(BaseModel):
+    name: str
+    description: str
+    unit: str
+    coefficient_standardized: float
+    absolute_coefficient: float
+    odds_ratio_per_training_sd: float
+    direction: str
+    imputer_median: float
+    scaler_mean: float
+    scaler_scale: float
+
+
+class GlobalExplanationOut(BaseModel):
+    model_version: str
+    intercept_log_odds: float
+    features: list[GlobalFeatureOut]
+    transformation: str
+    limitations: list[str]
+
+
+class ScenarioIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    original: FeaturesIn
+    modified: FeaturesIn
+
+
+class ScenarioOut(BaseModel):
+    original: ExplanationOut
+    modified: ExplanationOut
+    probability_difference_percentage_points: float
+    contribution_changes_log_odds: dict[str, float]
+    class_changed: bool
+    warnings: list[str]

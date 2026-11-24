@@ -9,10 +9,11 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from heladas_imata.config import FEATURES
+from heladas_imata.explainability import global_explanation
 from .core import ModelService, allowed_origins, data_available
-from .schemas import (ComparisonOut, ExplanationOut, FeaturesIn, HealthOut, HistoricalIn,
-                      MetricsOut, ObservationsOut, PredictionOut, StationOut)
-from .services import (FIRST, LAST, explain, historical_features, predict,
+from .schemas import (ComparisonOut, ExplanationOut, FeaturesIn, GlobalExplanationOut, HealthOut, HistoricalIn,
+                      MetricsOut, ObservationsOut, PredictionOut, ScenarioIn, ScenarioOut, StationOut)
+from .services import (FIRST, LAST, explain, historical_features, predict, scenario_warnings,
                        read_hourly, saved_metrics, station, valid_date)
 
 
@@ -86,7 +87,7 @@ def observations(station_id: str = Query(..., alias="station"),
 
 
 def frame(body: FeaturesIn) -> pd.DataFrame:
-    return pd.DataFrame([[getattr(body, name) for name in FEATURES]], columns=FEATURES)
+    return pd.DataFrame([[getattr(body, name) for name in FEATURES]], columns=FEATURES, dtype=float)
 
 
 @app.post("/api/v1/predict/features", response_model=PredictionOut)
@@ -116,3 +117,36 @@ def comparison():
 @app.post("/api/v1/explain/features", response_model=ExplanationOut)
 def explanation(body: FeaturesIn, request: Request):
     return explain(model(request), frame(body))
+
+
+@app.get("/api/v1/explain/global", response_model=GlobalExplanationOut)
+def explanation_global(request: Request):
+    service = model(request)
+    if service.pipeline is None:
+        raise HTTPException(503, detail="Modelo no disponible o inválido")
+    return {"model_version": service.metadata["model_version"],
+            **global_explanation(service.pipeline, service.metadata["feature_units"])}
+
+
+@app.post("/api/v1/explain/historical", response_model=ExplanationOut)
+def explanation_historical(body: HistoricalIn, request: Request):
+    station(body.station)
+    features, _ = historical_features(body.emission_date)
+    return explain(model(request), features, body.emission_date)
+
+
+@app.post("/api/v1/explain/scenarios", response_model=ScenarioOut)
+def explanation_scenarios(body: ScenarioIn, request: Request):
+    service = model(request)
+    original_features, modified_features = frame(body.original), frame(body.modified)
+    original = explain(service, original_features)
+    modified = explain(service, modified_features)
+    a = {row["name"]: row["contribution_log_odds"] for row in original["features"]}
+    b = {row["name"]: row["contribution_log_odds"] for row in modified["features"]}
+    warnings = list(dict.fromkeys(scenario_warnings(original_features, service.pipeline) +
+                                  scenario_warnings(modified_features, service.pipeline)))
+    warnings.append("Comparación descriptiva del modelo; modificar una entrada no demuestra un efecto causal")
+    return {"original": original, "modified": modified,
+            "probability_difference_percentage_points": 100 * (modified["frost_probability"] - original["frost_probability"]),
+            "contribution_changes_log_odds": {name: b[name] - a[name] for name in FEATURES},
+            "class_changed": original["frost_class"] != modified["frost_class"], "warnings": warnings}

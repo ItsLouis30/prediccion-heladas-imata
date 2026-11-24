@@ -1,5 +1,7 @@
 # Backend FastAPI — Imata
 
+Explicabilidad: `GET /api/v1/explain/global`, `POST /api/v1/explain/features`, `POST /api/v1/explain/historical` y `POST /api/v1/explain/scenarios`. Contratos y límites en [docs/08_explicabilidad_xai.md](../docs/08_explicabilidad_xai.md).
+
 API retrospectiva real bajo `/api/v1`. Carga una vez `models/logistica_imata_v1.joblib`, verifica SHA-256 y contrato de 12 características. Usa `src/heladas_imata/` para agregar observaciones y predecir; lee métricas finales guardadas. **No entrena ni recalcula el test.** Arquitectura y contratos completos: [docs/06_backend_api.md](../docs/06_backend_api.md).
 
 ## Ejecución local (PowerShell, desde la raíz del proyecto)

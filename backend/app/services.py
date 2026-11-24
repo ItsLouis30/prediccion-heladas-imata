@@ -10,6 +10,7 @@ from fastapi import HTTPException
 from heladas_imata.config import FEATURES, PROJECT, source_path
 from heladas_imata.features import aggregate_daily
 from heladas_imata.inference import predict_features
+from heladas_imata.explainability import global_explanation, local_explanation
 
 FIRST = date(2015, 1, 1)
 LAST = date(2024, 6, 30)
@@ -95,19 +96,26 @@ def saved_metrics() -> list[dict]:
     return pd.read_csv(path).to_dict(orient="records")
 
 
-def explain(model_service, features: pd.DataFrame) -> dict:
-    result = predict(model_service, features)
-    pipeline = model_service.pipeline
-    imputed = pipeline.named_steps["imputer"].transform(features)
-    transformed = pipeline.named_steps["scale"].transform(imputed)[0]
-    coefficients = pipeline.named_steps["model"].coef_[0]
-    contributions = transformed * coefficients
-    intercept = float(pipeline.named_steps["model"].intercept_[0])
-    return {**result, "intercept_log_odds": intercept,
-            "total_log_odds": float(intercept + contributions.sum()),
-            "features": [{"name": name, "input_value": float(features.iloc[0][name]),
-                          "transformed_value": float(transformed[i]),
-                          "coefficient": float(coefficients[i]),
-                          "contribution_log_odds": float(contributions[i])}
-                         for i, name in enumerate(FEATURES)],
-            "interpretation": "Asociaciones condicionales del modelo; no implican causalidad meteorológica."}
+def explain(model_service, features: pd.DataFrame, emission: date | None = None) -> dict:
+    result = predict(model_service, features, emission)
+    local = local_explanation(model_service.pipeline, features)
+    direction = "helada" if result["frost_class"] else "no helada"
+    interpretation = (f"El modelo clasifica {direction} con probabilidad de helada "
+                      f"{result['frost_probability']:.3f}. Contribuciones positivas principales: "
+                      f"{', '.join(local['top_favoring']) or 'ninguna'}; negativas: "
+                      f"{', '.join(local['top_opposing']) or 'ninguna'}. "
+                      "Son aportes al logit del modelo, no efectos causales ni una alerta oficial.")
+    return {**result, **local, "interpretation": interpretation}
+
+
+def scenario_warnings(features: pd.DataFrame, pipeline) -> list[str]:
+    row = features.iloc[0]
+    warnings = []
+    if all(pd.notna(row[k]) for k in ("tmin_t", "tmean_t", "tmax_t")) and not row.tmin_t <= row.tmean_t <= row.tmax_t:
+        warnings.append("Temperaturas mínima, media y máxima incoherentes")
+    if pd.notna(row.day_sin) and pd.notna(row.day_cos) and abs(row.day_sin**2 + row.day_cos**2 - 1) > 0.1:
+        warnings.append("Componentes cíclicas del día del año incoherentes")
+    scaled = pipeline.named_steps["scale"].transform(pipeline.named_steps["imputer"].transform(features))[0]
+    if np.any(abs(scaled) > 4):
+        warnings.append("Alguna variable está a más de cuatro escalas de entrenamiento; no se dispone de rangos históricos exactos")
+    return warnings

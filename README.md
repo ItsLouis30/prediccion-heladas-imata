@@ -30,6 +30,8 @@ El análisis íntegro de las diez fases y las referencias a páginas está en [d
 - `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: pipeline definitivo y metadatos versionados; reproducciones locales separadas.
 - `backend/`: API FastAPI implementada, documentada en [docs/06_backend_api.md](docs/06_backend_api.md). `frontend/`: React/TypeScript pendiente.
 
+La API incluye explicaciones globales, locales e históricas y comparación descriptiva de escenarios mediante descomposición exacta de la logística. Ver [guía XAI](docs/08_explicabilidad_xai.md).
+
 ## Instalación y ejecución
 
 Usar Python 3.12 y un entorno virtual. En el directorio del proyecto:
