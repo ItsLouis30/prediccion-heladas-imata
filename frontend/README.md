@@ -1,3 +1,3 @@
 # Frontend previsto
 
-Fase 4, sin implementación actual. Véanse responsabilidades y vistas previstas en `../docs/02_arquitectura.md`.
+Todavía no hay aplicación implementada. El contrato, los flujos, las pruebas y las decisiones pendientes para React + TypeScript están en [el plan de implementación](../docs/12_plan_implementacion_frontend.md). Ajustar diseño y prioridades cuando el usuario aporte los requisitos adicionales.
