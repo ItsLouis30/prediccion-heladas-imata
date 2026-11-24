@@ -1,8 +1,8 @@
 # Frontend de Imata: arquitectura preparada
 
-Este directorio reserva la futura interfaz académica para explorar observaciones históricas de IMATA, consultar predicciones del modelo, explicarlas y presentar su evaluación. **Aún no existe una aplicación React ejecutable.** Los archivos `.ts`, `.tsx`, `.css`, `.env.example` y `.gitignore` de esta estructura están vacíos. No hay dependencias instaladas ni configuración Vite.
+Este directorio reserva la futura interfaz académica para explorar observaciones históricas de IMATA, consultar predicciones del modelo, explicarlas y presentar su evaluación. **Aún no existe una aplicación React ejecutable.** Los archivos `.ts`, `.tsx`, `.css` y `.env.example` de esta estructura están vacíos. No hay dependencias instaladas ni configuración Vite. Las reglas de exclusión se centralizan en el [`.gitignore` raíz](../.gitignore).
 
-La referencia técnica de implementación es [el plan de frontend](../docs/12_plan_implementacion_frontend.md). Leer también los [contratos del backend](../docs/06_backend_api.md), la [guía XAI](../docs/08_explicabilidad_xai.md) y el [OpenAPI del backend](../backend/app/main.py) antes de programar. La imagen de Dribbble que aportará el equipo será inspiración visual, sin cambiar la semántica científica.
+La referencia técnica de implementación es [el plan de frontend](../docs/12_plan_implementacion_frontend.md). Leer también los [contratos del backend](../docs/06_backend_api.md), la [guía XAI](../docs/08_explicabilidad_xai.md) y las [rutas del backend](../backend/app/main.py) antes de programar; contrastar los tipos con `/openapi.json` cuando el servicio esté activo. La referencia visual de Dribbble orientará el diseño sin cambiar la semántica científica.
 
 ## Stack elegido
 
@@ -33,7 +33,6 @@ frontend/
 │   ├── App.tsx
 │   └── main.tsx
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
@@ -47,7 +46,7 @@ frontend/
 4. **Explicabilidad:** coeficientes globales y aportes locales, con unidades y límites.
 5. **Evaluación:** métricas guardadas del test final y comparación con modelos y baselines.
 
-La interfaz consumirá exclusivamente `/api/v1` de FastAPI. La historia necesita el CSV SENAMHI en el **servidor**; laboratorio, XAI manual y XAI global pueden funcionar sin él cuando el modelo está disponible. El navegador nunca cargará directamente el CSV o `.joblib`. La variable futura para la URL del servicio será `VITE_API_BASE_URL`; `.env.example` sigue vacío intencionalmente. El backend debe permitir el origen de la interfaz mediante `IMATA_CORS_ORIGINS` en despliegue.
+La interfaz consumirá exclusivamente `/api/v1` de FastAPI. La historia necesita el CSV SENAMHI en el **servidor**; laboratorio, XAI manual y XAI global pueden funcionar sin él cuando el modelo está disponible. El navegador nunca cargará directamente el CSV o `.joblib`. La variable futura para la URL del servicio será `VITE_API_BASE_URL`; `.env.example` sigue vacío intencionalmente. Durante la implementación, configurar esa variable con la URL del backend del entorno correspondiente, sin incluir credenciales ni fijar una URL de producción en el código. El backend debe permitir el origen de la interfaz mediante `IMATA_CORS_ORIGINS` en despliegue.
 
 ## Inicio futuro de la implementación
 

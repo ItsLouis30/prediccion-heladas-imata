@@ -51,13 +51,12 @@ frontend/
 │   ├── App.tsx
 │   └── main.tsx
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
 Todos los `.ts`, `.tsx` y `.css` anteriores tienen **cero bytes**; son marcadores de responsabilidad, no código. `ui/`, `hooks/`, `lib/` y `public/assets/` se conservan con `.gitkeep`. `app/` alojará router y providers; `components/` el layout y estados comunes; `features/` separa los cinco flujos; `services/` contendrá tipos y Fetch; `styles/` los futuros tokens. No crear más niveles hasta que una funcionalidad lo justifique.
 
-La variable prevista es `VITE_API_BASE_URL`, **sin valor escrito todavía** en `.env.example`; el implementador la fijará por entorno. FastAPI acepta por defecto `http://localhost:5173`; para otro origen debe ajustarse `IMATA_CORS_ORIGINS`. Un proxy local de Vite puede simplificar desarrollo, pero no sustituye la configuración CORS de producción. El navegador no leerá el CSV ni el `.joblib`.
+La variable prevista es `VITE_API_BASE_URL`, **sin valor escrito todavía** en `.env.example`; durante el desarrollo se configurará con la URL del backend que corresponda a cada entorno. FastAPI acepta por defecto `http://localhost:5173`; para otro origen debe ajustarse `IMATA_CORS_ORIGINS`. Un proxy local de Vite puede simplificar desarrollo, pero no sustituye la configuración CORS de producción. El navegador no leerá el CSV ni el `.joblib`. Las exclusiones de dependencias, builds y archivos `.env` locales se mantienen únicamente en el [`.gitignore` raíz](../.gitignore); la plantilla `.env.example` permanece versionada.
 
 ## 4. Sistema visual y navegación
 
@@ -134,7 +133,7 @@ TanStack Query administrará consultas de solo lectura, claves que incluyan todo
 
 `frost_probability` va de 0 a 1 y se formatea como porcentaje; `frost_class` es 0/1, `threshold` se muestra desde la respuesta. Las barras XAI usan `contribution_log_odds`, **no porcentaje**. `probability_difference_percentage_points` ya está en puntos porcentuales y no se multiplica otra vez por 100. Las advertencias de escenarios no son inferencias causales. Los reportes de heladas de 2025 citados en el README motivan el proyecto, pero no validan el modelo en fechas nuevas.
 
-## 8. Plan de implementación para Claude Code
+## 8. Etapas de desarrollo del frontend
 
 Las etapas son secuenciales. Cada entrega debe poder revisarse sin alterar backend, modelo, test ni evidencia científica. La imagen de Dribbble llegará antes del trabajo visual final; adaptar composición sin copiar recursos ajenos.
 
@@ -163,8 +162,8 @@ Las etapas son secuenciales. Cada entrega debe poder revisarse sin alterar backe
 5. **Diseño y hosting:** la referencia visual y el proveedor del frontend llegarán después. Pueden ajustar presentación, sin cambiar los contratos científicos.
 6. **Coste de observaciones:** `read_hourly` recorre el CSV para cada consulta. Respetar filtros, límite y caché por rango; medir latencia antes de prometer exploración amplia.
 
-No es necesario reentrenar el modelo para construir la UI. La validación externa posterior a junio de 2024 sigue pendiente y debe figurar como límite. El implementador contrastará este plan con OpenAPI antes de codificar por si el backend cambia.
+No es necesario reentrenar el modelo para construir la UI. La validación externa posterior a junio de 2024 sigue pendiente y debe figurar como límite. Antes de codificar, se contrastará este plan con OpenAPI por si el backend cambia.
 
-## 8. Entrega del compañero
+## 11. Documentación de entrega
 
 Al terminar, registrar comandos de instalación y ejecución, variable de entorno, capturas o recorrido de cada flujo, pruebas realizadas, errores conocidos y cualquier divergencia respecto de OpenAPI. Mantener el frontend dentro de `frontend/`; no modificar datos, métricas, notebooks históricos, configuración congelada ni modelo oficial para facilitar la interfaz.
