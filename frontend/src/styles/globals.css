@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
+
+/* ------------------------------------------------------------------
+   Tokens de Imata: blanco nieve, celeste hielo y azules profundos.
+   Coral, ámbar y verde se reservan a estados semánticos y siempre
+   van acompañados de texto, icono o valor.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-snow: #f8fbff;
+  --color-ice: #eaf4ff;
+  --color-frost: #b9dfff;
+  --color-sky: #5da9e9;
+  --color-sky-strong: #2f7fc4;
+  --color-deep: #1e4e8c;
+  --color-ink: #0f2747;
+  --color-ink-soft: #4a5f7d;
+  --color-ink-muted: #5e7290;
+  --color-canvas: #e9eef5;
+  --color-line: #dde8f4;
+
+  --color-coral: #e85d75;
+  --color-coral-ink: #b3344c;
+  --color-coral-soft: #fdecef;
+  --color-amber: #f5b942;
+  --color-amber-ink: #8a5a00;
+  --color-amber-soft: #fff6e3;
+  --color-green: #34b27b;
+  --color-green-ink: #1c7a51;
+  --color-green-soft: #e6f6ee;
+
+  --radius-card: 1.5rem;
+  --radius-shell: 2rem;
+
+  --shadow-card: 0 1px 2px rgb(15 39 71 / 0.04), 0 8px 24px -12px rgb(15 39 71 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(15 39 71 / 0.05), 0 18px 40px -18px rgb(30 78 140 / 0.28);
+  --shadow-shell: 0 30px 80px -40px rgb(15 39 71 / 0.25);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink;
+  }
+  ::selection {
+    background: #b9dfff;
+    color: #0f2747;
+  }
+  :focus-visible {
+    outline: 2px solid #1e4e8c;
+    outline-offset: 2px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-[var(--radius-card)] border border-line/70 bg-white shadow-[var(--shadow-card)];
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #eaf4ff 0%, #f8fbff 50%, #eaf4ff 100%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #b9dfff transparent;
+  }
+}
+
+/* Recharts: tipografía y foco coherentes. */
+.recharts-text {
+  font-family: var(--font-sans);
+}
+.recharts-cartesian-axis-tick-value {
+  fill: #5e7290;
+  font-size: 12px;
+}
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+.recharts-sector:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

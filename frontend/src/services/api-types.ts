@@ -1,0 +1,207 @@
+/**
+ * Contratos HTTP de la API FastAPI de Imata (`/api/v1`).
+ * Transcritos de `backend/app/schemas.py` y contrastados con `/openapi.json`.
+ * Las fechas llegan como cadenas ISO `YYYY-MM-DD`.
+ */
+
+export type IsoDate = string;
+
+/** Orden oficial de las 12 características (`src/heladas_imata/config.py`). */
+export const FEATURE_NAMES = [
+  "tmin_t",
+  "tmax_t",
+  "tmean_t",
+  "rh_t",
+  "rain_t",
+  "tmin_lag1",
+  "tmin_lag2",
+  "tmin_lag7",
+  "tmin_mean3",
+  "rh_lag1",
+  "day_sin",
+  "day_cos",
+] as const;
+
+export type FeatureName = (typeof FEATURE_NAMES)[number];
+
+/** Cuerpo `FeaturesIn`: las 12 claves son obligatorias; `null` = dato ausente. */
+export type FeaturesIn = Record<FeatureName, number | null>;
+
+export interface HistoricalIn {
+  station: string;
+  emission_date: IsoDate;
+}
+
+export interface ScenarioIn {
+  original: FeaturesIn;
+  modified: FeaturesIn;
+}
+
+export interface HealthOut {
+  status: "ok" | "degraded" | string;
+  model_loaded: boolean;
+  model_version: string | null;
+  historical_data_available: boolean;
+}
+
+export interface StationOut {
+  id: string;
+  name: string;
+  region: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  altitude_m: number;
+  historical_start: IsoDate;
+  historical_end: IsoDate;
+  historical_data_available: boolean;
+  limitations: string[];
+}
+
+export interface HourlyObservationOut {
+  date: IsoDate;
+  hour: string;
+  temperature_c: number | null;
+  humidity_pct: number | null;
+  precipitation_mm: number | null;
+}
+
+export interface DailyObservationOut {
+  date: IsoDate;
+  temperature_min_c: number | null;
+  temperature_max_c: number | null;
+  temperature_mean_c: number | null;
+  humidity_mean_pct: number | null;
+  precipitation_mm: number | null;
+  valid_temperature_hours: number;
+  rows: number;
+}
+
+export type Resolution = "daily" | "hourly";
+
+export interface ObservationsOut {
+  station: string;
+  resolution: Resolution | string;
+  source: string;
+  total: number;
+  offset: number;
+  limit: number;
+  items: Array<HourlyObservationOut | DailyObservationOut>;
+}
+
+export interface ObservationsQuery {
+  station: string;
+  start_date: IsoDate;
+  end_date: IsoDate;
+  resolution: Resolution;
+  offset: number;
+  limit: number;
+}
+
+export interface PredictionOut {
+  station: string;
+  emission_date: IsoDate | null;
+  target_date: IsoDate | null;
+  frost_class: number;
+  frost_probability: number;
+  threshold: number;
+  model: string;
+  model_version: string;
+  source: string;
+  scope: string;
+  limitations: string[];
+}
+
+export interface MetricRowOut {
+  modelo: string;
+  n_train: number;
+  n_test: number;
+  positivos_test: number;
+  negativos_test: number;
+  tn: number;
+  fp: number;
+  fn: number;
+  tp: number;
+  balanced_accuracy: number;
+  recall_helada: number;
+  especificidad_no_helada: number;
+  f1_no_helada: number;
+  f1_helada: number;
+  brier: number;
+}
+
+export interface MetricsOut {
+  selected_before_test: string;
+  train_period: IsoDate[];
+  test_target_period: IsoDate[];
+  results: MetricRowOut[];
+}
+
+export interface ComparisonOut {
+  selection_rule: string;
+  selected_model: string;
+  results: MetricRowOut[];
+}
+
+export type ContributionDirection = "favorece_helada" | "desfavorece_helada" | "neutra";
+
+export interface FeatureContributionOut {
+  name: FeatureName;
+  input_value: number | null;
+  used_value: number;
+  imputed: boolean;
+  transformed_value: number;
+  coefficient: number;
+  contribution_log_odds: number;
+  direction: ContributionDirection | string;
+}
+
+export interface ExplanationOut extends PredictionOut {
+  intercept_log_odds: number;
+  total_log_odds: number;
+  reconstructed_probability: number;
+  pipeline_probability: number;
+  numerical_difference: number;
+  features: FeatureContributionOut[];
+  top_favoring: FeatureName[];
+  top_opposing: FeatureName[];
+  imputed_features: FeatureName[];
+  interpretation: string;
+}
+
+export interface GlobalFeatureOut {
+  name: FeatureName;
+  description: string;
+  unit: string;
+  coefficient_standardized: number;
+  absolute_coefficient: number;
+  odds_ratio_per_training_sd: number;
+  direction: ContributionDirection | string;
+  imputer_median: number;
+  scaler_mean: number;
+  scaler_scale: number;
+}
+
+export interface GlobalExplanationOut {
+  model_version: string;
+  intercept_log_odds: number;
+  features: GlobalFeatureOut[];
+  transformation: string;
+  limitations: string[];
+}
+
+export interface ScenarioOut {
+  original: ExplanationOut;
+  modified: ExplanationOut;
+  probability_difference_percentage_points: number;
+  contribution_changes_log_odds: Record<FeatureName, number>;
+  class_changed: boolean;
+  warnings: string[];
+}
+
+/** Error de validación de FastAPI (422). */
+export interface ValidationIssue {
+  loc: Array<string | number>;
+  msg: string;
+  type: string;
+}

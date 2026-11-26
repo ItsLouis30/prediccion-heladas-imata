@@ -1,0 +1,38 @@
+import { lazy } from "react";
+import { createBrowserRouter, type RouteObject } from "react-router-dom";
+import { AppShell } from "@/components/layout/AppShell";
+import { NotFoundPage } from "./NotFoundPage";
+import { RouteError } from "./RouteError";
+
+const DashboardPage = lazy(() => import("@/features/dashboard/DashboardPage"));
+const HistoricalPage = lazy(() => import("@/features/historical/HistoricalPage"));
+const PredictionPage = lazy(() => import("@/features/prediction/PredictionPage"));
+const ExplainabilityPage = lazy(() => import("@/features/explainability/ExplainabilityPage"));
+const EvaluationPage = lazy(() => import("@/features/evaluation/EvaluationPage"));
+const AboutPage = lazy(() => import("@/features/about/AboutPage"));
+
+export const routes: RouteObject[] = [
+  {
+    element: <AppShell />,
+    errorElement: <RouteError />,
+    children: [
+      {
+        // Ruta sin ruta propia: un error en una página conserva la barra lateral y la cabecera.
+        errorElement: <RouteError />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: "historica", element: <HistoricalPage /> },
+          { path: "laboratorio", element: <PredictionPage /> },
+          { path: "explicabilidad", element: <ExplainabilityPage /> },
+          { path: "evaluacion", element: <EvaluationPage /> },
+          { path: "informacion", element: <AboutPage /> },
+          { path: "*", element: <NotFoundPage /> },
+        ],
+      },
+    ],
+  },
+];
+
+export function createAppRouter() {
+  return createBrowserRouter(routes);
+}

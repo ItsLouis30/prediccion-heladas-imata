@@ -1,55 +1,114 @@
-# Frontend de Imata: arquitectura preparada
+# Frontend de Imata
 
-Este directorio reserva la futura interfaz académica para explorar observaciones históricas de IMATA, consultar predicciones del modelo, explicarlas y presentar su evaluación. **Aún no existe una aplicación React ejecutable.** Los archivos `.ts`, `.tsx`, `.css` y `.env.example` de esta estructura están vacíos. No hay dependencias instaladas ni configuración Vite. Las reglas de exclusión se centralizan en el [`.gitignore` raíz](../.gitignore).
+Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú): presenta el problema, consulta predicciones retrospectivas del modelo, permite simular escenarios, explica cada resultado (XAI) y muestra la evaluación científica. **Todas las predicciones, explicaciones y métricas provienen de la API FastAPI** (`/api/v1`); el navegador nunca lee el CSV ni el `.joblib`.
 
-La referencia técnica de implementación es [el plan de frontend](../docs/12_plan_implementacion_frontend.md). Leer también los [contratos del backend](../docs/06_backend_api.md), la [guía XAI](../docs/08_explicabilidad_xai.md) y las [rutas del backend](../backend/app/main.py) antes de programar; contrastar los tipos con `/openapi.json` cuando el servicio esté activo. La referencia visual de Dribbble orientará el diseño sin cambiar la semántica científica.
+> Inferencia retrospectiva con fines académicos sobre la siguiente fecha del CSV. No es una alerta meteorológica oficial ni un pronóstico en tiempo real.
 
-## Stack elegido
+## Requisitos
 
-React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide React, React Router, TanStack Query, Fetch API con tipos, Recharts, React Hook Form, Zod, Vitest con React Testing Library y Playwright. La elección y el orden de instalación están descritos en el plan. Este listado **no implica que las bibliotecas estén instaladas**.
+- Node.js 20 o superior (verificado con Node 24.11 y npm 11.6).
+- Backend FastAPI del proyecto en ejecución (ver [README raíz](../README.md)). Para las vistas históricas, el backend necesita el CSV SENAMHI descargado con `scripts/data/descargar_datos.py`.
 
-## Estructura real
+## Instalación y ejecución
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env.local   # opcional: ajustar VITE_API_BASE_URL
+npm run dev                          # http://localhost:5173
+```
+
+En otra terminal, desde la raíz del proyecto:
+
+```powershell
+$env:IMATA_CORS_ORIGINS='http://localhost:5173'
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+| Comando | Uso |
+|---|---|
+| `npm run dev` | Servidor de desarrollo Vite en el puerto 5173. |
+| `npm run build` | Chequeo TypeScript (`tsc -b`) y build de producción en `dist/`. |
+| `npm run preview` | Sirve el build de producción localmente. |
+| `npm run typecheck` | Solo chequeo de tipos. |
+| `npm test` | Pruebas Vitest + React Testing Library. |
+| `npm run test:e2e` | Pruebas Playwright contra el backend real. |
+
+### `VITE_API_BASE_URL`
+
+URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.example](.env.example); por defecto `http://127.0.0.1:8000`. Se fija en tiempo de build, por lo que cada entorno compila con su propia URL. El origen público del frontend debe añadirse a `IMATA_CORS_ORIGINS` en el backend. El hosting de la SPA necesita fallback a `index.html` para las rutas del cliente.
+
+## Pantallas
+
+| Ruta | Sección | Contenido | Endpoints |
+|---|---|---|---|
+| `/` | Inicio | Hero, ficha de la estación, problemática con cifras citadas (INEI/SENAMHI), capacidades, resumen del test final y flujo del sistema. | `health`, `stations`, `model/metrics` |
+| `/historica` | Predicción histórica | Fecha de emisión con cobertura y última fecha admisible; probabilidad, clase, fechas t y t+1, señales usadas, explicación local y observaciones diarias/horarias paginadas con la fecha objetivo resaltada. | `predict/historical`, `explain/historical`, `observations`, `stations` |
+| `/laboratorio` | Laboratorio | Formulario de 12 variables agrupadas (etiquetas amigables, unidades, ayudas, validación Zod, `null` para ausentes, cálculo estacional desde fecha), resultado, explicación del mismo vector y comparador A/B. | `predict/features`, `explain/features`, `explain/scenarios`, `explain/global` (medianas) |
+| `/explicabilidad` | Explicabilidad | Vista global (coeficientes estandarizados, magnitud, odds ratios, parámetros de imputación/escalado) y última explicación local de la sesión. | `explain/global` |
+| `/evaluacion` | Evaluación | Tres etapas separadas: validación cronológica (documental), test final (API) y optimización experimental (documental); métricas, matrices de confusión, comparación con baselines. | `model/metrics`, `model/comparison` |
+| `/informacion` | Información | Objetivo, fuente, arquitectura, algoritmo, ciclo de vida, reproducibilidad, limitaciones e interpretación responsable. | `stations`, `health` |
+
+Las once rutas de la API se consumen desde un único cliente tipado ([services/api-client.ts](src/services/api-client.ts)).
+
+## Arquitectura
 
 ```text
 frontend/
-├── public/assets/.gitkeep
+├── e2e/                         # Playwright (backend real)
+├── public/assets/               # Icono propio
 ├── src/
-│   ├── app/{router.tsx,providers.tsx}
+│   ├── app/                     # router, providers, navegación, contexto de explicación local
 │   ├── components/
-│   │   ├── ui/.gitkeep
-│   │   ├── layout/{AppShell.tsx,Sidebar.tsx,Header.tsx}
-│   │   └── common/{LoadingState.tsx,ErrorState.tsx,EmptyState.tsx}
+│   │   ├── ui/                  # primitivas estilo shadcn/ui (Radix + Tailwind)
+│   │   ├── layout/              # AppShell, Sidebar, Header (estado API/modelo/CSV, menú móvil)
+│   │   └── common/              # Loading/Error/EmptyState, Notice, InfoTip, ProbabilityGauge…
 │   ├── features/
-│   │   ├── dashboard/DashboardPage.tsx
-│   │   ├── historical/HistoricalPage.tsx
-│   │   ├── prediction/PredictionPage.tsx
-│   │   ├── explainability/ExplainabilityPage.tsx
-│   │   ├── scenarios/ScenarioComparison.tsx
-│   │   └── evaluation/EvaluationPage.tsx
-│   ├── services/{api-client.ts,api-types.ts}
-│   ├── hooks/.gitkeep
-│   ├── lib/.gitkeep
-│   ├── styles/globals.css
-│   ├── App.tsx
-│   └── main.tsx
-├── .env.example
-└── README.md
+│   │   ├── dashboard/           # Inicio
+│   │   ├── historical/          # Predicción histórica + observaciones
+│   │   ├── prediction/          # Laboratorio y campos de las 12 variables
+│   │   ├── scenarios/           # Comparador A/B (dentro del Laboratorio)
+│   │   ├── explainability/      # XAI global/local y gráfico de aportes
+│   │   ├── evaluation/          # Evaluación científica
+│   │   └── about/               # Información
+│   ├── hooks/use-api.ts         # TanStack Query: claves, caché, mutaciones
+│   ├── lib/                     # metadatos de variables, validación, formato, contenido documental
+│   ├── services/                # contratos y cliente HTTP
+│   ├── styles/globals.css       # tokens Tailwind v4
+│   └── test/                    # setup y respuestas controladas solo para pruebas
+└── playwright.config.ts · vite.config.ts · components.json
 ```
 
-`app/` contendrá navegación y proveedores de estado remoto. `components/` contendrá layout y estados comunes. `features/` separa las cinco pantallas y el comparador dentro del Laboratorio. `services/` centralizará el contrato HTTP; `hooks/` y `lib/` quedan disponibles si surge una necesidad concreta. `public/assets/` espera recursos aprobados; `styles/` espera tokens y estilos.
+**Stack:** React 19, TypeScript 7, Vite 8, Tailwind CSS 4, primitivas shadcn/ui sobre Radix, Lucide React, React Router 7, TanStack Query 5, Fetch API tipada, Recharts 3, React Hook Form + Zod 4, Motion, Vitest + Testing Library, Playwright.
 
-## Pantallas previstas
+## Decisiones de interpretación
 
-1. **Inicio:** estación, cobertura, estado de API/modelo/CSV y resumen del estudio.
-2. **Predicción histórica:** fecha de emisión, siguiente fecha objetivo, probabilidad, observaciones y explicación local.
-3. **Laboratorio:** formulario de 12 características y comparación A/B de escenarios.
-4. **Explicabilidad:** coeficientes globales y aportes locales, con unidades y límites.
-5. **Evaluación:** métricas guardadas del test final y comparación con modelos y baselines.
+- La probabilidad (`frost_probability`) se muestra como porcentaje junto al umbral devuelto por la API; la clase siempre se acompaña de texto e icono. Los valores que redondearían a 0 % o 100 % se muestran como «< 0,1 %» o «> 99,9 %» para no sugerir certeza absoluta.
+- Los aportes XAI se grafican en **log-odds** (paleta divergente validada para daltonismo: azul favorece, coral desfavorece); nunca como grados ni puntos porcentuales.
+- `probability_difference_percentage_points` ya viene en puntos porcentuales y no se multiplica.
+- El Laboratorio no rellena rezagos ni otras X. Solo ofrece: el ejemplo publicado en `docs/08_explicabilidad_xai.md`, las medianas de imputación que devuelve `explain/global` (etiquetadas como valores de referencia) y el cálculo de `day_sin`/`day_cos` con la misma transformación de `features.py` (día del año, período 365,25).
+- La elegibilidad de una fecha la decide el servidor; la interfaz solo limita al rango de cobertura.
+- La validación cronológica y la optimización experimental no las expone la API: se muestran como contenido documental con su archivo de origen ([lib/documented.ts](src/lib/documented.ts)), separadas del test final.
 
-La interfaz consumirá exclusivamente `/api/v1` de FastAPI. La historia necesita el CSV SENAMHI en el **servidor**; laboratorio, XAI manual y XAI global pueden funcionar sin él cuando el modelo está disponible. El navegador nunca cargará directamente el CSV o `.joblib`. La variable futura para la URL del servicio será `VITE_API_BASE_URL`; `.env.example` sigue vacío intencionalmente. Durante la implementación, configurar esa variable con la URL del backend del entorno correspondiente, sin incluir credenciales ni fijar una URL de producción en el código. El backend debe permitir el origen de la interfaz mediante `IMATA_CORS_ORIGINS` en despliegue.
+## Estados de error
 
-## Inicio futuro de la implementación
+El cliente normaliza red/CORS, timeout, `404`, `422` (con errores por campo de Pydantic), `503` y otros 5xx. La cabecera muestra el estado de API, modelo y CSV; un aviso global permite reintentar si la API no responde. Sin CSV en el servidor, solo se deshabilitan la vista histórica y las observaciones; el Laboratorio, XAI y Evaluación siguen activos. Los formularios conservan sus valores ante errores y los resultados se marcan como anteriores si cambian las entradas.
 
-El desarrollador inicializará Vite React/TypeScript **en este mismo directorio**, rellenando los archivos reservados sin cambiar sus responsabilidades; después añadirá las dependencias del stack, configurará Tailwind y shadcn/ui, definirá `VITE_API_BASE_URL` por entorno y contrastará los tipos con `/openapi.json`. Seguirá las seis etapas y los criterios de aceptación del [plan técnico](../docs/12_plan_implementacion_frontend.md). No hay aún un comando `npm run dev` ni `npm run build` válido para este directorio.
+## Pruebas
 
-La interfaz debe describir la inferencia como retrospectiva sobre la siguiente fecha del CSV. La zona horaria y latencia de publicación del producto SENAMHI no están verificadas; no presentar el proyecto como alerta oficial ni pronóstico en tiempo real.
+```powershell
+npm test
+$env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la variable, requiere `npx playwright install chromium`
+```
+
+- **Vitest (31 pruebas):** formato de probabilidades y fechas, validación de los 12 campos, conversión a `FeaturesIn` con `null`, transformación estacional, mapeo de errores 422, cliente HTTP (200/404/422/503/red/timeout), envío del Laboratorio, bloqueo por humedad inválida, orden de navegación, vista histórica sin CSV y desconexión de la API. Las respuestas simuladas viven solo en `src/test/`.
+- **Playwright (6 flujos × escritorio y móvil):** contra el backend real; cubre Inicio, navegación, Laboratorio con comparación A = B (0 pp), XAI global, Evaluación y Predicción histórica. Con el CSV en el servidor, consulta 2022-12-30, recorre las observaciones diarias y horarias con paginación del servidor y verifica el mensaje para una fecha no elegible (2016-04-01, menos de 20 lecturas válidas); sin CSV, verifica que la sección quede deshabilitada.
+
+## Limitaciones conocidas
+
+- Sin el CSV SENAMHI en el servidor, la predicción histórica y las observaciones quedan deshabilitadas (comportamiento previsto).
+- El caso 404 («sin observaciones») solo está cubierto por pruebas unitarias: en el CSV auditado no se encontró una fecha que lo produzca; las fechas con datos insuficientes devuelven 422.
+- Un error inesperado de interfaz se muestra con un mensaje propio dentro del layout (`RouteError`), sin exponer la pantalla técnica del router.
+- La explicación local mostrada en Explicabilidad vive en memoria de la sesión y se pierde al recargar.
+- El bloque de gráficos (Recharts) pesa ~135 kB gzip; se carga de forma diferida por ruta.
+- Sin modo oscuro en esta versión.
