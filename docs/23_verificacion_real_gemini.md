@@ -1,0 +1,40 @@
+# Verificación real del Asistente Imata con Gemini
+
+**Fecha:** 29-11-2026 (America/Lima). **Rama:** `experiment/imata-multimodel-v2`.
+
+## Configuración y alcance
+
+El backend carga `GEMINI_API_KEY` e `IMATA_GEMINI_MODEL` del `.env` de la raíz mediante `python-dotenv`, sin sobrescribir valores ya definidos en el entorno del proceso. Se comprobó que la clave está presente **sin imprimirla ni registrar su longitud o prefijo**. `.env` está excluido por `.gitignore` y no está versionado. El modelo local configurado era `gemini-3.8-flash`.
+
+Las pruebas utilizaron `/api/v2/assistant` con 21 características **manuales sintéticas**, sin consultar el CSV SENAMHI ni el test histórico. El endpoint calculó primero las salidas de los dos pipelines locales. Solo un resumen acotado de sus resultados, limitaciones, XAI y la pregunta se envió al proveedor. El script reproducible es `python -m scripts.verification.verificar_gemini_real`; imprime respuestas y tiempos, nunca credenciales. Ejecutarlo implica llamadas externas y puede consumir cuota.
+
+## Resultados observados
+
+| Comprobación | Resultado | Latencia observada |
+|---|---|---:|
+| Carga de `.env` | Clave detectada; modelo `gemini-3.8-flash` | Local |
+| API de metadatos de `gemini-3.8-flash` | HTTP 200: clave y nombre de modelo aceptados | 1,39 s |
+| Generación mínima con `gemini-3.8-flash` | HTTP 503 `UNAVAILABLE` en un intento; otros intentos agotaron 8 s | 1,98 s; hasta 8,66 s |
+| `/api/v2/assistant` con 3.8, interpretación | HTTP 200, `provider_status=fallback` | 36,840 s |
+| `/api/v2/assistant` con 3.8, pregunta de chat | HTTP 200, `provider_status=fallback` | 8,816 s |
+| Generación mínima con `gemini-3.5-flash-lite` | HTTP 200, una respuesta | 1,97 s |
+| `/api/v2/assistant` con Flash-Lite, interpretación y recomendaciones | HTTP 200, `provider_status=gemini` | 5,401 s |
+| `/api/v2/assistant` con Flash-Lite, segundo turno con historial | HTTP 200, `provider_status=gemini` | 3,589 s |
+| Respaldo con clave vacía solo durante la prueba | HTTP 200, `provider_status=fallback` | 0,012 s |
+
+La primera prueba Flash-Lite se realizó con una **sobreescritura temporal del proceso** (`IMATA_GEMINI_MODEL=gemini-3.5-flash-lite`). Tras comprobarla, se cambió **solo la línea del modelo** en el `.env` local; la línea de la clave quedó intacta. Una nueva prueba sin sobreescritura obtuvo `provider_status=gemini` en dos turnos: **5,507 s** para interpretación y recomendaciones, y **3,937 s** para la pregunta de chat con historial. El respaldo respondió en **0,011 s**. La primera respuesta real interpretó la alta probabilidad de helada y la concordancia entre modelos. Recomendó revisar probabilidad, contribuciones XAI, intervalo y límites. El segundo turno trató intervalo y valores imputados y devolvió tres recomendaciones. El historial aceptado se transmite como preguntas recientes del usuario; las respuestas anteriores del asistente no se envían al proveedor, por lo que la continuidad conversacional es limitada. Las respuestas se validaron contra el esquema `answer`, `recommendations` y `evidence_fields`; las cifras científicas permanecieron en la API de modelos.
+
+El respaldo produjo una interpretación contextual de la simulación manual y, ante una pregunta sobre incertidumbre, explicó el intervalo empírico y que su cobertura futura no está garantizada. El fallback por fallo del proveedor también se observó con 3.8. **El modelo configurado localmente no produjo una respuesta Gemini aceptada en esta sesión**; el éxito con Flash-Lite demuestra que la clave, el endpoint y la integración pueden funcionar con un modelo disponible.
+
+## Hallazgos técnicos
+
+1. Antes de esta corrección, el backend solo leía variables del proceso; no cargaba `.env`.
+2. El SDK instalado (`google-genai==2.11.0`) rechaza `automatic_continuation` en `interactions.create`. Ese argumento se retiró. El SDK queda configurado sin reintentos automáticos (`attempts=1`) y con 8 000 ms de timeout HTTP.
+3. El límite solicitado al SDK **no garantizó un tiempo máximo de extremo a extremo**: una solicitud con 3.8 tardó 36,840 s antes del fallback. Puede incluir establecimiento de conexión u otras operaciones internas. No se debe anunciar un SLA de 8 s.
+4. La respuesta Gemini es explicativa, no cambia probabilidad, temperatura, intervalo ni XAI. Algunas recomendaciones son generales; su utilidad y exactitud deben revisarse caso por caso. La mención del «ciclo diario» en el primer turno Flash-Lite fue imprecisa para variables cíclicas del día del año; la salida generativa no debe tomarse como fuente científica.
+
+## Estado y reproducción
+
+El `.env` local quedó configurado con `IMATA_GEMINI_MODEL=gemini-3.5-flash-lite`; reiniciar cualquier proceso de backend que estuviera abierto antes del cambio. En despliegue, configurar esa variable **solo en el backend**. La clave permanece en `.env` local o en las variables secretas del despliegue; nunca en `VITE_*`, Git, capturas ni documentación. La disponibilidad, cuota y latencia pueden cambiar. El modelo `gemini-3.8-flash` figura en la [lista oficial de modelos](https://ai.google.dev/gemini-api/docs/models), pero su presencia en la lista y un GET 200 no garantizan generación disponible para esta clave en cada momento.
+
+Después de los cambios, las pruebas científicas y HTTP pasaron **32/32** más tres subpruebas. El flujo Playwright de escritorio del laboratorio, resultados y chat pasó **1/1** contra FastAPI real con Gemini habilitado. La prueba regeneró dos capturas, que se restauraron para conservar la evidencia visual previa. `git diff --check` no encontró errores; la clave no aparece en el diff y `.env` no está seguido por Git. No se reentrenó ni evaluó ningún modelo científico.

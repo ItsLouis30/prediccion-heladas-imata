@@ -66,7 +66,7 @@ La API reutiliza cada pipeline para su predicción y XAI. Ambos servicios compar
 
 La navegación ofrece Inicio, Predicción histórica, Laboratorio interactivo, Corridas experimentales, Explicabilidad, Evaluación e Información. En fechas históricas y simulaciones se muestran juntos la probabilidad y clase de helada de la logística, la mínima e intervalo de Ridge, concordancia, observaciones cuando existen y XAI en unidades separadas. El Laboratorio tiene 21 entradas con campos numéricos y deslizadores, derivaciones sustentadas, advertencias e imputaciones visibles; A/B compara ambos modelos. Las cuatro corridas pretest cubren mínima muy baja, ligeramente bajo cero, exactamente en el umbral y ausencia de helada. Se distingue la predicción OOF guardada de la inferencia del pipeline actual.
 
-El Asistente Imata explica resultados ya calculados y mantiene un chat contextual. Funciona con respaldo determinista; Gemini es opcional mediante `GEMINI_API_KEY` configurada solo en el backend. Sin una clave no se ha verificado una llamada real al proveedor. Ver [arquitectura, seguridad, cuatro casos y límites](docs/20_integracion_final_multimodelo.md). Ninguna respuesta del asistente modifica las predicciones.
+El Asistente Imata explica resultados ya calculados y mantiene un chat contextual. Funciona con respaldo determinista; Gemini es opcional mediante `GEMINI_API_KEY` configurada solo en el backend o en un `.env` local ignorado por Git. La [verificación real](docs/23_verificacion_real_gemini.md) obtuvo respuestas y recomendaciones con `gemini-3.5-flash-lite`; el `gemini-3.8-flash` usado inicialmente devolvió fallback por indisponibilidad o timeout. El `.env` local quedó configurado con Flash-Lite; reiniciar cualquier backend abierto antes del cambio. Para despliegue, fijar el modelo en el entorno del backend. No se garantiza latencia de 8 s ni disponibilidad continua. Ver también [arquitectura y seguridad](docs/20_integracion_final_multimodelo.md). Ninguna respuesta del asistente modifica las predicciones.
 
 ## Instalación y ejecución
 
@@ -144,7 +144,7 @@ Tras la consolidación arquitectónica del 29-11-2026 pasaron **12/12 pruebas ci
 
 ## Asistente explicativo opcional
 
-La explicación determinista y el chat contextual funcionan sin proveedor externo. Gemini está integrado como opción del backend, con JSON validado y respaldo determinista, pero **no se ha comprobado una solicitud real** porque no hay clave configurada. Ver [guía de integración y seguridad](docs/20_integracion_final_multimodelo.md). Gemini no forma parte de las predicciones científicas.
+La explicación determinista y el chat contextual funcionan sin proveedor externo. Gemini está integrado como opción del backend, con JSON validado y respaldo determinista. Se comprobó una llamada real exitosa con Flash-Lite y se documentó el fallo observado con el 3.8 configurado en la [verificación auténtica](docs/23_verificacion_real_gemini.md). El chat envía preguntas recientes del usuario, no respuestas anteriores del asistente; su continuidad conversacional es limitada. Gemini no forma parte de las predicciones científicas.
 
 ## Limitaciones y trabajo futuro
 
