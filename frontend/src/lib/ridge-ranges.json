@@ -1,0 +1,195 @@
+{
+  "source": "SENAMHI IMATA; pares pretest elegibles 2015–2022",
+  "n_examples": 2715,
+  "features": {
+    "tmin_t": {
+      "p01": -14.286,
+      "p99": 2.7,
+      "median": -4.7,
+      "min": -16.7,
+      "max": 3.5,
+      "available": 2715,
+      "missing": 0
+    },
+    "tmax_t": {
+      "p01": 6.8,
+      "p99": 16.7,
+      "median": 12.1,
+      "min": 0.5,
+      "max": 18.0,
+      "available": 2715,
+      "missing": 0
+    },
+    "tmean_t": {
+      "p01": -1.734,
+      "p99": 6.5096,
+      "median": 3.1583,
+      "min": -4.2708,
+      "max": 8.325,
+      "available": 2715,
+      "missing": 0
+    },
+    "rh_t": {
+      "p01": 23.38,
+      "p99": 96.0,
+      "median": 62.1667,
+      "min": 18.125,
+      "max": 99.9167,
+      "available": 2715,
+      "missing": 0
+    },
+    "rain_t": {
+      "p01": 0.0,
+      "p99": 14.472,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 36.2,
+      "available": 2715,
+      "missing": 0
+    },
+    "tmin_lag1": {
+      "p01": -14.289,
+      "p99": 2.7,
+      "median": -4.6,
+      "min": -16.7,
+      "max": 3.5,
+      "available": 2712,
+      "missing": 3
+    },
+    "tmin_lag2": {
+      "p01": -14.294,
+      "p99": 2.7,
+      "median": -4.6,
+      "min": -16.7,
+      "max": 3.5,
+      "available": 2707,
+      "missing": 8
+    },
+    "tmin_lag7": {
+      "p01": -14.3,
+      "p99": 2.7,
+      "median": -4.6,
+      "min": -16.7,
+      "max": 7.9,
+      "available": 2691,
+      "missing": 24
+    },
+    "tmin_mean3": {
+      "p01": -13.024,
+      "p99": 2.1333,
+      "median": -4.6667,
+      "min": -15.5333,
+      "max": 3.4333,
+      "available": 2715,
+      "missing": 0
+    },
+    "rh_lag1": {
+      "p01": 23.2963,
+      "p99": 96.0,
+      "median": 62.1875,
+      "min": 18.125,
+      "max": 99.9167,
+      "available": 2712,
+      "missing": 3
+    },
+    "day_sin": {
+      "p01": -0.9994,
+      "p99": 0.9995,
+      "median": -0.058,
+      "min": -1.0,
+      "max": 1.0,
+      "available": 2715,
+      "missing": 0
+    },
+    "day_cos": {
+      "p01": -0.9996,
+      "p99": 0.9994,
+      "median": -0.0161,
+      "min": -1.0,
+      "max": 1.0,
+      "available": 2715,
+      "missing": 0
+    },
+    "tmin_delta1": {
+      "p01": -5.489,
+      "p99": 5.589,
+      "median": 0.0,
+      "min": -9.1,
+      "max": 10.6,
+      "available": 2712,
+      "missing": 3
+    },
+    "tmin_delta2": {
+      "p01": -6.694,
+      "p99": 7.094,
+      "median": 0.0,
+      "min": -12.8,
+      "max": 12.4,
+      "available": 2707,
+      "missing": 8
+    },
+    "tmin_std3": {
+      "p01": 0.1,
+      "p99": 4.4139,
+      "median": 1.2124,
+      "min": 0.0,
+      "max": 6.5363,
+      "available": 2714,
+      "missing": 1
+    },
+    "temp_range_t": {
+      "p01": 6.8,
+      "p99": 26.9,
+      "median": 17.3,
+      "min": 4.3,
+      "max": 29.6,
+      "available": 2715,
+      "missing": 0
+    },
+    "rh_std3": {
+      "p01": 0.4829,
+      "p99": 21.4091,
+      "median": 4.541,
+      "min": 0.1667,
+      "max": 35.7656,
+      "available": 2714,
+      "missing": 1
+    },
+    "rain_sum3": {
+      "p01": 0.0,
+      "p99": 32.372,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 91.8,
+      "available": 2715,
+      "missing": 0
+    },
+    "rain_sum7": {
+      "p01": 0.0,
+      "p99": 57.832,
+      "median": 0.8,
+      "min": 0.0,
+      "max": 118.0,
+      "available": 2715,
+      "missing": 0
+    },
+    "hourly_temp_std_t": {
+      "p01": 1.9863,
+      "p99": 9.613,
+      "median": 5.9845,
+      "min": 1.2545,
+      "max": 10.5208,
+      "available": 2715,
+      "missing": 0
+    },
+    "hourly_rh_std_t": {
+      "p01": 6.898,
+      "p99": 32.8121,
+      "median": 19.6386,
+      "min": 0.4082,
+      "max": 40.3022,
+      "available": 2715,
+      "missing": 0
+    }
+  }
+}

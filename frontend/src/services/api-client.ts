@@ -19,6 +19,7 @@ import type {
   StationOut,
   ValidationIssue,
   MultimodelOut, MultimodelOOFOut,
+  RidgeFeaturesIn, RidgeGlobalOut, AssistantContext, AssistantIn, AssistantOut,
 } from "./api-types";
 
 export type ApiErrorKind =
@@ -157,7 +158,10 @@ export const api = {
     request<ExplanationOut>("/explain/historical", { method: "POST", body, timeoutMs: HISTORICAL_TIMEOUT_MS }),
   explainScenarios: (body: ScenarioIn) => request<ScenarioOut>("/explain/scenarios", { method: "POST", body }),
   multimodelHistorical: (body: HistoricalIn) => requestExperimental<MultimodelOut>("/multimodel/historical", { method: "POST", body, timeoutMs: HISTORICAL_TIMEOUT_MS }),
+  multimodelFeatures: (body: RidgeFeaturesIn) => requestExperimental<MultimodelOut>("/multimodel/features", { method: "POST", body }),
+  ridgeGlobal: (signal?: AbortSignal) => requestExperimental<RidgeGlobalOut>("/ridge/global", { signal }),
   multimodelOOF: (offset = 0, limit = 50, signal?: AbortSignal) => requestExperimental<MultimodelOOFOut>("/multimodel/oof", { query: { offset, limit }, signal }),
+  assistant: (context: AssistantContext, body: AssistantIn) => requestExperimental<AssistantOut>("/assistant", { method: "POST", body: { ...context, ...body }, timeoutMs: 15_000 }),
 };
 
 async function requestExperimental<T>(path: string, options: RequestOptions = {}): Promise<T> {

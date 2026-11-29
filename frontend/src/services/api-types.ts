@@ -208,11 +208,32 @@ export interface RidgeExplanationOut {
   numerical_difference_c: number; intercept_c: number; features: RidgeFeatureContributionOut[];
   top_warming: string[]; top_cooling: string[]; imputed_features: string[];
 }
+export interface RidgeGlobalOut { model_version: string; features: Array<{ name: string; coefficient_standardized: number; unit: string }>; interpretation: string }
 export interface MultimodelOut {
   station: string; emission_date: IsoDate | null; target_date: IsoDate | null;
   logistic: ExplanationOut; ridge: RidgeExplanationOut; agreement: string;
   observed_target_min_c: number | null; source: string; scope: string;
   model_versions: Record<string, string>; limitations: string[];
+}
+
+export type RidgeFeaturesIn = FeaturesIn & {
+  tmin_delta1: number | null; tmin_delta2: number | null; tmin_std3: number | null;
+  temp_range_t: number | null; rh_std3: number | null; rain_sum3: number | null;
+  rain_sum7: number | null; hourly_temp_std_t: number | null; hourly_rh_std_t: number | null;
+};
+
+export type AssistantContext =
+  | { mode: "historical"; emission_date: IsoDate }
+  | { mode: "features"; features: RidgeFeaturesIn }
+  | { mode: "comparison"; features: RidgeFeaturesIn; scenario_b: RidgeFeaturesIn };
+
+export interface AssistantIn {
+  question: string; history: Array<{ role: "user" | "assistant"; text: string }>;
+}
+
+export interface AssistantOut {
+  answer: string; recommendations: string[]; evidence_fields: string[];
+  provider_status: "gemini" | "fallback"; context_mode: string; model_version: string | null;
 }
 export interface MultimodelOOFRow {
   emission_date: IsoDate; target_date: IsoDate; fold_anio: number; observed_min_c: number;

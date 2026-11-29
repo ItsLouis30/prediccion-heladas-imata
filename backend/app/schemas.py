@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import math
 from datetime import date
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class FeaturesIn(BaseModel):
@@ -69,6 +70,13 @@ class RidgeFeaturesIn(FeaturesIn):
     rain_sum7: float | None
     hourly_temp_std_t: float | None
     hourly_rh_std_t: float | None
+
+    @field_validator("tmin_std3", "temp_range_t", "rh_std3", "rain_sum3", "rain_sum7", "hourly_temp_std_t", "hourly_rh_std_t")
+    @classmethod
+    def nonnegative_derived(cls, value):
+        if value is not None and value < 0:
+            raise ValueError("Una amplitud, desviación o precipitación acumulada no puede ser negativa")
+        return value
 
 
 class HistoricalIn(BaseModel):
@@ -290,3 +298,38 @@ class MultimodelOOFOut(BaseModel):
     offset: int
     limit: int
     items: list[MultimodelOOFRow]
+
+
+class AssistantTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    role: str = Field(pattern="^(user|assistant)$")
+    text: str = Field(min_length=1, max_length=500)
+
+
+class AssistantIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: str = Field(pattern="^(historical|features|comparison)$")
+    question: str = Field(min_length=1, max_length=500)
+    emission_date: date | None = None
+    features: RidgeFeaturesIn | None = None
+    scenario_b: RidgeFeaturesIn | None = None
+    history: list[AssistantTurn] = Field(default_factory=list, max_length=6)
+
+    @model_validator(mode="after")
+    def matching_context(self):
+        if self.mode == "historical" and (self.emission_date is None or self.features is not None or self.scenario_b is not None):
+            raise ValueError("Una consulta histórica requiere solo emission_date")
+        if self.mode == "features" and (self.features is None or self.emission_date is not None or self.scenario_b is not None):
+            raise ValueError("Una consulta manual requiere solo features")
+        if self.mode == "comparison" and (self.features is None or self.scenario_b is None or self.emission_date is not None):
+            raise ValueError("La comparación requiere features y scenario_b")
+        return self
+
+
+class AssistantOut(BaseModel):
+    answer: str
+    recommendations: list[str]
+    evidence_fields: list[str]
+    provider_status: Literal["gemini", "fallback"]
+    context_mode: Literal["historical", "features", "comparison"]
+    model_version: str | None

@@ -33,6 +33,7 @@ import { modelName } from "@/lib/features";
 import { formatDate, formatInteger, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { HeroIllustration } from "./HeroIllustration";
+import { V2HomePanel } from "@/features/multimodel/V2SciencePanels";
 
 function Hero() {
   return (
@@ -48,8 +49,7 @@ function Hero() {
             Comprende las heladas de Imata a través de <span className="text-deep">datos e inteligencia artificial</span>.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            Un modelo de Machine Learning entrenado con registros oficiales estima la probabilidad de que el día siguiente registre una helada, y explica
-            qué señales meteorológicas pesaron en cada resultado.
+            Dos modelos de Machine Learning analizan registros oficiales: la logística estima la probabilidad de helada y Ridge experimental estima la mínima horaria del día siguiente.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -69,14 +69,14 @@ function Hero() {
         </Reveal>
         <Reveal delay={0.1} className="hidden items-end justify-end lg:flex">
           <div className="w-full max-w-xs rounded-3xl bg-white/85 p-5 shadow-[var(--shadow-lift)] backdrop-blur">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-strong">La pregunta del modelo</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-strong">Las dos preguntas del sistema</p>
             <p className="mt-2 font-display text-lg font-semibold leading-snug text-ink">
-              Con lo observado hasta hoy, ¿alguna lectura horaria de mañana llegará a 0 °C o menos?
+              Con lo observado hasta la fecha de emisión, ¿habrá helada y qué mínima horaria estimará Ridge para la fecha siguiente?
             </p>
             <div className="mt-4 flex items-center gap-3 rounded-2xl bg-ice p-3">
               <Snowflake className="size-8 text-deep" aria-hidden />
               <p className="text-xs text-ink-soft">
-                Respuesta: una <strong className="text-ink">probabilidad</strong> entre 0 y 100 % y una clasificación con umbral de 50 %.
+                Respuestas: <strong className="text-ink">probabilidad y clase</strong> de helada, más una temperatura estimada e intervalo empírico.
               </p>
             </div>
           </div>
@@ -379,6 +379,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <Hero />
+      <V2HomePanel />
       <StationTiles />
       <ProblemSection />
       <Capabilities />

@@ -15,6 +15,7 @@ import { MODEL_DESCRIPTIONS, MODEL_KIND, modelName } from "@/lib/features";
 import { formatDate, formatInteger, formatNumber, formatSigned } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { MetricRowOut } from "@/services/api-types";
+import { ClassificationSupplementPanel, RidgeEvaluationPanel } from "@/features/multimodel/V2SciencePanels";
 
 const HIGHLIGHT = "#1E4E8C";
 const MUTED = "#B9DFFF";
@@ -459,7 +460,7 @@ export default function EvaluationPage() {
       <PageHeader
         eyebrow="Evaluación científica"
         title="¿Qué tan bien funcionó el modelo?"
-        description="El rendimiento se midió en tres etapas que no deben mezclarse: la validación durante el desarrollo, un test final con datos nunca vistos y un experimento posterior de optimización."
+        description="La logística cuenta con validación y test final independiente. Ridge experimental cuenta con validación cronológica pretest. Sus métricas miden objetivos distintos."
       />
       <Reveal>
         <div className="mb-5 grid gap-3 md:grid-cols-3">
@@ -497,6 +498,8 @@ export default function EvaluationPage() {
         {tab === "test" && <TestFinal />}
         {tab === "optimizacion" && <Tuning />}
       </section>
+      <ClassificationSupplementPanel />
+      <RidgeEvaluationPanel />
     </>
   );
 }

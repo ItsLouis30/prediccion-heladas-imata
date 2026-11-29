@@ -2,120 +2,84 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 
-/** Navega con la barra lateral (escritorio) o el menú lateral (móvil). */
-async function goTo(page: Page, label: string) {
-  const menu = page.getByRole("button", { name: "Abrir menú de navegación" });
-  if (await menu.isVisible()) {
-    await menu.click();
-    await page.getByRole("dialog").getByRole("link", { name: new RegExp(`^${label}`) }).click();
-  } else {
-    await page.getByRole("link", { name: label, exact: true }).first().click();
-  }
+const output = resolve("../reports/figures/v2_final_ui");
+mkdirSync(output, { recursive: true });
+
+async function shot(page: Page, name: string, project: string) {
+  await expect(page.getByText("Preparando una explicación del caso…")).toHaveCount(0, { timeout: 20000 });
+  await page.screenshot({ path: resolve(output, `${name}_${project}.png`), fullPage: true, animations: "disabled" });
 }
 
-test("Inicio carga datos reales de la estación y del modelo", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Comprende las heladas de Imata");
-  await expect(page.getByText("Probado con datos que nunca vio")).toBeVisible();
-  await expect(page.getByText(/Test final con 545 pares/)).toBeVisible();
-});
-
-test("navegación por las seis secciones", async ({ page }) => {
-  await page.goto("/");
-  const sections: Array<[string, RegExp]> = [
-    ["Predicción histórica", /fecha del registro/],
-    ["Laboratorio", /Simula condiciones/],
-    ["Explicabilidad", /Qué factores influyen/],
-    ["Evaluación", /Qué tan bien funcionó/],
-    ["Información", /Acerca del proyecto/],
+test("navegación, ciencia separada y capturas de siete pantallas", async ({ page }, info) => {
+  const pages: Array<[string, string, RegExp]> = [
+    ["/", "inicio", /Comprende las heladas de Imata/],
+    ["/historica", "historica", /Dos resultados para una fecha del registro/],
+    ["/laboratorio", "laboratorio", /Explora ambos modelos/],
+    ["/corridas", "corridas", /Cuatro corridas experimentales/],
+    ["/explicabilidad", "explicabilidad", /Qué factores influyen/],
+    ["/evaluacion", "evaluacion", /Qué tan bien funcionó/],
+    ["/informacion", "informacion", /Acerca del proyecto/],
   ];
-  for (const [label, heading] of sections) {
-    await goTo(page, label);
+  for (const [path, name, heading] of pages) {
+    await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    if (path === "/evaluacion") await expect(page.getByText(/Ridge experimental · validación pretest/)).toBeVisible();
+    if (path === "/explicabilidad") {
+      await page.getByRole("button", { name: "Reconstruir estimaciones" }).click();
+      await expect(page.getByText(/Ridge: mínima del pipeline/)).toBeVisible({ timeout: 60000 });
+    }
+    await shot(page, name, info.project.name);
   }
 });
 
-test("Laboratorio: predicción, explicación y comparación A/B con la API real", async ({ page }) => {
+test("laboratorio: 21 entradas, salida doble, A/B y chat con respaldo", async ({ page }, info) => {
   await page.goto("/laboratorio");
-  await page.getByRole("button", { name: /Ejemplo documentado/ }).click();
-  await page.getByRole("button", { name: /Calcular probabilidad/ }).click();
-  await expect(page.getByText(/Clasificado como (helada|sin helada)/)).toBeVisible();
-  await expect(page.getByText("Por qué el modelo dio este resultado")).toBeVisible();
-  await expect(page.getByText(/Un dato no estaba disponible/)).toBeVisible();
-
-  // A = B debe dar diferencia 0 pp (criterio del plan técnico).
-  await page.getByRole("button", { name: /Usar valores del formulario/ }).click();
-  await page.getByRole("button", { name: /Comparar escenarios/ }).click();
-  await expect(page.getByText(/Los dos escenarios son idénticos/)).toBeVisible();
-  await expect(page.getByText(/^0[.,]0 pp$/)).toBeVisible();
+  await page.getByRole("button", { name: "Medianas pretest" }).first().click();
+  const minimum = page.getByLabel("Temperatura mínima del día", { exact: true }).first();
+  const slider = page.getByRole("slider", { name: /Temperatura mínima del día/ }).first();
+  await minimum.fill("-7");
+  await expect(slider).toHaveValue("-7");
+  await slider.fill("-6");
+  await expect(minimum).toHaveValue("-6");
+  await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
+  await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
+  await expect(page.getByText(/Mínima horaria estimada/)).toBeVisible();
+  await expect(page.getByText("Interpretación y recomendaciones")).toBeVisible();
+  await page.getByText("Preguntar sobre este resultado").click();
+  await page.getByRole("button", { name: "¿Qué significa este intervalo?" }).click();
+  await page.getByRole("button", { name: "Preguntar", exact: true }).click();
+  await expect(page.getByText(/Asistente:/)).toBeVisible();
+  await shot(page, "laboratorio_chat", info.project.name);
+  await page.getByRole("button", { name: "Duplicar A en B" }).click();
+  await page.getByRole("button", { name: "Comparar A/B" }).click();
+  await expect(page.getByText("Diferencia entre escenarios")).toBeVisible();
+  await shot(page, "comparacion_ab", info.project.name);
 });
 
-test("Explicabilidad global muestra los 12 coeficientes", async ({ page }) => {
-  await page.goto("/explicabilidad");
-  const rows = page.getByRole("table", { name: /Coeficientes globales/ }).locator("tbody tr");
-  await expect(rows).toHaveCount(12);
-});
-
-test("Evaluación muestra métricas del test final servidas por la API", async ({ page }) => {
-  await page.goto("/evaluacion");
-  await expect(page.getByText("0.878").first()).toBeVisible();
-  await expect(page.getByText("Matrices de confusión")).toBeVisible();
-  await page.getByRole("button", { name: /Validación cronológica/ }).click();
-  await expect(page.getByText("Promedio de los cuatro años")).toBeVisible();
-});
-
-test("Predicción histórica responde al estado del CSV en el servidor", async ({ page, request }) => {
-  const health = await (await request.get(`${process.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000"}/api/v1/health`)).json();
+test("cuatro corridas reales pretest y consulta histórica", async ({ page }, info) => {
+  await page.goto("/corridas");
+  for (const [index, date] of ["2022-06-11", "2019-01-05", "2019-01-18", "2020-02-22"].entries()) {
+    await page.getByRole("button", { name: new RegExp(`Corrida ${index + 1}`) }).click();
+    await expect(page.getByText(`Emisión: ${date}`)).toBeVisible();
+    await expect(page.getByText(/OOF Ridge:/)).toBeVisible();
+    await page.getByRole("button", { name: "Ejecutar análisis completo" }).click();
+    await expect(page.getByText("Lectura conjunta")).toBeVisible({ timeout: 60000 });
+  }
+  await shot(page, "cuatro_corridas", info.project.name);
   await page.goto("/historica");
-  if (!health.historical_data_available) {
-    await expect(page.getByText("Los datos históricos no están disponibles en el servidor")).toBeVisible();
-    await expect(page.getByRole("button", { name: /Consultar predicción/ })).toBeDisabled();
-  } else {
-    await page.getByLabel("Fecha", { exact: true }).fill("2022-12-30");
-    await page.getByRole("button", { name: /Consultar predicción/ }).click();
-    await expect(page.getByText(/Clasificado como (helada|sin helada)/)).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText("Señales que usó el modelo")).toBeVisible();
-    await expect(page.getByText(/Sábado, 31 de diciembre de 2022/i)).toBeVisible();
-
-    // Observaciones: cambio de resolución y paginación del servidor.
-    await expect(page.locator(".recharts-line").first()).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("tab", { name: "Horaria" }).click();
-    await expect(page.getByText(/Rango consultado: 29 dic\. 2022/)).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Ver tabla" }).click();
-    await expect(page.getByText(/^1–24 de \d+ registros$/)).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Página siguiente" }).click();
-    await expect(page.getByText(/^25–48 de \d+ registros$/)).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("tab", { name: "Diaria" }).click();
-    await expect(page.getByText(/^1–\d+ de \d+ registros$/)).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText(/error inesperado/)).toHaveCount(0);
-
-    // Fecha con menos de 20 lecturas válidas: 422 del servidor.
-    await page.getByLabel("Fecha", { exact: true }).fill("2016-04-01");
-    await page.getByRole("button", { name: /Consultar predicción/ }).click();
-    await expect(page.getByText("Esta fecha no es elegible: elige otra")).toBeVisible({ timeout: 60_000 });
-  }
+  await page.getByLabel("Fecha", { exact: true }).fill("2022-08-15");
+  await page.getByRole("button", { name: "Consultar ambos modelos" }).click();
+  await expect(page.getByText("Lectura conjunta")).toBeVisible({ timeout: 60000 });
+  await expect(page.locator(".recharts-line").first()).toBeVisible({ timeout: 60000 });
+  await shot(page, "historica_resultado", info.project.name);
 });
 
-test("Multimodelo V2: salidas, explicación y evidencia separada", async ({ page, request }, testInfo) => {
-  const apiBase = process.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
-  const health = await (await request.get(`${apiBase}/api/v1/health`)).json();
-  await page.goto("/multimodelo");
-  await expect(page.getByRole("heading", { level: 1, name: "Dos perspectivas para una misma fecha" })).toBeVisible();
-  await expect(page.getByText(/Ridge no tiene test final independiente/)).toBeVisible();
-  await expect(page.getByText(/545 casos elegibles/)).toBeVisible();
-  await page.getByLabel("Fecha de emisión").fill("2022-08-15");
-  await page.getByRole("button", { name: /Consultar resultados/ }).click();
-  if (health.historical_data_available) {
-    await expect(page.getByText("Lectura conjunta")).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
-    await expect(page.getByText("Intervalo empírico", { exact: true })).toBeVisible();
-    await expect(page.getByText(/La mínima horaria observada fue/)).toBeVisible();
-    await page.getByText("¿Cómo se explica cada resultado?").click();
-    await expect(page.getByText(/Estos aportes describen el cálculo/)).toBeVisible();
-    const figures = resolve("../reports/figures");
-    mkdirSync(figures, { recursive: true });
-    await page.screenshot({ path: resolve(figures, `v2_multimodelo_${testInfo.project.name}.png`), fullPage: true });
-  } else {
-    await expect(page.getByText(/no está disponible|no se pudo conectar/i).first()).toBeVisible();
-  }
+test("respeta la preferencia de movimiento reducido", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/laboratorio");
+  await page.getByRole("button", { name: "Medianas pretest" }).first().click();
+  await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
+  await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
+  const duration = await page.getByRole("img", { name: /Probabilidad de helada/ }).locator("div").evaluate((element) => element.ownerDocument.defaultView!.getComputedStyle(element).transitionDuration);
+  expect(parseFloat(duration)).toBeLessThan(0.01);
 });

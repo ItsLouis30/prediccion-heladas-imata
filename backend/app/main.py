@@ -11,12 +11,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from heladas_imata.config import FEATURES
 from heladas_imata.explainability import global_explanation
 from .core import ModelService, RidgeModelService, allowed_origins, data_available
-from .schemas import (ComparisonOut, ExplanationOut, FeaturesIn, GlobalExplanationOut, HealthOut, HistoricalIn,
+from .schemas import (AssistantIn, AssistantOut, ComparisonOut, ExplanationOut, FeaturesIn, GlobalExplanationOut, HealthOut, HistoricalIn,
                       MetricsOut, ObservationsOut, PredictionOut, ScenarioIn, ScenarioOut, StationOut,
                       RidgeFeaturesIn, MultimodelOut, MultimodelOOFOut)
 from .services import (FIRST, LAST, explain, historical_features, predict, scenario_warnings,
                        read_hourly, saved_metrics, station, valid_date, historical_multimodel_features,
                        ridge_result, multimodel_agreement, read_oof_multimodel)
+from .assistant import explain_context
 
 
 @asynccontextmanager
@@ -192,6 +193,20 @@ def multimodel_features(body: RidgeFeaturesIn, request: Request):
                                "pipeline experimental Ridge + modelo oficial", "Entrada manual experimental; no es pronóstico operativo")
 
 
+@app.get("/api/v2/ridge/global")
+def ridge_global(request: Request):
+    service = ridge_model(request)
+    if service.pipeline is None or service.metadata is None:
+        raise HTTPException(503, detail="Modelo Ridge experimental no disponible")
+    from heladas_imata.ridge_v2 import RIDGE_FEATURES
+    coefficients = service.pipeline.named_steps["model"].coef_
+    return {"model_version": service.metadata["model_version"],
+            "features": [{"name": name, "coefficient_standardized": float(coefficients[index]),
+                          "unit": service.metadata["feature_units"][name]}
+                         for index, name in enumerate(RIDGE_FEATURES)],
+            "interpretation": "Cambio de la temperatura estimada en °C por una desviación estándar de la característica, manteniendo las demás fijas; asociación predictiva, no causalidad."}
+
+
 @app.post("/api/v2/multimodel/historical", response_model=MultimodelOut)
 def multimodel_historical(body: HistoricalIn, request: Request):
     station(body.station)
@@ -207,3 +222,21 @@ def multimodel_oof(offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le
     except (OSError, ValueError, KeyError, pd.errors.ParserError) as exc:
         raise HTTPException(503, detail="Predicciones OOF experimentales no disponibles") from exc
     return {"source": "resultados OOF pretest guardados", "scope": "validación temporal 2019–2022; no es test ni pronóstico operativo", "total": total, "offset": offset, "limit": limit, "items": items}
+
+
+@app.post("/api/v2/assistant", response_model=AssistantOut)
+def assistant(body: AssistantIn, request: Request):
+    def result_for(features: RidgeFeaturesIn):
+        ridge_features = ridge_frame(features)
+        return multimodel_response(request, ridge_features[FEATURES], ridge_features, None, None,
+                                   "simulación manual", "Entrada manual; no es una observación ni un pronóstico operativo")
+
+    if body.mode == "historical":
+        logistic_features, ridge_features, observed = historical_multimodel_features(body.emission_date)
+        result_a = multimodel_response(request, logistic_features, ridge_features, body.emission_date, observed,
+                                       "SENAMHI GBON/RBON", "Inferencia histórica para interpretación")
+        result_b = None
+    else:
+        result_a = result_for(body.features)
+        result_b = result_for(body.scenario_b) if body.scenario_b is not None else None
+    return explain_context(body, result_a, result_b, request.client.host if request.client else "unknown")

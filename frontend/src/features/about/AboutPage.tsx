@@ -10,6 +10,7 @@ import { FEATURE_GROUPS, FEATURES } from "@/lib/features";
 import { SENAMHI_SOURCE } from "@/lib/documented";
 import { capitalize, formatDate } from "@/lib/format";
 import { getApiBaseUrl } from "@/services/api-client";
+import { V2HomePanel } from "@/features/multimodel/V2SciencePanels";
 
 const LIFECYCLE = [
   ["Definición del problema", "Clasificación binaria de la mínima horaria observada en t+1; horizonte, entradas y métricas fijados antes del test."],
@@ -34,6 +35,7 @@ export default function AboutPage() {
         title="Acerca del proyecto"
         description="Metodología, fuentes, arquitectura y límites de interpretación del sistema de predicción de heladas de Imata."
       />
+      <V2HomePanel />
 
       <div className="grid gap-5 xl:grid-cols-[1fr_340px]">
         <Reveal>

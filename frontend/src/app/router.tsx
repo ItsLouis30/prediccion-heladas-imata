@@ -5,8 +5,9 @@ import { NotFoundPage } from "./NotFoundPage";
 import { RouteError } from "./RouteError";
 
 const DashboardPage = lazy(() => import("@/features/dashboard/DashboardPage"));
-const HistoricalPage = lazy(() => import("@/features/historical/HistoricalPage"));
-const PredictionPage = lazy(() => import("@/features/prediction/PredictionPage"));
+const HistoricalPage = lazy(() => import("@/features/historical/MultimodelHistoricalPage"));
+const PredictionPage = lazy(() => import("@/features/prediction/MultimodelLabPage"));
+const ExperimentalRunsPage = lazy(() => import("@/features/runs/ExperimentalRunsPage"));
 const ExplainabilityPage = lazy(() => import("@/features/explainability/ExplainabilityPage"));
 const EvaluationPage = lazy(() => import("@/features/evaluation/EvaluationPage"));
 const MultimodelPage = lazy(() => import("@/features/multimodel/MultimodelPage"));
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <DashboardPage /> },
           { path: "historica", element: <HistoricalPage /> },
           { path: "laboratorio", element: <PredictionPage /> },
+          { path: "corridas", element: <ExperimentalRunsPage /> },
           { path: "explicabilidad", element: <ExplainabilityPage /> },
           { path: "evaluacion", element: <EvaluationPage /> },
           { path: "multimodelo", element: <MultimodelPage /> },

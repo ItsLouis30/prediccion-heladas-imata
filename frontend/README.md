@@ -1,6 +1,6 @@
 # Frontend de Imata
 
-Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú): presenta el problema, consulta predicciones históricas, permite simular escenarios, explica cada resultado (XAI), muestra la evaluación científica y ofrece una vista experimental logística + Ridge. **Todas las salidas provienen de la API FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
+Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú). Integra la clasificación logística oficial y la regresión Ridge experimental en siete secciones, con XAI, comparación A/B, cuatro corridas y asistente contextual. **Todas las predicciones provienen de FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
 
 > Inferencia retrospectiva con fines académicos sobre la siguiente fecha del CSV. No es una alerta meteorológica oficial ni un pronóstico en tiempo real.
 
@@ -43,11 +43,12 @@ URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.examp
 | Ruta | Sección | Contenido | Endpoints |
 |---|---|---|---|
 | `/` | Inicio | Hero, ficha de la estación, problemática con cifras citadas (INEI/SENAMHI), capacidades, resumen del test final y flujo del sistema. | `health`, `stations`, `model/metrics` |
-| `/historica` | Predicción histórica | Fecha de emisión con cobertura y última fecha admisible; probabilidad, clase, fechas t y t+1, señales usadas, explicación local y observaciones diarias/horarias paginadas con la fecha objetivo resaltada. | `predict/historical`, `explain/historical`, `observations`, `stations` |
-| `/laboratorio` | Laboratorio | Formulario de 12 variables agrupadas (etiquetas amigables, unidades, ayudas, validación Zod, `null` para ausentes, cálculo estacional desde fecha), resultado, explicación del mismo vector y comparador A/B. | `predict/features`, `explain/features`, `explain/scenarios`, `explain/global` (medianas) |
-| `/explicabilidad` | Explicabilidad | Vista global (coeficientes estandarizados, magnitud, odds ratios, parámetros de imputación/escalado) y última explicación local de la sesión. | `explain/global` |
-| `/evaluacion` | Evaluación | Tres etapas separadas: validación cronológica (documental), test final (API) y optimización experimental (documental); métricas, matrices de confusión, comparación con baselines. | `model/metrics`, `model/comparison` |
-| `/multimodelo` | Multimodelo V2 | Probabilidad y clase oficial, mínima Ridge, intervalo empírico, concordancia, observación histórica, interpretación determinista, XAI expandible, métricas diferenciadas y muestra OOF pretest. | `v2/multimodel/historical`, `v2/multimodel/oof`, `v1/model/metrics` |
+| `/historica` | Predicción histórica | Fecha de emisión, ambas salidas, intervalos, XAI local, asistente y observaciones; 21 características disponibles en detalle. | `v2/multimodel/historical`, `v2/assistant`, `v1/observations` |
+| `/laboratorio` | Laboratorio interactivo | 21 entradas con deslizador y número, derivados legítimos, imputación visible, ambos modelos, XAI y A/B. | `v2/multimodel/features`, `v2/assistant` |
+| `/corridas` | Corridas experimentales | Cuatro casos reales pretest con OOF guardado separado de la inferencia serializada; edición y carga en laboratorio. | `v2/multimodel/historical`, `v2/multimodel/features`, `v2/assistant` |
+| `/explicabilidad` | Explicabilidad | Coeficientes globales de ambos modelos y aportes locales en log-odds y °C. | `v1/explain/global`, `v2/ridge/global` |
+| `/evaluacion` | Evaluación | Test independiente del clasificador separado de validación pretest Ridge; tablas por fold y baselines. | `v1/model/metrics`, `v1/model/comparison` |
+| `/multimodelo` | Compatibilidad | Vista V2 original accesible mediante enlace directo, fuera de la navegación principal. | `v2/multimodel/historical`, `v2/multimodel/oof` |
 | `/informacion` | Información | Objetivo, fuente, arquitectura, algoritmo, ciclo de vida, reproducibilidad, limitaciones e interpretación responsable. | `stations`, `health` |
 
 Las rutas V1 y V2 se consumen desde un único cliente tipado ([services/api-client.ts](src/services/api-client.ts)).
@@ -67,8 +68,10 @@ frontend/
 │   ├── features/
 │   │   ├── dashboard/           # Inicio
 │   │   ├── historical/          # Predicción histórica + observaciones
-│   │   ├── prediction/          # Laboratorio y campos de las 12 variables
-│   │   ├── scenarios/           # Comparador A/B (dentro del Laboratorio)
+│   │   ├── prediction/          # Laboratorio V2 y editor sincronizado de 21 variables
+│   │   ├── scenarios/           # Comparador V1 conservado para compatibilidad
+│   │   ├── runs/                # Cuatro corridas pretest
+│   │   ├── assistant/           # Informe y chat contextual
 │   │   ├── explainability/      # XAI global/local y gráfico de aportes
 │   │   ├── evaluation/          # Evaluación científica
 │   │   ├── multimodel/           # Vista experimental logística + Ridge
@@ -88,7 +91,7 @@ frontend/
 - La probabilidad (`frost_probability`) se muestra como porcentaje junto al umbral devuelto por la API; la clase siempre se acompaña de texto e icono. Los valores que redondearían a 0 % o 100 % se muestran como «< 0,1 %» o «> 99,9 %» para no sugerir certeza absoluta.
 - Los aportes XAI se grafican en **log-odds** (paleta divergente validada para daltonismo: azul favorece, coral desfavorece); nunca como grados ni puntos porcentuales.
 - `probability_difference_percentage_points` ya viene en puntos porcentuales y no se multiplica.
-- El Laboratorio no rellena rezagos ni otras X. Solo ofrece: el ejemplo publicado en `docs/08_explicabilidad_xai.md`, las medianas de imputación que devuelve `explain/global` (etiquetadas como valores de referencia) y el cálculo de `day_sin`/`day_cos` con la misma transformación de `features.py` (día del año, período 365,25).
+- El Laboratorio calcula solo media/variación/diferencias de mínimas y amplitud térmica cuando las entradas necesarias existen; `day_sin`/`day_cos` provienen de la fecha elegida con periodo 365,25. Las sumas de lluvia y variaciones horarias se dejan ausentes si el usuario no dispone de ellas. Los deslizadores usan percentiles pretest 1–99; no cambian el rango físico admitido por el backend.
 - La elegibilidad de una fecha la decide el servidor; la interfaz solo limita al rango de cobertura.
 - La validación cronológica y la optimización experimental no las expone la API: se muestran como contenido documental con su archivo de origen ([lib/documented.ts](src/lib/documented.ts)), separadas del test final.
 
@@ -103,8 +106,8 @@ npm test
 $env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la variable, requiere `npx playwright install chromium`
 ```
 
-- **Vitest (34 pruebas):** cubre también interpretación V2 en concordancia/discrepancia, observación dentro/fuera del intervalo y limpieza del resultado al cambiar la fecha. La prueba de interacción extensa del Laboratorio dispone de 20 s para evitar un timeout intermitente del entorno; no cambió su comportamiento funcional.
-- **Playwright (7 flujos × escritorio y móvil):** contra el backend real; cubre Inicio, navegación, Laboratorio, XAI global, Evaluación, Predicción histórica y V2. Con CSV local, V2 consulta 2022-08-15, verifica ambas salidas y XAI y guarda capturas en `reports/figures/`.
+- **Vitest (35 pruebas):** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y limpieza de chat al cambiar de contexto.
+- **Playwright (escritorio y móvil):** contra FastAPI real; recorre las siete secciones, sincronización de deslizador y número, laboratorio, A/B, chat de respaldo, cuatro corridas y consulta histórica. Las capturas están en `reports/figures/v2_final_ui/`. La preferencia de movimiento reducido también se verifica.
 
 ## Limitaciones conocidas
 

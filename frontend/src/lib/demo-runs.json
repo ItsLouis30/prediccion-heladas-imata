@@ -1,0 +1,73 @@
+{
+  "source": "reports/experiments/multimodel_v2/ridge_oof_predictions.csv",
+  "cases": [
+    {
+      "number": 1,
+      "name": "Helada con mínima muy baja",
+      "emission_date": "2022-06-11",
+      "target_date": "2022-06-12",
+      "fold_anio": 2022,
+      "observed_min_c": -15.9,
+      "ridge_pred_c": -14.01165894284906,
+      "ridge_corrected_c": -13.979421352878074,
+      "residual_raw_c": 1.8883410571509405,
+      "residual_corrected_c": 1.9205786471219264,
+      "p_logistica": 0.999999363700184,
+      "classification_frost": 1,
+      "regression_frost": 1,
+      "month": 6,
+      "target_range": "below_-5"
+    },
+    {
+      "number": 2,
+      "name": "Helada ligeramente inferior a 0 °C",
+      "emission_date": "2019-01-05",
+      "target_date": "2019-01-06",
+      "fold_anio": 2019,
+      "observed_min_c": -0.6,
+      "ridge_pred_c": -0.9079177528813828,
+      "ridge_corrected_c": -1.1035087938949588,
+      "residual_raw_c": -0.3079177528813829,
+      "residual_corrected_c": -0.5035087938949588,
+      "p_logistica": 0.6204711835601503,
+      "classification_frost": 1,
+      "regression_frost": 1,
+      "month": 1,
+      "target_range": "-2_to_0"
+    },
+    {
+      "number": 3,
+      "name": "Temperatura cercana al umbral",
+      "emission_date": "2019-01-18",
+      "target_date": "2019-01-19",
+      "fold_anio": 2019,
+      "observed_min_c": 0.0,
+      "ridge_pred_c": 0.573203569855977,
+      "ridge_corrected_c": 0.377612528842401,
+      "residual_raw_c": 0.573203569855977,
+      "residual_corrected_c": 0.377612528842401,
+      "p_logistica": 0.238188943866786,
+      "classification_frost": 0,
+      "regression_frost": 0,
+      "month": 1,
+      "target_range": "0_to_2"
+    },
+    {
+      "number": 4,
+      "name": "Ausencia de helada",
+      "emission_date": "2020-02-22",
+      "target_date": "2020-02-23",
+      "fold_anio": 2020,
+      "observed_min_c": 3.5,
+      "ridge_pred_c": 2.7092495763144875,
+      "ridge_corrected_c": 2.364118538187153,
+      "residual_raw_c": -0.7907504236855125,
+      "residual_corrected_c": -1.1358814618128463,
+      "p_logistica": 0.0896469376604016,
+      "classification_frost": 0,
+      "regression_frost": 0,
+      "month": 2,
+      "target_range": "above_2"
+    }
+  ]
+}

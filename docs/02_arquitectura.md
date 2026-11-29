@@ -14,7 +14,7 @@ Un segundo flujo añade nueve características calculadas hasta `t` (21 en total
 
 - **V1:** 12 características, clasificación, observaciones, métricas oficiales y explicabilidad logística en log-odds.
 - **V2:** reconstrucción histórica de 21 características, salida logística más Ridge, intervalo empírico y contribuciones Ridge en °C. La observación de `t+1` solo se añade en la respuesta histórica para comparar después del hecho; no alimenta la inferencia.
-- **Frontend:** siete rutas, incluida `/multimodelo`; consultas y errores se gestionan con TanStack Query. La vista V2 genera una interpretación determinista exclusivamente a partir de la respuesta API. Presenta métricas del test oficial separadas de la validación pretest de Ridge.
+- **Frontend:** siete secciones principales; `/multimodelo` permanece como ruta heredada. Las consultas histórica, manual, A/B y cuatro corridas pretest presentan ambos modelos. TanStack Query gestiona peticiones, caché y errores. El asistente contextual combina respaldo determinista con Gemini opcional mediante FastAPI. Las métricas del test oficial siguen separadas de la validación pretest de Ridge.
 
 La fecha de emisión se restringe a la cobertura del CSV. La definición del día civil, huso horario y latencia de publicación del producto SENAMHI aún no están confirmados; por ello la aplicación es de análisis histórico, no un servicio operativo.
 
@@ -26,6 +26,6 @@ El lector histórico recorre el CSV en cada solicitud. El benchmark local pretes
 
 ## Mantenimiento y evolución
 
-Se conservan hashes, pruebas científicas, HTTP, unitarias de frontend y flujos de navegador. Una eventual evaluación externa requeriría nuevos datos compatibles, periodo fijado antes de observar resultados y protocolo separado; no se reutilizará el test histórico para ajustar V2. La [propuesta de Gemini](18_propuesta_asistente_gemini.md) es opcional y aún no está implementada. El módulo determinista funciona sin proveedor externo.
+Se conservan hashes, pruebas científicas, HTTP, unitarias de frontend y flujos de navegador. Una eventual evaluación externa requeriría nuevos datos compatibles, periodo fijado antes de observar resultados y protocolo separado; no se reutilizará el test histórico para ajustar V2. El [asistente Gemini opcional](20_integracion_final_multimodelo.md) no modifica las salidas científicas; el respaldo determinista funciona sin clave.
 
 Contratos detallados: [API](06_backend_api.md), [integración V2](16_integracion_multimodelo_v2.md) y [verificación de cierre](19_verificacion_cierre_v2.md).

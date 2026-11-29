@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -47,6 +48,7 @@ class MultimodelApiTests(unittest.TestCase):
         self.assertGreaterEqual(result["ridge"]["upper_c"], result["ridge"]["prediction_c"])
         self.assertTrue(0 <= result["logistic"]["frost_probability"] <= 1)
         self.assertEqual(self.client.post("/api/v2/multimodel/features", json={**body, "rh_t": 150}).status_code, 422)
+        self.assertEqual(self.client.post("/api/v2/multimodel/features", json={**body, "rain_sum7": -1}).status_code, 422)
         self.assertEqual(self.client.post("/api/v2/multimodel/features", json={"tmin_t": -4}).status_code, 422)
 
     def test_historical_uses_pretest_dates_and_handles_errors(self):
@@ -88,8 +90,54 @@ class MultimodelApiTests(unittest.TestCase):
         self.assertTrue(all(item["target_date"] < "2023-01-01" for item in body["items"]))
         self.assertEqual(self.client.get("/api/v2/multimodel/oof?limit=201").status_code, 422)
         schema = self.client.get("/openapi.json").json()
-        for path in ("/api/v2/multimodel/features", "/api/v2/multimodel/historical", "/api/v2/multimodel/oof"):
+        for path in ("/api/v2/multimodel/features", "/api/v2/multimodel/historical", "/api/v2/multimodel/oof", "/api/v2/assistant", "/api/v2/ridge/global"):
             self.assertIn(path, schema["paths"])
+
+    def test_ridge_global_and_assistant_fallback(self):
+        coefficients = self.client.get("/api/v2/ridge/global")
+        self.assertEqual(coefficients.status_code, 200, coefficients.text)
+        self.assertEqual([row["name"] for row in coefficients.json()["features"]], RIDGE_FEATURES)
+        body = {name: None for name in RIDGE_FEATURES}
+        payload = {"mode": "features", "features": body, "question": "¿Qué significa el intervalo?", "history": []}
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            response = self.client.post("/api/v2/assistant", json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        answer = response.json()
+        self.assertEqual(answer["provider_status"], "fallback")
+        self.assertIn("Ridge", answer["answer"])
+        self.assertIn("intervalo empírico", answer["answer"])
+        self.assertEqual(self.client.post("/api/v2/assistant", json={**payload, "question": ""}).status_code, 422)
+        self.assertEqual(self.client.post("/api/v2/assistant", json={**payload, "features": {"tmin_t": 1}}).status_code, 422)
+
+    def test_assistant_provider_failure_falls_back_without_changing_models(self):
+        body = {name: None for name in RIDGE_FEATURES}
+        payload = {"mode": "features", "features": body, "question": "Explica el caso", "history": []}
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("backend.app.assistant._gemini", side_effect=TimeoutError):
+            response = self.client.post("/api/v2/assistant", json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["provider_status"], "fallback")
+        original = self.client.post("/api/v2/multimodel/features", json=body).json()
+        self.assertIn(f"{original['ridge']['prediction_c']:.2f}", response.json()["answer"])
+
+    def test_assistant_structured_provider_contract_and_invalid_output_fallback(self):
+        body = {name: None for name in RIDGE_FEATURES}
+        payload = {"mode": "features", "features": body, "question": "Explica este caso", "history": []}
+        valid = {"answer": "La probabilidad y la temperatura se interpretan por separado.",
+                 "recommendations": ["Revisa el intervalo empírico y las variables imputadas."],
+                 "evidence_fields": ["probability", "temperature", "interval"]}
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("google.genai.Client") as client:
+            client.return_value.interactions.create.return_value.output_text = json.dumps(valid)
+            response = self.client.post("/api/v2/assistant", json=payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["provider_status"], "gemini")
+            kwargs = client.return_value.interactions.create.call_args.kwargs
+            self.assertEqual(kwargs["response_format"]["mime_type"], "application/json")
+            self.assertLessEqual(kwargs["timeout"], 8)
+            self.assertNotIn("clave_solo_de_prueba", kwargs["input"])
+            client.return_value.interactions.create.return_value.output_text = '{"answer":"Dato inventado 99", "recommendations":[], "evidence_fields":[]}'
+            fallback = self.client.post("/api/v2/assistant", json={**payload, "question": "Otra pregunta"})
+            self.assertEqual(fallback.status_code, 200, fallback.text)
+            self.assertEqual(fallback.json()["provider_status"], "fallback")
 
 
 if __name__ == "__main__":

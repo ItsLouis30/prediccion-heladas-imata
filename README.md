@@ -10,7 +10,7 @@ Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema
 
 ## Estado de las fases
 
-Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La **fase 8** también se investigó posteriormente, de forma aislada y solo con datos anteriores a 2023; no produjo una mejora material y no reemplazó el modelo oficial. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. El frontend V1 y la vista experimental V2 están implementados; la integración operativa queda fuera de alcance.
+Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La **fase 8** también se investigó posteriormente, de forma aislada y solo con datos anteriores a 2023; no produjo una mejora material y no reemplazó el modelo oficial. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. La interfaz integra la clasificación oficial y Ridge experimental en las consultas, el laboratorio, las corridas y las explicaciones; [la guía de integración V2](docs/20_integracion_final_multimodelo.md) distingue sus niveles de evidencia.
 
 ## Fuente y condiciones de uso
 
@@ -30,7 +30,7 @@ El proyecto sigue las diez fases del material de la profesora, documentadas con 
 | 6. Entrenamiento | Pipelines ajustados dentro de cada fold; configuración y semilla 42 congeladas. Tras seleccionar logística en validación, entrenamiento definitivo con 2 715 pares de 2015–2022. Notebooks 05–06 y scripts de `scripts/training/`. |
 | 7. Evaluación | Cuatro folds cronológicos; balanced accuracy primaria, recall, especificidad, F1 de ambas clases, matriz de confusión y Brier. Test independiente evaluado una vez, registrado en el notebook 07 y [docs/04_evaluacion_final.md](docs/04_evaluacion_final.md). |
 | 8. Optimización de hiperparámetros | **Investigación experimental completada:** 20 configuraciones de regresión logística con validación temporal anidada usando solo datos pretest. La mejora fue marginal; se conserva el modelo oficial y el test histórico no se usó para seleccionar parámetros. Ver notebook 09 e [informe de fase 8](docs/11_optimizacion_hiperparametros.md). |
-| 9. Implementación | Pipelines `.joblib` con metadatos, inferencia, API FastAPI versionada con XAI y cliente React/TypeScript. Ridge V2 permanece experimental. |
+| 9. Implementación | Pipelines `.joblib` con metadatos, inferencia, API FastAPI versionada con XAI y cliente React/TypeScript multimodelo. Ridge V2 permanece experimental en términos de validación científica. |
 | 10. Mantenimiento | Hashes, pruebas, scripts de reproducción y límites de uso documentados. El monitoreo con datos nuevos y cualquier reentrenamiento requieren una fuente reciente compatible y un protocolo nuevo; aún no son un servicio operativo. |
 
 La configuración exacta está en [experimento.json](configs/experimento.json). El `SimpleImputer` usa la mediana; `StandardScaler` se aplica a la logística. El árbol usa profundidad máxima 4 y mínimo 30 ejemplos por hoja; Random Forest usa 200 árboles y mínimo 10 por hoja. Los tres métodos usan la semilla 42. El umbral de decisión es 0,5. No se usaron SMOTE, Deep Learning ni redes neuronales.
@@ -58,9 +58,15 @@ Los pares de validación son **parte de los 2 715 pretest**, no un tercer conjun
 - `scripts/reproducir_pipeline.py`: punto de entrada para la reproducción segura. Los scripts históricos de la apertura única del test y `inferir_historico.py` permanecen en `scripts/` por trazabilidad.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
 - `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: pipeline definitivo y metadatos versionados; reproducciones locales separadas.
-- `backend/app/`: carga única de los modelos con verificación SHA-256, servicios, contratos Pydantic y rutas FastAPI. `backend/tests/`: pruebas HTTP. `frontend/`: cliente React/TypeScript V1 y vista experimental V2.
+- `backend/app/`: carga única de los modelos con verificación SHA-256, servicios, contratos Pydantic, asistente explicativo opcional y rutas FastAPI. `backend/tests/`: pruebas HTTP. `frontend/`: cliente React/TypeScript multimodelo con siete secciones y ruta V2 heredada.
 
 La API reutiliza el mismo pipeline para predicción y XAI. La guía de [explicabilidad](docs/08_explicabilidad_xai.md) explica la reconstrucción exacta del logit y sus límites; la [verificación HTTP real](docs/09_verificacion_integracion_xai.md) registra solicitudes a Uvicorn.
+
+### Interfaz multimodelo y asistente
+
+La navegación ofrece Inicio, Predicción histórica, Laboratorio interactivo, Corridas experimentales, Explicabilidad, Evaluación e Información. En fechas históricas y simulaciones se muestran juntos la probabilidad y clase de helada de la logística, la mínima e intervalo de Ridge, concordancia, observaciones cuando existen y XAI en unidades separadas. El Laboratorio tiene 21 entradas con campos numéricos y deslizadores, derivaciones sustentadas, advertencias e imputaciones visibles; A/B compara ambos modelos. Las cuatro corridas pretest cubren mínima muy baja, ligeramente bajo cero, exactamente en el umbral y ausencia de helada. Se distingue la predicción OOF guardada de la inferencia del pipeline actual.
+
+El Asistente Imata explica resultados ya calculados y mantiene un chat contextual. Funciona con respaldo determinista; Gemini es opcional mediante `GEMINI_API_KEY` configurada solo en el backend. Sin una clave no se ha verificado una llamada real al proveedor. Ver [arquitectura, seguridad, cuatro casos y límites](docs/20_integracion_final_multimodelo.md). Ninguna respuesta del asistente modifica las predicciones.
 
 ## Instalación y ejecución
 
@@ -130,15 +136,15 @@ Documentación interactiva: `http://127.0.0.1:8000/docs`. El origen CORS debe co
 
 ## Estado del frontend y módulo experimental
 
-El frontend implementa selección de fecha histórica, formulario de 12 variables, visualización de probabilidad y clase, observaciones, métricas guardadas, explicación global/local y comparación A/B. La ruta `/multimodelo` presenta la probabilidad oficial, mínima Ridge, intervalo empírico, acuerdo o discrepancia, observación histórica y aportes de ambos modelos. Un [módulo determinista](frontend/src/features/multimodel/interpretation.ts) transforma **solo la respuesta real de la API** en texto comprensible; no genera nuevas predicciones ni atribuye causas. Los detalles técnicos son expandibles. La pantalla separa el **test final del clasificador** de los **cuatro folds pretest de Ridge** y su cobertura empírica. Las consultas históricas necesitan el CSV en el servicio desplegado; los formularios manuales no. `VITE_API_BASE_URL` se configura por entorno mediante `frontend/.env.example`.
+El frontend integra ambos modelos en la consulta histórica, el laboratorio de 21 entradas, el comparador A/B y cuatro corridas pretest. Cada resultado presenta probabilidad, mínima e intervalo, acuerdo o discrepancia, XAI y una interpretación comprensible. La ruta `/multimodelo` sigue funcionando por compatibilidad, fuera de la navegación principal. Los detalles técnicos son expandibles y la evaluación separa el **test final del clasificador** de los **cuatro folds pretest de Ridge**. Las consultas históricas requieren el CSV en el servidor; las simulaciones manuales no. `VITE_API_BASE_URL` se configura por entorno mediante `frontend/.env.example`.
 
 ## Verificación del proyecto
 
-La verificación V2 del 29-11-2026 pasó **11/11 pruebas científicas**, **17/17 HTTP** y **34/34 unitarias del frontend**. Los flujos Playwright de V1 y V2 se ejecutaron contra FastAPI real con el CSV local; las capturas V2 están en `reports/figures/`. La verificación HTTP pretest midió una consulta multimodelo local en **605 ms**; es una observación de una ejecución, no una garantía para Render. El bloqueo previo de `TestClient` se debió a las restricciones de loopback del entorno administrado: la suite completa pasó al ejecutarse con acceso compatible. El [informe de cierre](docs/19_verificacion_cierre_v2.md) recoge comandos, resultados y límites. Los comandos de reproducción no vuelven a abrir el test final.
+La verificación integrada del 29-11-2026 pasó **11/11 pruebas científicas**, **20/20 HTTP** más tres subpruebas, **35/35 unitarias del frontend**, typecheck, build y **8/8 flujos Playwright** en escritorio y móvil contra FastAPI real con el CSV local. Las capturas finales están en `reports/figures/v2_final_ui/`. El [informe de verificación](docs/21_verificacion_final_integrada.md) documenta el fallo de cuantización del deslizador corregido, el bloqueo ambiental de loopback y los límites pendientes. Los comandos de reproducción no vuelven a abrir el test final.
 
 ## Asistente explicativo opcional
 
-La explicación determinista ya funciona sin proveedor externo. Se investigó [Gemini como asistente de preguntas guiadas](docs/18_propuesta_asistente_gemini.md), con clave solo en backend, respuestas validadas y respaldo determinista. **Gemini y un chatbot no están implementados**; requieren una decisión posterior y no forman parte de las predicciones científicas.
+La explicación determinista y el chat contextual funcionan sin proveedor externo. Gemini está integrado como opción del backend, con JSON validado y respaldo determinista, pero **no se ha comprobado una solicitud real** porque no hay clave configurada. Ver [guía de integración y seguridad](docs/20_integracion_final_multimodelo.md). Gemini no forma parte de las predicciones científicas.
 
 ## Limitaciones y trabajo futuro
 

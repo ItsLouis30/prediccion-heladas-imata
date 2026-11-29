@@ -12,9 +12,9 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Inicio", description: "Qué es Imata y qué puede hacer el sistema", icon: House },
   { to: "/historica", label: "Predicción histórica", description: "Consulta una fecha del registro SENAMHI", icon: CalendarSearch },
-  { to: "/laboratorio", label: "Laboratorio", description: "Simula condiciones y compara escenarios", icon: FlaskConical },
+  { to: "/laboratorio", label: "Laboratorio interactivo", description: "Simula condiciones y compara ambos modelos", icon: FlaskConical },
+  { to: "/corridas", label: "Corridas experimentales", description: "Cuatro casos reales anteriores al test", icon: GitCompareArrows },
   { to: "/explicabilidad", label: "Explicabilidad", description: "Qué factores influyen en el modelo", icon: Lightbulb },
   { to: "/evaluacion", label: "Evaluación", description: "Cómo rindió el modelo en datos nunca vistos", icon: BarChart3 },
-  { to: "/multimodelo", label: "Multimodelo experimental", description: "Ridge e intervalos sobre validación pretest", icon: GitCompareArrows },
   { to: "/informacion", label: "Información", description: "Metodología, fuentes y limitaciones", icon: BookOpen },
 ];

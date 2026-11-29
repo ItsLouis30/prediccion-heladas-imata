@@ -19,6 +19,7 @@ import { formatDate, formatNumber, formatSigned } from "@/lib/format";
 import type { GlobalExplanationOut } from "@/services/api-types";
 import { ContributionChart } from "./ContributionChart";
 import { LocalExplanation } from "./LocalExplanation";
+import { RidgeGlobalPanel, V2LocalSamplePanel } from "@/features/multimodel/V2SciencePanels";
 
 function GlobalView({ data }: { data: GlobalExplanationOut }) {
   const maxAbs = Math.max(...data.features.map((f) => f.absolute_coefficient));
@@ -218,7 +219,7 @@ export default function ExplainabilityPage() {
       <PageHeader
         eyebrow="Explicabilidad (XAI)"
         title="Qué factores influyen en el modelo"
-        description="La regresión logística es transparente: cada variable tiene un peso y cada predicción puede descomponerse exactamente en aportes. Estos valores describen cómo razona el modelo, no relaciones de causa y efecto en la atmósfera."
+        description="La regresión logística y Ridge se descomponen en aportes individuales. Los pesos describen cálculos predictivos, no relaciones de causa y efecto en la atmósfera."
       />
       <Reveal>
         <Tabs defaultValue="global">
@@ -240,6 +241,8 @@ export default function ExplainabilityPage() {
           </TabsContent>
         </Tabs>
       </Reveal>
+      <RidgeGlobalPanel />
+      <V2LocalSamplePanel />
     </>
   );
 }
