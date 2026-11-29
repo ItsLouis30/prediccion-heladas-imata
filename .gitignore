@@ -33,3 +33,5 @@ models/*
 !models/README.md
 !models/logistica_imata_v1.joblib
 !models/logistica_imata_v1.json
+!models/ridge_imata_v2_exp1.joblib
+!models/ridge_imata_v2_exp1.json

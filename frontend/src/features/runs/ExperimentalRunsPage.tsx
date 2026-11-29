@@ -7,7 +7,7 @@ import { LoadingState } from "@/components/common/LoadingState";
 import { ErrorState } from "@/components/common/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MultimodelResult } from "@/features/multimodel/MultimodelPage";
+import { MultimodelResult } from "@/features/multimodel/MultimodelResult";
 import runs from "@/lib/demo-runs.json";
 import { RIDGE_NAMES } from "@/lib/ridge-features";
 import { formatNumber, formatProbability } from "@/lib/format";

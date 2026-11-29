@@ -7,7 +7,7 @@ import { ErrorState } from "@/components/common/ErrorState";
 import { LoadingState } from "@/components/common/LoadingState";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MultimodelResult } from "@/features/multimodel/MultimodelPage";
+import { MultimodelResult } from "@/features/multimodel/MultimodelResult";
 import { useHealth, useStation } from "@/hooks/use-api";
 import { addDays, formatDate } from "@/lib/format";
 import { api } from "@/services/api-client";

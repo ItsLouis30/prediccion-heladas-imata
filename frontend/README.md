@@ -74,7 +74,7 @@ frontend/
 │   │   ├── assistant/           # Informe y chat contextual
 │   │   ├── explainability/      # XAI global/local y gráfico de aportes
 │   │   ├── evaluation/          # Evaluación científica
-│   │   ├── multimodel/           # Vista experimental logística + Ridge
+│   │   ├── multimodel/           # Resultado compartido de ambos modelos y vista heredada
 │   │   └── about/               # Información
 │   ├── hooks/use-api.ts         # TanStack Query: claves, caché, mutaciones
 │   ├── lib/                     # metadatos de variables, validación, formato, contenido documental

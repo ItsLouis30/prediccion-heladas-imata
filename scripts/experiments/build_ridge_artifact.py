@@ -1,4 +1,4 @@
-"""Entrena y serializa el Ridge experimental usando solo el pretest."""
+"""Reproduce Ridge en un área aislada; no sustituye el artefacto de inferencia."""
 from __future__ import annotations
 
 import hashlib
@@ -18,7 +18,8 @@ def digest(path: Path) -> str:
 
 
 def main():
-    output = PROJECT / "reports" / "experiments" / "multimodel_v2" / "models"
+    # Una reproducción futura queda aislada y no sobrescribe los artefactos de inferencia.
+    output = PROJECT / "models" / "reproduccion" / "ridge_v2"
     output.mkdir(parents=True, exist_ok=True)
     frame = build_ridge_frame(load_pretest())
     model = ridge_pipeline()

@@ -57,10 +57,10 @@ Los pares de validación son **parte de los 2 715 pretest**, no un tercer conjun
 - `scripts/verification/`: comprobación de métricas congeladas, modelo guardado y smoke test HTTP XAI. `scripts/notebooks/`: creación y verificaciones de notebooks y kernel.
 - `scripts/reproducir_pipeline.py`: punto de entrada para la reproducción segura. Los scripts históricos de la apertura única del test y `inferir_historico.py` permanecen en `scripts/` por trazabilidad.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
-- `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: pipeline definitivo y metadatos versionados; reproducciones locales separadas.
+- `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: los **dos pipelines usados en inferencia** y sus metadatos versionables; reproducciones locales separadas. Ridge conserva su estado científico experimental.
 - `backend/app/`: carga única de los modelos con verificación SHA-256, servicios, contratos Pydantic, asistente explicativo opcional y rutas FastAPI. `backend/tests/`: pruebas HTTP. `frontend/`: cliente React/TypeScript multimodelo con siete secciones y ruta V2 heredada.
 
-La API reutiliza el mismo pipeline para predicción y XAI. La guía de [explicabilidad](docs/08_explicabilidad_xai.md) explica la reconstrucción exacta del logit y sus límites; la [verificación HTTP real](docs/09_verificacion_integracion_xai.md) registra solicitudes a Uvicorn.
+La API reutiliza cada pipeline para su predicción y XAI. Ambos servicios comparten la verificación de existencia, metadatos y SHA-256; después validan por separado las 12 o 21 entradas y componentes del pipeline. El frontend reutiliza `MultimodelResult` en consulta histórica, laboratorio, corridas y ruta heredada. La [consolidación arquitectónica V2](docs/22_consolidacion_arquitectonica_v2.md) registra los hashes antes y después del traslado y la estructura definitiva. La guía de [explicabilidad](docs/08_explicabilidad_xai.md) explica la reconstrucción exacta del logit y sus límites; la [verificación HTTP real](docs/09_verificacion_integracion_xai.md) registra solicitudes a Uvicorn.
 
 ### Interfaz multimodelo y asistente
 
@@ -108,7 +108,7 @@ En **545** pares test elegibles (380 positivos, 165 negativos), la logística ob
 
 ## Funcionalidades de la API
 
-El backend carga el `.joblib` una vez por proceso, comprueba su SHA-256 y el orden de las 12 variables, y utiliza `src/heladas_imata/` sin llamar a `fit()` durante la inferencia. Las rutas están bajo `/api/v1` y sus esquemas tipados aparecen en OpenAPI (`/docs`).
+El backend carga ambos `.joblib` desde `models/` una vez por proceso, comprueba sus SHA-256 y el orden de 12 o 21 variables, y utiliza `src/heladas_imata/` sin llamar a `fit()` durante la inferencia. Las rutas permanecen bajo `/api/v1` y `/api/v2`, con esquemas tipados en OpenAPI (`/docs`). Ridge se integró en la aplicación sin atribuirle un test final independiente.
 
 | Método y ruta | Función | Entrada o requisito |
 |---|---|---|
@@ -140,7 +140,7 @@ El frontend integra ambos modelos en la consulta histórica, el laboratorio de 2
 
 ## Verificación del proyecto
 
-La verificación integrada del 29-11-2026 pasó **11/11 pruebas científicas**, **20/20 HTTP** más tres subpruebas, **35/35 unitarias del frontend**, typecheck, build y **8/8 flujos Playwright** en escritorio y móvil contra FastAPI real con el CSV local. Las capturas finales están en `reports/figures/v2_final_ui/`. El [informe de verificación](docs/21_verificacion_final_integrada.md) documenta el fallo de cuantización del deslizador corregido, el bloqueo ambiental de loopback y los límites pendientes. Los comandos de reproducción no vuelven a abrir el test final.
+Tras la consolidación arquitectónica del 29-11-2026 pasaron **12/12 pruebas científicas**, **20/20 HTTP** más tres subpruebas, **35/35 unitarias del frontend**, typecheck, build y **8/8 flujos Playwright** en escritorio y móvil contra FastAPI real con el CSV local. Los hashes de ambos modelos son idénticos a los anteriores al traslado. Playwright regeneró las capturas, que se restauraron para conservar la evidencia previa en `reports/figures/v2_final_ui/`. Ver [registro de consolidación](docs/22_consolidacion_arquitectonica_v2.md) y [verificación integrada anterior](docs/21_verificacion_final_integrada.md). No se reabrió el test final.
 
 ## Asistente explicativo opcional
 

@@ -1,17 +1,31 @@
 import json
+import hashlib
 import unittest
 from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 
-from backend.app.core import RidgeModelService
+from backend.app.core import ModelService, RidgeModelService
 from backend.app.schemas import MultimodelOOFOut
 from backend.app.services import read_oof_multimodel
 from heladas_imata.ridge_v2 import RIDGE_FEATURES, ridge_contributions
+from heladas_imata.config import PROJECT
 
 
 class MultimodelV2Tests(unittest.TestCase):
+    def test_inference_artifacts_are_centralized_and_verified(self):
+        for service, hash_key in ((ModelService(), "model_sha256"),
+                                  (RidgeModelService(), "joblib_sha256")):
+            self.assertEqual(service.path.parent, PROJECT / "models")
+            self.assertEqual(service.metadata_path.parent, PROJECT / "models")
+            digest = hashlib.sha256(service.path.read_bytes()).hexdigest()
+            self.assertEqual(digest, json.loads(service.metadata_path.read_text(encoding="utf-8"))[hash_key])
+            self.assertIsNotNone(service.load().pipeline, service.error)
+        former = PROJECT / "reports" / "experiments" / "multimodel_v2" / "models"
+        self.assertFalse((former / "ridge_imata_v2_exp1.joblib").exists())
+        self.assertFalse((former / "ridge_imata_v2_exp1.json").exists())
+
     def test_ridge_artifact_contract_and_reconstruction(self):
         service = RidgeModelService().load()
         self.assertIsNotNone(service.pipeline)

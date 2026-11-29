@@ -17,7 +17,7 @@ it("muestra respaldo sin clave y limpia el chat al cambiar el contexto", async (
   expect(await screen.findByText("El intervalo describe incertidumbre empírica.")).toBeInTheDocument();
   await user.click(screen.getByText("Preguntar sobre este resultado"));
   await user.click(screen.getByRole("button", { name: "¿Qué significa este intervalo?" }));
-  await user.click(screen.getByRole("button", { name: "Preguntar", exact: true }));
+  await user.click(screen.getByRole("button", { name: /^Preguntar$/ }));
   expect(await screen.findByText("Pregunta:")).toBeInTheDocument();
   expect(calls.filter((call) => call.path === "/assistant").length).toBeGreaterThanOrEqual(2);
   view.rerender(<AppProviders client={client}><AssistantPanel context={{ mode: "features", features: { ...EMPTY_RIDGE, tmin_t: -5 } }} /></AppProviders>);

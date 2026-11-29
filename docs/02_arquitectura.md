@@ -6,7 +6,7 @@
 
 Un segundo flujo añade nueve características calculadas hasta `t` (21 en total) y usa Ridge para estimar la temperatura mínima horaria observada en `t+1`. Los dos modelos tienen objetivos y artefactos distintos. La clasificación oficial fue seleccionada con validación 2019–2022 y evaluada una vez en el test 2023–2024-06. Ridge conserva resultados de cuatro folds **pretest** y un intervalo empírico temporal; no se le atribuye un test independiente.
 
-`src/heladas_imata/` implementa lectura, características, pipelines y XAI. `configs/` fija protocolos e integridad; `notebooks/` documenta el ciclo docente; `scripts/` contiene descarga, reproducción segura y verificaciones. Los artefactos y métricas oficiales permanecen separados de `reports/experiments/multimodel_v2/`.
+`src/heladas_imata/` implementa lectura, características, pipelines y XAI. `configs/` fija protocolos e integridad; `notebooks/` documenta el ciclo docente; `scripts/` contiene descarga, reproducción segura y verificaciones. Los dos pipelines usados en inferencia y sus metadatos están en `models/`; las métricas oficiales permanecen en `reports/metrics/` y las evidencias pretest de Ridge en `reports/experiments/multimodel_v2/`. La reorganización y sus hashes se detallan en [la consolidación arquitectónica](22_consolidacion_arquitectonica_v2.md).
 
 ## Flujo de aplicación
 

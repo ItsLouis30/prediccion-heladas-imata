@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { ErrorState } from "@/components/common/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MultimodelResult } from "@/features/multimodel/MultimodelPage";
+import { MultimodelResult } from "@/features/multimodel/MultimodelResult";
 import { EMPTY_RIDGE, physicalErrors } from "@/lib/ridge-features";
 import { formatNumber, formatProbability } from "@/lib/format";
 import { api } from "@/services/api-client";
