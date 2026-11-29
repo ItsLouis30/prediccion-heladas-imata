@@ -69,7 +69,7 @@ describe("Navegación y estados", () => {
     expect(await screen.findByRole("heading", { name: "Acerca del proyecto" }, { timeout: 8000 })).toBeInTheDocument();
     const nav = screen.getAllByRole("navigation", { name: "Navegación principal" })[0];
     const labels = Array.from(nav.querySelectorAll("a")).map((a) => a.getAttribute("aria-label"));
-    expect(labels).toEqual(["Inicio", "Predicción histórica", "Laboratorio", "Explicabilidad", "Evaluación", "Información"]);
+    expect(labels).toEqual(["Inicio", "Predicción histórica", "Laboratorio", "Explicabilidad", "Evaluación", "Multimodelo experimental", "Información"]);
   });
 
   it("deshabilita la consulta histórica si el CSV no está en el servidor", async () => {

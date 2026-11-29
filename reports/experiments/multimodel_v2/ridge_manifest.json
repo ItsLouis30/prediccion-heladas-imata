@@ -1,0 +1,18 @@
+{
+  "script": "c5cddba052cb065cf77d889feddd6076e01e02672349a336b57935a11c6e52ab",
+  "config": "7c7f3d2f0b869bb9bef12aa4da051c33b0f67b836afb954b798cda1f21ece86f",
+  "outputs": {
+    "ridge_coherence_cases.csv": "6d7ab23133b6f267dd70bae9710a0a9959bc010ce89155e36142e7cf6cac79a5",
+    "ridge_coherence_summary.csv": "50f0ac4fa49edd13b876cca25ddc45b68c30bd54f9b3b0af5780b27ee25d6b5a",
+    "ridge_interval_summary.csv": "055187920244af0e84cbd27cdf19aa6a1f1368985680b42d613c52f234a66a79",
+    "ridge_intervals_by_date.csv": "14856ddd8f68fafe0bd1218b6b4bdc947520c372ac136e4551a5e6ea6b5174bf",
+    "ridge_oof_predictions.csv": "8f1f1c2876ac4d6753709ff2007aec6bdbce33fba88cafc3dca2ef824242c2e6",
+    "ridge_residuals_by_month.csv": "c8af841fc29ff76fd242b7f562333b60d192ae5aa6bd1d2d3e4febcea9b98d0b",
+    "ridge_residuals_by_range.csv": "cd4e69149c50f04c4f00ea3de39e26daf42977cb072db6a6cf6bf95246d309b7",
+    "ridge_residuals_by_year.csv": "e64f6798c095430f9ad99cb6e7a3e1e55869a4b1bbee46a5398c8702ae8665a5",
+    "ridge_xai_reconstruction.csv": "d58a9f15554a8f88f2ab779527e8b11d12ab536c0b4eb3f7a88c9809f5e51baf",
+    "ridge_xai_summary.json": "9d5ec695a0fa51bda1174fb8f14040fee08972a50100780d7ee7fe1cd699d5f9"
+  },
+  "test_used": false,
+  "external_validation_used": false
+}

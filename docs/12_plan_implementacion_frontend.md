@@ -1,6 +1,6 @@
 # Plan de implementación del frontend de Imata
 
-**Estado:** arquitectura preparada; aplicación aún no implementada. La futura referencia visual de Dribbble se usará como inspiración, sin copiarla literalmente. El frontend consumirá exclusivamente resultados del FastAPI existente; no entrenará ni calculará predicciones por su cuenta.
+**Estado:** plan base cumplido para las vistas V1 y una vista experimental V2. La referencia visual de Dribbble se usa solo como inspiración. El frontend consume exclusivamente resultados de FastAPI; no entrena ni calcula predicciones por su cuenta. Las rutas V2 y la vista `/multimodelo` se documentan en [integracion_multimodelo_v2](16_integracion_multimodelo_v2.md).
 
 ## 1. Punto de partida y alcance
 
@@ -151,7 +151,7 @@ Las etapas son secuenciales. Cada entrega debe poder revisarse sin alterar backe
 - **Pruebas:** Vitest + React Testing Library para validación de 12 campos, formato de fechas, estados y cliente HTTP; Playwright para navegación, histórico, laboratorio, XAI y evaluación. Usar respuestas controladas solo en pruebas de UI y una pasada de integración contra FastAPI real. Los contratos deben revisarse con `/openapi.json`; [smoke test XAI](../scripts/verification/smoke_xai_http.py) es referencia del backend, no sustituto de la prueba desde navegador. No reejecutar el notebook 07.
 - **Accesibilidad:** etiquetas y unidades asociadas a inputs, errores anunciables, foco visible, navegación por teclado, semántica de tablas y gráficos con resumen textual. Coral, ámbar y verde siempre con texto e icono/valor; verificar contraste de la paleta en sus usos reales. Respetar reducción de movimiento si se incorporan transiciones.
 - **Despliegue:** `VITE_API_BASE_URL` es la URL pública de FastAPI por entorno; se configurará al implementar, con `.env.example` hoy vacío. Para desarrollo, FastAPI permite `http://localhost:5173` por defecto; el origen público exacto debe añadirse a `IMATA_CORS_ORIGINS`. Un proxy de Vite puede facilitar desarrollo local, pero no corrige CORS de producción. El hosting de la SPA necesita fallback a `index.html` para rutas del cliente. Confirmar que la API y su CSV autorizado estén disponibles antes de activar la vista histórica pública. Ninguna credencial, CSV ni `.joblib` irá en el bundle.
-- **Aceptación global:** build y chequeo TypeScript sin errores; cinco pantallas completas; datos de respuesta reales; 12 X exactas; 11 rutas mapeadas; estados 200/422/404/503/red; límites científicos visibles; móvil y teclado verificados; pruebas y despliegue documentados. Hoy estos criterios son **futuros**, no pruebas ya realizadas.
+- **Aceptación global:** build y chequeo TypeScript sin errores; pantallas V1 más la vista experimental V2; datos de respuesta reales; 12 X exactas en V1; rutas V1/V2 mapeadas; estados 200/422/404/503/red; límites científicos visibles; pruebas y despliegue documentados. La vista multimodelo mantiene sus restricciones experimentales.
 
 ## 10. Riesgos y decisiones pendientes
 

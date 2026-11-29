@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "outer_validation_years": [2019, 2020, 2021, 2022],
+  "calibration_rule": "last_available_training_year",
+  "interval_coverage_target": 0.9,
+  "interval_quantile_method": "finite_sample_absolute_residual_quantile",
+  "bias_correction_rule": "calibration_mean_residual_from_previous_year",
+  "success_rule": {
+    "raw_or_corrected_mae_beats_persistence_in_years": 3,
+    "mean_mae_gain_vs_persistence_celsius": 0.1,
+    "mean_interval_coverage_minimum": 0.8,
+    "interval_width_must_be_reported": true,
+    "xai_reconstruction_max_abs_error": 1e-10
+  },
+  "test_used": false,
+  "external_validation_used": false
+}

@@ -1,0 +1,5 @@
+case,n,classification_errors,regression_threshold_errors
+both_frost,1089,56,56
+both_no_frost,291,78,78
+classification_frost_regression_no,15,8,7
+classification_no_regression_frost,16,9,7

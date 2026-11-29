@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "source_scope": "pretest_only_before_2023-01-01",
+  "validation_years": [2019, 2020, 2021, 2022],
+  "classification_threshold": 0.5,
+  "classification_success_rule": {
+    "minimum_mean_balanced_accuracy_gain": 0.01,
+    "minimum_years_improved": 3,
+    "maximum_yearly_balanced_accuracy_drop": 0.02,
+    "maximum_brier_mean_increase": 0.005
+  },
+  "regression_success_rule": {
+    "minimum_years_beating_persistence_mae": 3,
+    "minimum_mean_mae_gain_vs_persistence": 0.1,
+    "minimum_mean_rmse_gain_vs_persistence": 0.1,
+    "no_material_worsening_below_zero_mae": 0.2
+  },
+  "new_features": [
+    "tmin_delta1", "tmin_delta2", "tmin_std3", "temp_range_t",
+    "rh_std3", "rain_sum3", "rain_sum7", "hourly_temp_std_t", "hourly_rh_std_t"
+  ],
+  "classification_candidates": [
+    "logistica_oficial", "logistica_extendida", "random_forest_extendida",
+    "hist_gradient_boosting", "svc_rbf"
+  ],
+  "regression_candidates": [
+    "persistencia", "climatologia_mensual", "ridge_extendida",
+    "random_forest_extendida", "hist_gradient_boosting"
+  ],
+  "test_used_for_selection": false
+}

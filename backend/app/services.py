@@ -10,6 +10,7 @@ from fastapi import HTTPException
 from heladas_imata.config import FEATURES, PROJECT, source_path
 from heladas_imata.features import aggregate_daily
 from heladas_imata.inference import predict_features
+from heladas_imata.ridge_v2 import RIDGE_FEATURES, extended_features, ridge_contributions
 from heladas_imata.explainability import global_explanation, local_explanation
 
 FIRST = date(2015, 1, 1)
@@ -119,3 +120,63 @@ def scenario_warnings(features: pd.DataFrame, pipeline) -> list[str]:
     if np.any(abs(scaled) > 4):
         warnings.append("Alguna variable está a más de cuatro escalas de entrenamiento; no se dispone de rangos históricos exactos")
     return warnings
+
+
+def historical_multimodel_features(emission: date) -> tuple[pd.DataFrame, pd.DataFrame, float | None]:
+    """Construye ambas entradas hasta t y devuelve la observación t+1 solo para comparación histórica."""
+    valid_date(emission)
+    if emission >= LAST:
+        raise HTTPException(422, detail="No hay fecha objetivo siguiente dentro de la cobertura")
+    raw = read_hourly(max(FIRST, emission - timedelta(days=7)), emission + timedelta(days=1))
+    if raw.empty:
+        raise HTTPException(404, detail="No hay observaciones para esa fecha")
+    daily = aggregate_daily(raw, allow_reserved=True)
+    day = pd.Timestamp(emission)
+    target = day + pd.Timedelta(days=1)
+    if day not in daily.index or daily.loc[day, "ntemp"] < 20:
+        raise HTTPException(422, detail="La fecha de emisión requiere al menos 20 temperaturas horarias válidas")
+    logistic = daily.loc[[day], FEATURES].copy()
+    extras = extended_features(raw).reindex([day])
+    ridge = logistic.copy()
+    for name in extras.columns:
+        ridge[name] = extras[name]
+    ridge = ridge[RIDGE_FEATURES]
+    observed = None
+    if target in daily.index and daily.loc[target, "ntemp"] >= 20:
+        observed = float(daily.loc[target, "tmin_t"])
+    return logistic, ridge, observed
+
+
+def ridge_result(service, features: pd.DataFrame) -> dict:
+    if service.pipeline is None or service.metadata is None:
+        raise HTTPException(503, detail="Modelo Ridge experimental no disponible o inválido")
+    if features.columns.tolist() != RIDGE_FEATURES:
+        raise HTTPException(422, detail="Orden de características Ridge incompatible")
+    explanation = ridge_contributions(service.pipeline, features)[0]
+    q = float(service.metadata["interval_q90_c"])
+    explanation["lower_c"] = explanation["prediction_c"] - q
+    explanation["upper_c"] = explanation["prediction_c"] + q
+    return explanation
+
+
+def multimodel_agreement(probability: float, ridge_prediction: float) -> str:
+    logistic_frost = probability >= 0.5
+    ridge_frost = ridge_prediction <= 0
+    if logistic_frost and ridge_frost:
+        return "ambos_helada"
+    if not logistic_frost and not ridge_frost:
+        return "ambos_no_helada"
+    if logistic_frost:
+        return "logistica_helada_ridge_no_helada"
+    return "logistica_no_helada_ridge_helada"
+
+
+def read_oof_multimodel(offset: int, limit: int) -> tuple[int, list[dict]]:
+    base = PROJECT / "reports" / "experiments" / "multimodel_v2"
+    pred = pd.read_csv(base / "ridge_oof_predictions.csv")
+    intervals = pd.read_csv(base / "ridge_intervals_by_date.csv")
+    joined = pred.merge(intervals[["fold_anio", "target_date", "lower_c", "upper_c"]], on=["fold_anio", "target_date"], how="left")
+    joined["agreement"] = [multimodel_agreement(p, r) for p, r in zip(joined.p_logistica, joined.ridge_pred_c)]
+    rows = joined.iloc[offset:offset + limit]
+    rows = rows.rename(columns={"lower_c": "ridge_lower_c", "upper_c": "ridge_upper_c"})
+    return len(joined), rows[["emission_date", "target_date", "fold_anio", "observed_min_c", "ridge_pred_c", "ridge_lower_c", "ridge_upper_c", "p_logistica", "classification_frost", "regression_frost", "agreement"]].to_dict(orient="records")

@@ -9,6 +9,7 @@ const HistoricalPage = lazy(() => import("@/features/historical/HistoricalPage")
 const PredictionPage = lazy(() => import("@/features/prediction/PredictionPage"));
 const ExplainabilityPage = lazy(() => import("@/features/explainability/ExplainabilityPage"));
 const EvaluationPage = lazy(() => import("@/features/evaluation/EvaluationPage"));
+const MultimodelPage = lazy(() => import("@/features/multimodel/MultimodelPage"));
 const AboutPage = lazy(() => import("@/features/about/AboutPage"));
 
 export const routes: RouteObject[] = [
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
           { path: "laboratorio", element: <PredictionPage /> },
           { path: "explicabilidad", element: <ExplainabilityPage /> },
           { path: "evaluacion", element: <EvaluationPage /> },
+          { path: "multimodelo", element: <MultimodelPage /> },
           { path: "informacion", element: <AboutPage /> },
           { path: "*", element: <NotFoundPage /> },
         ],

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -10,16 +10,19 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from heladas_imata.config import FEATURES
 from heladas_imata.explainability import global_explanation
-from .core import ModelService, allowed_origins, data_available
+from .core import ModelService, RidgeModelService, allowed_origins, data_available
 from .schemas import (ComparisonOut, ExplanationOut, FeaturesIn, GlobalExplanationOut, HealthOut, HistoricalIn,
-                      MetricsOut, ObservationsOut, PredictionOut, ScenarioIn, ScenarioOut, StationOut)
+                      MetricsOut, ObservationsOut, PredictionOut, ScenarioIn, ScenarioOut, StationOut,
+                      RidgeFeaturesIn, MultimodelOut, MultimodelOOFOut)
 from .services import (FIRST, LAST, explain, historical_features, predict, scenario_warnings,
-                       read_hourly, saved_metrics, station, valid_date)
+                       read_hourly, saved_metrics, station, valid_date, historical_multimodel_features,
+                       ridge_result, multimodel_agreement, read_oof_multimodel)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.model = ModelService().load()  # Una carga por proceso, sin fit().
+    app.state.ridge = RidgeModelService().load()
     yield
 
 
@@ -31,6 +34,10 @@ app.add_middleware(CORSMiddleware, allow_origins=allowed_origins(), allow_creden
 
 def model(request: Request) -> ModelService:
     return request.app.state.model
+
+
+def ridge_model(request: Request) -> RidgeModelService:
+    return request.app.state.ridge
 
 
 @app.get("/api/v1/health", response_model=HealthOut)
@@ -150,3 +157,53 @@ def explanation_scenarios(body: ScenarioIn, request: Request):
             "probability_difference_percentage_points": 100 * (modified["frost_probability"] - original["frost_probability"]),
             "contribution_changes_log_odds": {name: b[name] - a[name] for name in FEATURES},
             "class_changed": original["frost_class"] != modified["frost_class"], "warnings": warnings}
+
+
+def ridge_frame(body: RidgeFeaturesIn) -> pd.DataFrame:
+    from heladas_imata.ridge_v2 import RIDGE_FEATURES
+    return pd.DataFrame([[getattr(body, name) for name in RIDGE_FEATURES]], columns=RIDGE_FEATURES, dtype=float)
+
+
+def multimodel_response(request: Request, logistic_features: pd.DataFrame, ridge_features: pd.DataFrame,
+                        emission: date | None, observed: float | None, source: str, scope: str):
+    logistic_service = model(request)
+    logistic_prediction = predict(logistic_service, logistic_features, emission)
+    logistic_explanation = explain(logistic_service, logistic_features, emission)
+    ridge_service = ridge_model(request)
+    if ridge_service.pipeline is None or ridge_service.metadata is None:
+        raise HTTPException(503, detail="Modelo Ridge experimental no disponible o inválido")
+    ridge_explanation = ridge_result(ridge_service, ridge_features)
+    agreement = multimodel_agreement(logistic_prediction["frost_probability"], ridge_explanation["prediction_c"])
+    limitations = list(dict.fromkeys(logistic_prediction["limitations"] + ridge_service.metadata["limitations"] + ["Las salidas responden a objetivos distintos; la concordancia no demuestra causalidad", "Intervalo empírico temporal sin garantía nominal ante dependencia temporal"]))
+    return {"station": "IMATA", "emission_date": emission,
+            "target_date": emission + timedelta(days=1) if emission else None,
+            "logistic": logistic_explanation, "ridge": ridge_explanation,
+            "agreement": agreement, "observed_target_min_c": observed,
+            "source": source, "scope": scope,
+            "model_versions": {"logistica": logistic_service.metadata["model_version"], "ridge": ridge_service.metadata["model_version"]},
+            "limitations": limitations}
+
+
+@app.post("/api/v2/multimodel/features", response_model=MultimodelOut)
+def multimodel_features(body: RidgeFeaturesIn, request: Request):
+    ridge_features = ridge_frame(body)
+    logistic_features = ridge_features[FEATURES]
+    return multimodel_response(request, logistic_features, ridge_features, None, None,
+                               "pipeline experimental Ridge + modelo oficial", "Entrada manual experimental; no es pronóstico operativo")
+
+
+@app.post("/api/v2/multimodel/historical", response_model=MultimodelOut)
+def multimodel_historical(body: HistoricalIn, request: Request):
+    station(body.station)
+    logistic_features, ridge_features, observed = historical_multimodel_features(body.emission_date)
+    return multimodel_response(request, logistic_features, ridge_features, body.emission_date, observed,
+                               "SENAMHI GBON/RBON + pipelines experimentales", "Inferencia histórica; la observación t+1 se muestra solo para comparación retrospectiva")
+
+
+@app.get("/api/v2/multimodel/oof", response_model=MultimodelOOFOut)
+def multimodel_oof(offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
+    try:
+        total, items = read_oof_multimodel(offset, limit)
+    except (OSError, ValueError, KeyError, pd.errors.ParserError) as exc:
+        raise HTTPException(503, detail="Predicciones OOF experimentales no disponibles") from exc
+    return {"source": "resultados OOF pretest guardados", "scope": "validación temporal 2019–2022; no es test ni pronóstico operativo", "total": total, "offset": offset, "limit": limit, "items": items}

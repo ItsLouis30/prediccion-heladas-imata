@@ -199,6 +199,30 @@ export interface ScenarioOut {
   warnings: string[];
 }
 
+export interface RidgeFeatureContributionOut {
+  name: string; input_value: number | null; used_value: number; imputed: boolean;
+  transformed_value: number; coefficient_standardized: number; contribution_c: number;
+}
+export interface RidgeExplanationOut {
+  prediction_c: number; lower_c: number; upper_c: number; reconstructed_c: number;
+  numerical_difference_c: number; intercept_c: number; features: RidgeFeatureContributionOut[];
+  top_warming: string[]; top_cooling: string[]; imputed_features: string[];
+}
+export interface MultimodelOut {
+  station: string; emission_date: IsoDate | null; target_date: IsoDate | null;
+  logistic: ExplanationOut; ridge: RidgeExplanationOut; agreement: string;
+  observed_target_min_c: number | null; source: string; scope: string;
+  model_versions: Record<string, string>; limitations: string[];
+}
+export interface MultimodelOOFRow {
+  emission_date: IsoDate; target_date: IsoDate; fold_anio: number; observed_min_c: number;
+  ridge_pred_c: number; ridge_lower_c: number; ridge_upper_c: number; p_logistica: number;
+  classification_frost: number; regression_frost: number; agreement: string;
+}
+export interface MultimodelOOFOut {
+  source: string; scope: string; total: number; offset: number; limit: number; items: MultimodelOOFRow[];
+}
+
 /** Error de validación de FastAPI (422). */
 export interface ValidationIssue {
   loc: Array<string | number>;

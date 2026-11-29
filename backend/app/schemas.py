@@ -59,6 +59,18 @@ class FeaturesIn(BaseModel):
         return value
 
 
+class RidgeFeaturesIn(FeaturesIn):
+    tmin_delta1: float | None
+    tmin_delta2: float | None
+    tmin_std3: float | None
+    temp_range_t: float | None
+    rh_std3: float | None
+    rain_sum3: float | None
+    rain_sum7: float | None
+    hourly_temp_std_t: float | None
+    hourly_rh_std_t: float | None
+
+
 class HistoricalIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     station: str
@@ -218,3 +230,63 @@ class ScenarioOut(BaseModel):
     contribution_changes_log_odds: dict[str, float]
     class_changed: bool
     warnings: list[str]
+
+
+class RidgeFeatureContributionOut(BaseModel):
+    name: str
+    input_value: float | None
+    used_value: float
+    imputed: bool
+    transformed_value: float
+    coefficient_standardized: float
+    contribution_c: float
+
+
+class RidgeExplanationOut(BaseModel):
+    prediction_c: float
+    lower_c: float
+    upper_c: float
+    reconstructed_c: float
+    numerical_difference_c: float
+    intercept_c: float
+    features: list[RidgeFeatureContributionOut]
+    top_warming: list[str]
+    top_cooling: list[str]
+    imputed_features: list[str]
+
+
+class MultimodelOut(BaseModel):
+    station: str
+    emission_date: date | None
+    target_date: date | None
+    logistic: ExplanationOut
+    ridge: RidgeExplanationOut
+    agreement: str
+    observed_target_min_c: float | None
+    source: str
+    scope: str
+    model_versions: dict[str, str]
+    limitations: list[str]
+
+
+class MultimodelOOFRow(BaseModel):
+    emission_date: date
+    target_date: date
+    fold_anio: int
+    observed_min_c: float
+    ridge_pred_c: float
+    ridge_lower_c: float
+    ridge_upper_c: float
+    p_logistica: float
+    classification_frost: int
+    regression_frost: int
+    agreement: str
+
+
+class MultimodelOOFOut(BaseModel):
+    source: str
+    scope: str
+    total: int
+    offset: int
+    limit: int
+    items: list[MultimodelOOFRow]

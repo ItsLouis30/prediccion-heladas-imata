@@ -1,6 +1,6 @@
 # Predicción de heladas meteorológicas en Imata
 
-Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema de Machine Learning supervisado tradicional para estimar la probabilidad de helada meteorológica en la siguiente fecha de observación de la estación Imata, Arequipa, Perú. El proyecto reúne datos verificables, notebooks, validación temporal, un modelo exportado, pruebas y una API FastAPI. El frontend aún no está implementado.
+Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema de Machine Learning supervisado tradicional para estimar la probabilidad de helada meteorológica en la siguiente fecha de observación de la estación Imata, Arequipa, Perú. El proyecto reúne datos verificables, notebooks, validación temporal, modelos exportados, pruebas, API FastAPI y cliente React/TypeScript. La vista multimodelo V2 es experimental.
 
 ## Problema, objetivos y ODS 13
 
@@ -10,7 +10,7 @@ Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema
 
 ## Estado de las fases
 
-Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La **fase 8** también se investigó posteriormente, de forma aislada y solo con datos anteriores a 2023; no produjo una mejora material y no reemplazó el modelo oficial. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. La siguiente fase de desarrollo es el frontend.
+Están completados la investigación de datos, los notebooks 01–08, cuatro folds de validación 2019–2022, el entrenamiento definitivo en **2 715** pares de 2015–2022, la **evaluación única** de **545** pares elegibles con objetivo entre 2023-01-01 y 2024-06-30, la exportación del modelo y la API FastAPI con explicabilidad XAI. La **fase 8** también se investigó posteriormente, de forma aislada y solo con datos anteriores a 2023; no produjo una mejora material y no reemplazó el modelo oficial. La apertura irreversible está en [test_apertura.json](reports/metrics/test_apertura.json); no debe repetirse. La validación externa posterior a junio de 2024 sigue pendiente por falta de una serie horaria compatible verificada. El frontend V1 y la vista experimental V2 están implementados; la integración operativa queda fuera de alcance.
 
 ## Fuente y condiciones de uso
 
@@ -30,7 +30,7 @@ El proyecto sigue las diez fases del material de la profesora, documentadas con 
 | 6. Entrenamiento | Pipelines ajustados dentro de cada fold; configuración y semilla 42 congeladas. Tras seleccionar logística en validación, entrenamiento definitivo con 2 715 pares de 2015–2022. Notebooks 05–06 y scripts de `scripts/training/`. |
 | 7. Evaluación | Cuatro folds cronológicos; balanced accuracy primaria, recall, especificidad, F1 de ambas clases, matriz de confusión y Brier. Test independiente evaluado una vez, registrado en el notebook 07 y [docs/04_evaluacion_final.md](docs/04_evaluacion_final.md). |
 | 8. Optimización de hiperparámetros | **Investigación experimental completada:** 20 configuraciones de regresión logística con validación temporal anidada usando solo datos pretest. La mejora fue marginal; se conserva el modelo oficial y el test histórico no se usó para seleccionar parámetros. Ver notebook 09 e [informe de fase 8](docs/11_optimizacion_hiperparametros.md). |
-| 9. Implementación | Pipeline `.joblib` con metadatos, inferencia y API FastAPI versionada con XAI. El frontend React/TypeScript es la siguiente fase. |
+| 9. Implementación | Pipelines `.joblib` con metadatos, inferencia, API FastAPI versionada con XAI y cliente React/TypeScript. Ridge V2 permanece experimental. |
 | 10. Mantenimiento | Hashes, pruebas, scripts de reproducción y límites de uso documentados. El monitoreo con datos nuevos y cualquier reentrenamiento requieren una fuente reciente compatible y un protocolo nuevo; aún no son un servicio operativo. |
 
 La configuración exacta está en [experimento.json](configs/experimento.json). El `SimpleImputer` usa la mediana; `StandardScaler` se aplica a la logística. El árbol usa profundidad máxima 4 y mínimo 30 ejemplos por hoja; Random Forest usa 200 árboles y mínimo 10 por hoja. Los tres métodos usan la semilla 42. El umbral de decisión es 0,5. No se usaron SMOTE, Deep Learning ni redes neuronales.
@@ -58,7 +58,7 @@ Los pares de validación son **parte de los 2 715 pretest**, no un tercer conjun
 - `scripts/reproducir_pipeline.py`: punto de entrada para la reproducción segura. Los scripts históricos de la apertura única del test y `inferir_historico.py` permanecen en `scripts/` por trazabilidad.
 - `reports/metrics/` y `reports/figures/`: resultados y gráficos de validación y test.
 - `data/`: instrucciones, descargador y manifiesto; el CSV local se ignora por tamaño. `models/`: pipeline definitivo y metadatos versionados; reproducciones locales separadas.
-- `backend/app/`: carga única del modelo con verificación SHA-256, servicios, contratos Pydantic y rutas FastAPI. `backend/tests/`: pruebas HTTP. `frontend/`: reservado para React/TypeScript, todavía sin aplicación.
+- `backend/app/`: carga única de los modelos con verificación SHA-256, servicios, contratos Pydantic y rutas FastAPI. `backend/tests/`: pruebas HTTP. `frontend/`: cliente React/TypeScript V1 y vista experimental V2.
 
 La API reutiliza el mismo pipeline para predicción y XAI. La guía de [explicabilidad](docs/08_explicabilidad_xai.md) explica la reconstrucción exacta del logit y sus límites; la [verificación HTTP real](docs/09_verificacion_integracion_xai.md) registra solicitudes a Uvicorn.
 
@@ -126,11 +126,11 @@ $env:IMATA_CORS_ORIGINS='http://localhost:5173'
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Documentación interactiva: `http://127.0.0.1:8000/docs`. El origen CORS debe corresponder al del futuro frontend; `IMATA_SOURCE_CSV` es una sobreescritura opcional para pruebas. Las rutas de predicción manual, escenarios, métricas y explicación global funcionan sin el CSV; las consultas históricas y observaciones lo requieren. Ver [backend/README.md](backend/README.md) y [docs/06_backend_api.md](docs/06_backend_api.md).
+Documentación interactiva: `http://127.0.0.1:8000/docs`. El origen CORS debe corresponder al frontend; `IMATA_SOURCE_CSV` es una sobreescritura opcional para pruebas. Las rutas de predicción manual, escenarios, métricas, explicación global y el OOF experimental funcionan sin el CSV; las consultas históricas y observaciones lo requieren. Ver [backend/README.md](backend/README.md), [docs/06_backend_api.md](docs/06_backend_api.md) y [docs/16_integracion_multimodelo_v2.md](docs/16_integracion_multimodelo_v2.md).
 
-## Preparación para el frontend
+## Estado del frontend y módulo experimental
 
-El frontend puede implementar selección de fecha histórica, formulario de 12 variables, visualización de probabilidad y clase, observaciones, métricas guardadas, explicación global/local y comparación A/B. Debe usar los esquemas OpenAPI como contrato, conservar las unidades y mostrar las contribuciones XAI como **log-odds**, distintas de puntos porcentuales de probabilidad. Debe indicar cuándo faltan datos históricos (503) y mostrar los errores de validación (422). La explicación histórica necesita el CSV en el servicio desplegado; el formulario manual no. El [plan de implementación](docs/12_plan_implementacion_frontend.md), la [guía XAI](docs/08_explicabilidad_xai.md) y el [smoke test HTTP](scripts/verification/smoke_xai_http.py) constituyen la guía técnica. `VITE_API_BASE_URL` se configurará durante el desarrollo con la URL del backend de cada entorno; la plantilla `frontend/.env.example` está vacía. **Esta fase aún no crea frontend.**
+El frontend implementa selección de fecha histórica, formulario de 12 variables, visualización de probabilidad y clase, observaciones, métricas guardadas, explicación global/local y comparación A/B. La ruta experimental `/multimodelo` consume las rutas V2 para mostrar Ridge, intervalo empírico y discrepancias sin modificar V1. Conserva las contribuciones logísticas como **log-odds** y las Ridge en °C, con sus limitaciones visibles. Las consultas históricas necesitan el CSV en el servicio desplegado; los formularios manuales no. `VITE_API_BASE_URL` se configura por entorno mediante `frontend/.env.example`.
 
 ## Verificación del proyecto
 

@@ -18,6 +18,7 @@ import type {
   ScenarioOut,
   StationOut,
   ValidationIssue,
+  MultimodelOut, MultimodelOOFOut,
 } from "./api-types";
 
 export type ApiErrorKind =
@@ -155,7 +156,27 @@ export const api = {
   explainHistorical: (body: HistoricalIn) =>
     request<ExplanationOut>("/explain/historical", { method: "POST", body, timeoutMs: HISTORICAL_TIMEOUT_MS }),
   explainScenarios: (body: ScenarioIn) => request<ScenarioOut>("/explain/scenarios", { method: "POST", body }),
+  multimodelHistorical: (body: HistoricalIn) => requestExperimental<MultimodelOut>("/multimodel/historical", { method: "POST", body, timeoutMs: HISTORICAL_TIMEOUT_MS }),
+  multimodelOOF: (offset = 0, limit = 50, signal?: AbortSignal) => requestExperimental<MultimodelOOFOut>("/multimodel/oof", { query: { offset, limit }, signal }),
 };
+
+async function requestExperimental<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const url = new URL(`${getApiBaseUrl()}/api/v2${path}`);
+  for (const [key, value] of Object.entries(options.query ?? {})) url.searchParams.set(key, String(value));
+  const controller = new AbortController(); let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  const onAbort = () => controller.abort(); options.signal?.addEventListener("abort", onAbort);
+  try {
+    const response = await fetch(url, { method: options.method ?? "GET", headers: options.body !== undefined ? { "Content-Type": "application/json" } : undefined, body: options.body !== undefined ? JSON.stringify(options.body) : undefined, signal: controller.signal });
+    if (!response.ok) throw await parseError(response);
+    return (await response.json()) as T;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if (timedOut) throw new ApiError("timeout", "La consulta tardó demasiado en responder.");
+    if (options.signal?.aborted) throw error;
+    throw new ApiError("network", "No se pudo conectar con el módulo experimental.");
+  } finally { clearTimeout(timer); options.signal?.removeEventListener("abort", onAbort); }
+}
 
 export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError;

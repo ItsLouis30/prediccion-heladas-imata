@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 
 from heladas_imata.config import FEATURES, PROJECT, source_path
+from heladas_imata.ridge_v2 import RIDGE_FEATURES
 
 
 class ModelService:
@@ -46,6 +47,32 @@ class ModelService:
                 raise ValueError("Clases del modelo incompatibles")
             self.pipeline, self.metadata, self.error = pipeline, metadata, None
         except Exception as exc:  # Artefacto ausente, corrupto o incompatible: API degradada.
+            self.pipeline, self.metadata, self.error = None, None, str(exc)
+        return self
+
+
+class RidgeModelService:
+    """Carga aislada del pipeline experimental; nunca modifica el oficial."""
+    def __init__(self):
+        self.path = PROJECT / "reports" / "experiments" / "multimodel_v2" / "models" / "ridge_imata_v2_exp1.joblib"
+        self.metadata_path = PROJECT / "reports" / "experiments" / "multimodel_v2" / "models" / "ridge_imata_v2_exp1.json"
+        self.pipeline = None
+        self.metadata = None
+        self.error = None
+
+    def load(self):
+        try:
+            import joblib
+            if not self.path.is_file() or not self.metadata_path.is_file():
+                raise FileNotFoundError("Falta el pipeline Ridge experimental o sus metadatos")
+            metadata = json.loads(self.metadata_path.read_text(encoding="utf-8"))
+            if hashlib.sha256(self.path.read_bytes()).hexdigest() != metadata.get("joblib_sha256"):
+                raise ValueError("SHA-256 del pipeline Ridge no coincide con sus metadatos")
+            pipeline = joblib.load(self.path)
+            if metadata.get("features_ordered") != RIDGE_FEATURES or pipeline.named_steps["imputer"].n_features_in_ != len(RIDGE_FEATURES):
+                raise ValueError("Contrato de características Ridge incompatible")
+            self.pipeline, self.metadata, self.error = pipeline, metadata, None
+        except Exception as exc:
             self.pipeline, self.metadata, self.error = None, None, str(exc)
         return self
 

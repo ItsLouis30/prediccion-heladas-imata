@@ -1,0 +1,56 @@
+{
+  "python": "3.12.4",
+  "pandas": "3.0.1",
+  "n_examples": 2715,
+  "features_official": [
+    "tmin_t",
+    "tmax_t",
+    "tmean_t",
+    "rh_t",
+    "rain_t",
+    "tmin_lag1",
+    "tmin_lag2",
+    "tmin_lag7",
+    "tmin_mean3",
+    "rh_lag1",
+    "day_sin",
+    "day_cos"
+  ],
+  "features_extended": [
+    "tmin_t",
+    "tmax_t",
+    "tmean_t",
+    "rh_t",
+    "rain_t",
+    "tmin_lag1",
+    "tmin_lag2",
+    "tmin_lag7",
+    "tmin_mean3",
+    "rh_lag1",
+    "day_sin",
+    "day_cos",
+    "tmin_delta1",
+    "tmin_delta2",
+    "tmin_std3",
+    "temp_range_t",
+    "rh_std3",
+    "rain_sum3",
+    "rain_sum7",
+    "hourly_temp_std_t",
+    "hourly_rh_std_t"
+  ],
+  "elapsed_seconds": 13.488483699999051,
+  "classification_success_rule": {
+    "minimum_mean_balanced_accuracy_gain": 0.01,
+    "minimum_years_improved": 3,
+    "maximum_yearly_balanced_accuracy_drop": 0.02,
+    "maximum_brier_mean_increase": 0.005
+  },
+  "regression_success_rule": {
+    "minimum_years_beating_persistence_mae": 3,
+    "minimum_mean_mae_gain_vs_persistence": 0.1,
+    "minimum_mean_rmse_gain_vs_persistence": 0.1,
+    "no_material_worsening_below_zero_mae": 0.2
+  },
+  "test_used_for_selection": false
+}

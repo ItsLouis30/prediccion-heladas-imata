@@ -41,7 +41,9 @@ Respuesta real abreviada (se omite aquí solo la lista textual `limitations`):
 
 Enviar a `POST /api/v1/predict/features` o `/api/v1/explain/features`. Los errores usan `detail` de FastAPI (422 validación, 503 modelo/CSV ausente, 404 fecha sin registros). OpenAPI interactivo: `/docs`; esquema JSON: `/openapi.json`.
 
-## Frontend React futuro
+## Rutas experimentales V2 y frontend React
+
+La API V1 y el modelo oficial no se reemplazan. El módulo experimental añade `POST /api/v2/multimodel/features` (21 características), `POST /api/v2/multimodel/historical` (reconstrucción hasta una fecha) y `GET /api/v2/multimodel/oof` (filas OOF pretest). Ridge se carga con SHA-256 independiente y, si el artefacto no está disponible, estas rutas responden 503 sin degradar V1. Ver [integracion_multimodelo_v2](16_integracion_multimodelo_v2.md).
 
 Consultar `/health` al iniciar; `/stations` para contexto; `/observations` para gráficos paginados; `/predict/historical` si existe el CSV o `/predict/features` con 12 X; `/model/metrics` y `/model/comparison` para tablas; `/explain/features` para contribuciones. CORS permite por defecto solo `http://localhost:5173`; `IMATA_CORS_ORIGINS` admite una lista de orígenes HTTP(S) concretos separados por comas, sin `*` ni rutas. La API no afirma alerta oficial ni zona horaria/latencia verificadas.
 

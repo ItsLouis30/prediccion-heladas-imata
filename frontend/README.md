@@ -1,6 +1,6 @@
 # Frontend de Imata
 
-Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú): presenta el problema, consulta predicciones retrospectivas del modelo, permite simular escenarios, explica cada resultado (XAI) y muestra la evaluación científica. **Todas las predicciones, explicaciones y métricas provienen de la API FastAPI** (`/api/v1`); el navegador nunca lee el CSV ni el `.joblib`.
+Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú): presenta el problema, consulta predicciones históricas, permite simular escenarios, explica cada resultado (XAI), muestra la evaluación científica y ofrece una vista experimental logística + Ridge. **Todas las salidas provienen de la API FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
 
 > Inferencia retrospectiva con fines académicos sobre la siguiente fecha del CSV. No es una alerta meteorológica oficial ni un pronóstico en tiempo real.
 
@@ -47,9 +47,10 @@ URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.examp
 | `/laboratorio` | Laboratorio | Formulario de 12 variables agrupadas (etiquetas amigables, unidades, ayudas, validación Zod, `null` para ausentes, cálculo estacional desde fecha), resultado, explicación del mismo vector y comparador A/B. | `predict/features`, `explain/features`, `explain/scenarios`, `explain/global` (medianas) |
 | `/explicabilidad` | Explicabilidad | Vista global (coeficientes estandarizados, magnitud, odds ratios, parámetros de imputación/escalado) y última explicación local de la sesión. | `explain/global` |
 | `/evaluacion` | Evaluación | Tres etapas separadas: validación cronológica (documental), test final (API) y optimización experimental (documental); métricas, matrices de confusión, comparación con baselines. | `model/metrics`, `model/comparison` |
+| `/multimodelo` | Multimodelo experimental | Salida logística + Ridge, intervalo empírico, concordancia y muestra OOF pretest. No es una alerta ni reemplaza V1. | `v2/multimodel/historical`, `v2/multimodel/oof` |
 | `/informacion` | Información | Objetivo, fuente, arquitectura, algoritmo, ciclo de vida, reproducibilidad, limitaciones e interpretación responsable. | `stations`, `health` |
 
-Las once rutas de la API se consumen desde un único cliente tipado ([services/api-client.ts](src/services/api-client.ts)).
+Las rutas V1 y V2 se consumen desde un único cliente tipado ([services/api-client.ts](src/services/api-client.ts)).
 
 ## Arquitectura
 
@@ -70,6 +71,7 @@ frontend/
 │   │   ├── scenarios/           # Comparador A/B (dentro del Laboratorio)
 │   │   ├── explainability/      # XAI global/local y gráfico de aportes
 │   │   ├── evaluation/          # Evaluación científica
+│   │   ├── multimodel/           # Vista experimental logística + Ridge
 │   │   └── about/               # Información
 │   ├── hooks/use-api.ts         # TanStack Query: claves, caché, mutaciones
 │   ├── lib/                     # metadatos de variables, validación, formato, contenido documental

@@ -1,0 +1,13 @@
+{
+  "script": "96e0399c16751409811211e2e44bcf00f4f7eca0edf54b31a7fe0d8a26890ce9",
+  "config": "17b57110372782ac35bd80f855307283118086cd9fd12146344d79de4f828f7e",
+  "outputs": {
+    "classification_by_fold.csv": "c04bc96d03935c75ebb0030b287af5655edb72e7ec0a6f79b6e237101630f2fd",
+    "classification_summary.csv": "3b0e4b84b75e3356460c49c3e49e37c5d3a54dbdf5677faf0c6df4ba2dbbaaa6",
+    "regression_by_fold.csv": "af512de4a766719c5dd54e22b71a5938c26597d4fdfe88bbd5913b6187c894cb",
+    "regression_summary.csv": "582a6ee6fc3b78767718f9862d74c334677180a03f97567cc890edead27daf28",
+    "coherence_by_fold.csv": "3b506feca2fb00ae77e78171b5ca4a5a4eb060fc1da949eaef6d98076fb57f22",
+    "summary.json": "1332fcd6a6f34d2f52d02634bde3d7e7ba291b638fd1e457f1403ff666d30007"
+  },
+  "test_used_for_selection": false
+}
