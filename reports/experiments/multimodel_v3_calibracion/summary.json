@@ -1,0 +1,35 @@
+{
+  "protocol_version": "v3-threshold-calibration-1",
+  "n_pretest": 2715,
+  "n_outer_predictions": 1411,
+  "outer_years": [
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "official_reference_reproduced": true,
+  "historical_test_used": false,
+  "external_labels_used": false,
+  "python": "3.12.4",
+  "pandas": "3.0.1",
+  "sklearn": "1.9.1",
+  "threshold_checks": {
+    "ba_gain_at_least_0_01": true,
+    "ba_wins_at_least_3": true,
+    "mean_recall_loss_at_most_0_02": true,
+    "worst_year_recall_loss_at_most_0_05": true,
+    "mean_specificity_loss_at_most_0_02": true,
+    "mean_brier_increase_at_most_0_005": true
+  },
+  "threshold_success_pretest": true,
+  "platt_checks": {
+    "brier_reduction_at_least_0_005": false,
+    "brier_wins_at_least_3": false,
+    "mean_ba_loss_at_most_0_01": true,
+    "mean_recall_loss_at_most_0_02": true,
+    "mean_specificity_loss_at_most_0_02": true
+  },
+  "platt_success_pretest": false,
+  "elapsed_seconds": 0.5252154999980121
+}

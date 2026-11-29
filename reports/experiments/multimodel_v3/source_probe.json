@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-11-29T20:24:38.399150+00:00",
+  "scope": "HTTP metadata only; no rows or labels downloaded",
+  "sources": [
+    {
+      "name": "repositorio_csv_2024",
+      "url": "https://repositorio.senamhi.gob.pe/bitstream/handle/20.500.12542/3635/Variables-meteorologicas-estaciones-autom%C3%A1ticas-intercambio-internacional_2024.csv?sequence=3&isAllowed=y",
+      "method": "HEAD",
+      "data_body_read": false,
+      "http_status": 200,
+      "final_host": "repositorio.senamhi.gob.pe",
+      "content_length": "50474012",
+      "last_modified": "Thu, 12 Sep 2024 22:21:13 GMT",
+      "etag": null
+    },
+    {
+      "name": "catalogo_csv",
+      "url": "https://www.datosabiertos.gob.pe/sites/default/files/Variables%20Meteorologicas%20de%20las%20Estaciones%20autom%C3%A1ticas%20de%20intercambio%20internacional%20-%20%5BServicio%20Nacional%20de%20Meteorolog%C3%ADa%20e%20Hidrolog%C3%ADa%20del%20Per%C3%BA%20-%20SENAMHI%5D_0.csv",
+      "method": "HEAD",
+      "data_body_read": false,
+      "http_status": 200,
+      "final_host": "www.datosabiertos.gob.pe",
+      "content_length": "50474012",
+      "last_modified": "Thu, 28 Nov 2024 22:15:55 GMT",
+      "etag": "\"6748eb9b-3022c1c\""
+    },
+    {
+      "name": "catalogo_ficha",
+      "url": "https://www.datosabiertos.gob.pe/dataset/variables-meteorologicas-de-las-estaciones-autom%C3%A1ticas-de-intercambio-internacional-servicio",
+      "method": "HEAD",
+      "data_body_read": false,
+      "http_status": 200,
+      "final_host": "www.datosabiertos.gob.pe",
+      "content_length": null,
+      "last_modified": "Sat, 28 Nov 2026 03:17:48 GMT",
+      "etag": "W/\"1795835868-0\""
+    }
+  ]
+}

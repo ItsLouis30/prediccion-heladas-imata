@@ -1,0 +1,14 @@
+{
+  "config_sha256": "e09c3aeefe2a0aa106412bf82371b54d5fc318ba3f5ddad894d110780a51c963",
+  "script_sha256": "fbadac098a67bc36e442b0578f0aca7dddb75074703851f7d788b8748c0c9c86",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "outputs": {
+    "outer_by_fold.csv": "1979759165aa1c168617e2725713b95273ef12e0367e748673919c8cd370f379",
+    "selection_by_fold.csv": "e0bb97482c45a392ce103701f5b821af7f00d451d57a0bc602a3b408f81607a9",
+    "threshold_grid_calibration.csv": "8ba3ccaedd66ec9a83e8173f313abc44db4d2ea82891cbabecf937d6af0cc39c",
+    "outer_predictions.csv": "76046b460a5948c47c65b201cc416d4647b6bf9142bad6f423a6ec2f1d4ce984",
+    "outer_summary.csv": "12d787e4d7e7bd1e38b7b1e16d781c4bb5cf0187e64744a74b44566e849ea690",
+    "summary.json": "d58eddd393adf7f10a8c0db14217a666972695bf5e319671da3d82dee625882a"
+  },
+  "historical_test_used": false
+}

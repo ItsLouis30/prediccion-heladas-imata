@@ -1,0 +1,28 @@
+{
+  "protocol_version": "v3-pretest-1",
+  "frozen_before_new_data_or_fit": "2026-11-29",
+  "seed": 42,
+  "source": "data/raw/senamhi_estaciones.csv",
+  "station": "IMATA",
+  "source_read_rule": "load_pretest discards FECHA >= 20230101 before feature construction",
+  "validation_emission_years": [2019, 2020, 2021, 2022],
+  "decision_threshold": 0.5,
+  "minimum_valid_temperature_hours_per_day": 20,
+  "classification_candidates": {
+    "logistica_oficial_reproducida": "12 official features; SimpleImputer median; StandardScaler; LogisticRegression(max_iter=1000, random_state=42)",
+    "logistica_balanceada_12": "same 12 features and pipeline; LogisticRegression(max_iter=1000, class_weight=balanced, random_state=42)",
+    "logistica_fisica_15": "12 official features plus temp_range_t, tmin_delta1, temp_humidity_interaction; same logistic hyperparameters",
+    "hgb_12": "12 official features; SimpleImputer median; HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=15,l2_regularization=1,random_state=42)"
+  },
+  "regression_candidates": {
+    "ridge_v2_reproducida": "21 V2 features; median imputer, standard scaler, Ridge(alpha=1)",
+    "huber_21": "21 V2 features; median imputer, standard scaler, HuberRegressor(epsilon=1.35,alpha=0.0001,max_iter=500)"
+  },
+  "classification_primary_metric": "mean fold balanced_accuracy",
+  "classification_success": "BA gain >= 0.01 against official on identical folds, wins >= 3 of 4 years, Brier increase <= 0.005, recall and specificity each decrease <= 0.02 in mean",
+  "regression_primary_metric": "mean fold MAE in degrees C",
+  "regression_success": "MAE gain >= 0.10 C against Ridge V2 on identical folds, wins >= 3 of 4 years, near-threshold MAE increase <= 0.10 C and absolute bias increase <= 0.10 C",
+  "external_reserved_target_start": "2024-07-01",
+  "external_rule": "No inspect label values before pretest selection; require same IMATA station and hourly TEMP, HR, PP, timestamps, units and >=20 valid temperature hours on t and t+1; preserve source hash and provenance. Existing 2023-01 through 2024-06 test is never opened for V3 selection.",
+  "no_model_export_or_application_integration": true
+}

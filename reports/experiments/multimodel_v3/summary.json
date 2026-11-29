@@ -1,0 +1,18 @@
+{
+  "config_version": "v3-pretest-1",
+  "n_pretest": 2715,
+  "validation_emission_years": [
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "python": "3.12.4",
+  "pandas": "3.0.1",
+  "sklearn": "1.9.1",
+  "classification_baseline_reproduced": true,
+  "ridge_baseline_reproduced": true,
+  "historical_test_used": false,
+  "external_labels_used": false,
+  "elapsed_seconds": 2.0453940000006696
+}

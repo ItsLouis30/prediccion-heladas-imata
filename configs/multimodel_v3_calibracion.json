@@ -1,0 +1,20 @@
+{
+  "protocol_version": "v3-threshold-calibration-1",
+  "fixed_before_pilot": "2026-11-29",
+  "source": "data/raw/senamhi_estaciones.csv",
+  "station": "IMATA",
+  "seed": 42,
+  "features": "official_12",
+  "outer_validation_emission_years": [2019, 2020, 2021, 2022],
+  "calibration_rule": "For outer year Y, fit the inner base logistic on emission years <Y-1; use emission year Y-1 only to select a threshold or fit Platt; never use outer Y in those steps",
+  "threshold_candidates": [0.4, 0.45, 0.5, 0.55, 0.6],
+  "threshold_selection": "Among last-year calibration candidates whose recall is at least official inner-model recall at threshold 0.5 minus 0.02, maximize balanced accuracy; ties choose threshold nearest 0.5, then the smaller value. Fall back to 0.5 if no feasible threshold.",
+  "platt_calibration": "Fit LogisticRegression(C=1.0,max_iter=1000,random_state=42) on logit(clipped inner-base probabilities) and labels from the last-year calibration window; apply to outer probabilities from that same inner base, without refitting on the calibration year",
+  "classification_threshold": "0.5 for official and Platt; selected inner threshold for threshold candidate",
+  "threshold_success": "Mean outer BA gain >=0.01, wins >=3/4 years, mean recall loss <=0.02, no yearly recall loss >0.05, mean specificity loss <=0.02, mean Brier increase <=0.005 vs official",
+  "platt_success": "Mean outer Brier reduction >=0.005, Brier wins >=3/4 years, mean BA loss <=0.01, mean recall and specificity losses each <=0.02 vs official",
+  "historical_test_start": "2023-01-01",
+  "historical_test_never_used": true,
+  "external_test_never_used_for_selection": true,
+  "no_export_or_application_integration": true
+}

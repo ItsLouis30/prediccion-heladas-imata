@@ -1,0 +1,14 @@
+{
+  "script_sha256": "84656c44920203977db88779632ed79f4754343170b00300f746c8259a8c70db",
+  "config_sha256": "f64b0b1e622f43dbc51bf4692f52da156b0159287143ec605c0c90ff7aea4ec4",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "outputs": {
+    "classification_by_fold.csv": "290fa35cdef03993298397e0c5f1392f51b57e3516405085b89dd32a68fa83f8",
+    "regression_by_fold.csv": "3ce0be09ba76b3042140be8b7fd14f0e8d464ee12c92bfd13ffabbea72690933",
+    "classification_summary.csv": "7a47581bbf7a27843fa6631d8dbf4eb0dadc6cf49774f48b0c83fdbd21e8358b",
+    "regression_summary.csv": "f6b69d5693b19fd8283e97dca32ef8c1554e76ad81b58341029db774d4a81a34",
+    "summary.json": "7191b8cf6de7f6d2799dd4e2c0b824e1cc8f552d05eed2119a6b02e888c98b3b"
+  },
+  "historical_test_used": false,
+  "external_labels_used": false
+}
