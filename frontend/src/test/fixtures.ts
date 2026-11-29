@@ -32,7 +32,7 @@ export function routeFetch(routes: Record<string, unknown>) {
   const calls: Array<{ path: string; body: unknown }> = [];
   const fn = async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input));
-    const path = url.pathname.replace("/api/v1", "");
+    const path = url.pathname.replace(/^\/api\/v[12]/, "");
     calls.push({ path, body: init?.body ? JSON.parse(String(init.body)) : undefined });
     if (!(path in routes)) return new Response(JSON.stringify({ detail: "No simulado" }), { status: 503 });
     return new Response(JSON.stringify(routes[path]), { status: 200, headers: { "Content-Type": "application/json" } });

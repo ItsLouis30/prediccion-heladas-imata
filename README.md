@@ -1,6 +1,6 @@
 # Predicción de heladas meteorológicas en Imata
 
-Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema de Machine Learning supervisado tradicional para estimar la probabilidad de helada meteorológica en la siguiente fecha de observación de la estación Imata, Arequipa, Perú. El proyecto reúne datos verificables, notebooks, validación temporal, modelos exportados, pruebas, API FastAPI y cliente React/TypeScript. La vista multimodelo V2 es experimental.
+Proyecto final de Sistemas Inteligentes, Ingeniería de Sistemas, UNMSM. Sistema de Machine Learning supervisado tradicional para estimar la probabilidad de helada meteorológica y, con Ridge experimental, la temperatura mínima horaria de la siguiente fecha de observación de la estación Imata, Arequipa, Perú. Reúne datos verificables, notebooks, validación temporal, modelos exportados, pruebas, API FastAPI y cliente React/TypeScript. La clasificación oficial y la regresión V2 conservan estados de evaluación distintos.
 
 ## Problema, objetivos y ODS 13
 
@@ -130,11 +130,15 @@ Documentación interactiva: `http://127.0.0.1:8000/docs`. El origen CORS debe co
 
 ## Estado del frontend y módulo experimental
 
-El frontend implementa selección de fecha histórica, formulario de 12 variables, visualización de probabilidad y clase, observaciones, métricas guardadas, explicación global/local y comparación A/B. La ruta experimental `/multimodelo` consume las rutas V2 para mostrar Ridge, intervalo empírico y discrepancias sin modificar V1. Conserva las contribuciones logísticas como **log-odds** y las Ridge en °C, con sus limitaciones visibles. Las consultas históricas necesitan el CSV en el servicio desplegado; los formularios manuales no. `VITE_API_BASE_URL` se configura por entorno mediante `frontend/.env.example`.
+El frontend implementa selección de fecha histórica, formulario de 12 variables, visualización de probabilidad y clase, observaciones, métricas guardadas, explicación global/local y comparación A/B. La ruta `/multimodelo` presenta la probabilidad oficial, mínima Ridge, intervalo empírico, acuerdo o discrepancia, observación histórica y aportes de ambos modelos. Un [módulo determinista](frontend/src/features/multimodel/interpretation.ts) transforma **solo la respuesta real de la API** en texto comprensible; no genera nuevas predicciones ni atribuye causas. Los detalles técnicos son expandibles. La pantalla separa el **test final del clasificador** de los **cuatro folds pretest de Ridge** y su cobertura empírica. Las consultas históricas necesitan el CSV en el servicio desplegado; los formularios manuales no. `VITE_API_BASE_URL` se configura por entorno mediante `frontend/.env.example`.
 
 ## Verificación del proyecto
 
-La ejecución documentada más reciente pasó **9/9 pruebas científicas** y **13/13 pruebas del backend**. El [informe de integración XAI](docs/09_verificacion_integracion_xai.md) registra respuestas HTTP reales de los cuatro endpoints de explicación, incluida la igualdad numérica entre la probabilidad reconstruida y `predict_proba`. Los hashes del CSV, la configuración y el `.joblib` se verificaron contra sus registros. Los comandos de reproducción anteriores no vuelven a abrir el test final.
+La verificación V2 del 29-11-2026 pasó **11/11 pruebas científicas**, **17/17 HTTP** y **34/34 unitarias del frontend**. Los flujos Playwright de V1 y V2 se ejecutaron contra FastAPI real con el CSV local; las capturas V2 están en `reports/figures/`. La verificación HTTP pretest midió una consulta multimodelo local en **605 ms**; es una observación de una ejecución, no una garantía para Render. El bloqueo previo de `TestClient` se debió a las restricciones de loopback del entorno administrado: la suite completa pasó al ejecutarse con acceso compatible. El [informe de cierre](docs/19_verificacion_cierre_v2.md) recoge comandos, resultados y límites. Los comandos de reproducción no vuelven a abrir el test final.
+
+## Asistente explicativo opcional
+
+La explicación determinista ya funciona sin proveedor externo. Se investigó [Gemini como asistente de preguntas guiadas](docs/18_propuesta_asistente_gemini.md), con clave solo en backend, respuestas validadas y respaldo determinista. **Gemini y un chatbot no están implementados**; requieren una decisión posterior y no forman parte de las predicciones científicas.
 
 ## Limitaciones y trabajo futuro
 

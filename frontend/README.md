@@ -47,7 +47,7 @@ URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.examp
 | `/laboratorio` | Laboratorio | Formulario de 12 variables agrupadas (etiquetas amigables, unidades, ayudas, validación Zod, `null` para ausentes, cálculo estacional desde fecha), resultado, explicación del mismo vector y comparador A/B. | `predict/features`, `explain/features`, `explain/scenarios`, `explain/global` (medianas) |
 | `/explicabilidad` | Explicabilidad | Vista global (coeficientes estandarizados, magnitud, odds ratios, parámetros de imputación/escalado) y última explicación local de la sesión. | `explain/global` |
 | `/evaluacion` | Evaluación | Tres etapas separadas: validación cronológica (documental), test final (API) y optimización experimental (documental); métricas, matrices de confusión, comparación con baselines. | `model/metrics`, `model/comparison` |
-| `/multimodelo` | Multimodelo experimental | Salida logística + Ridge, intervalo empírico, concordancia y muestra OOF pretest. No es una alerta ni reemplaza V1. | `v2/multimodel/historical`, `v2/multimodel/oof` |
+| `/multimodelo` | Multimodelo V2 | Probabilidad y clase oficial, mínima Ridge, intervalo empírico, concordancia, observación histórica, interpretación determinista, XAI expandible, métricas diferenciadas y muestra OOF pretest. | `v2/multimodel/historical`, `v2/multimodel/oof`, `v1/model/metrics` |
 | `/informacion` | Información | Objetivo, fuente, arquitectura, algoritmo, ciclo de vida, reproducibilidad, limitaciones e interpretación responsable. | `stations`, `health` |
 
 Las rutas V1 y V2 se consumen desde un único cliente tipado ([services/api-client.ts](src/services/api-client.ts)).
@@ -103,8 +103,8 @@ npm test
 $env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la variable, requiere `npx playwright install chromium`
 ```
 
-- **Vitest (31 pruebas):** formato de probabilidades y fechas, validación de los 12 campos, conversión a `FeaturesIn` con `null`, transformación estacional, mapeo de errores 422, cliente HTTP (200/404/422/503/red/timeout), envío del Laboratorio, bloqueo por humedad inválida, orden de navegación, vista histórica sin CSV y desconexión de la API. Las respuestas simuladas viven solo en `src/test/`.
-- **Playwright (6 flujos × escritorio y móvil):** contra el backend real; cubre Inicio, navegación, Laboratorio con comparación A = B (0 pp), XAI global, Evaluación y Predicción histórica. Con el CSV en el servidor, consulta 2022-12-30, recorre las observaciones diarias y horarias con paginación del servidor y verifica el mensaje para una fecha no elegible (2016-04-01, menos de 20 lecturas válidas); sin CSV, verifica que la sección quede deshabilitada.
+- **Vitest (34 pruebas):** cubre también interpretación V2 en concordancia/discrepancia, observación dentro/fuera del intervalo y limpieza del resultado al cambiar la fecha. La prueba de interacción extensa del Laboratorio dispone de 20 s para evitar un timeout intermitente del entorno; no cambió su comportamiento funcional.
+- **Playwright (7 flujos × escritorio y móvil):** contra el backend real; cubre Inicio, navegación, Laboratorio, XAI global, Evaluación, Predicción histórica y V2. Con CSV local, V2 consulta 2022-08-15, verifica ambas salidas y XAI y guarda capturas en `reports/figures/`.
 
 ## Limitaciones conocidas
 

@@ -1,4 +1,4 @@
-# API FastAPI — contrato de fase 3
+# API FastAPI — contratos V1 y V2
 
 ## Implementación
 
@@ -18,6 +18,12 @@ La fuente horaria procede de `data/raw/senamhi_estaciones.csv`, obtenido y verif
 | `GET /api/v1/model/metrics` | — | Seis filas guardadas de `test_final.csv` y periodos |
 | `GET /api/v1/model/comparison` | — | Comparación final; logística seleccionada pretest |
 | `POST /api/v1/explain/features` | Las 12 X | Probabilidad, coeficientes y contribuciones en log-odds |
+| `GET /api/v1/explain/global` | — | Coeficientes, escalado y medianas del clasificador |
+| `POST /api/v1/explain/historical` | `station`, `emission_date` | Explicación de fecha histórica |
+| `POST /api/v1/explain/scenarios` | Dos vectores de 12 X | Comparación descriptiva A/B |
+| `POST /api/v2/multimodel/features` | Las 21 X de Ridge | Salidas logística y Ridge, intervalo y XAI |
+| `POST /api/v2/multimodel/historical` | `station`, `emission_date` | Reconstrucción histórica y observación t+1 para contraste |
+| `GET /api/v2/multimodel/oof` | `offset`, `limit≤200` | Casos fuera de muestra de validación pretest |
 
 Para `predict/features`, enviar `tmin_t`, `tmax_t`, `tmean_t`, `rh_t`, `rain_t`, `tmin_lag1`, `tmin_lag2`, `tmin_lag7`, `tmin_mean3`, `rh_lag1`, `day_sin`, `day_cos`. La API los ordena antes de inferir. Campos omitidos, adicionales, no finitos o fuera de rangos físicos básicos se rechazan (422); no se imputan ausencias de la petición pública. El pipeline conserva su imputador entrenado para valores faltantes internos del cálculo histórico.
 
@@ -43,13 +49,13 @@ Enviar a `POST /api/v1/predict/features` o `/api/v1/explain/features`. Los error
 
 ## Rutas experimentales V2 y frontend React
 
-La API V1 y el modelo oficial no se reemplazan. El módulo experimental añade `POST /api/v2/multimodel/features` (21 características), `POST /api/v2/multimodel/historical` (reconstrucción hasta una fecha) y `GET /api/v2/multimodel/oof` (filas OOF pretest). Ridge se carga con SHA-256 independiente y, si el artefacto no está disponible, estas rutas responden 503 sin degradar V1. Ver [integracion_multimodelo_v2](16_integracion_multimodelo_v2.md).
+La API V1 y el modelo oficial no se reemplazan. El módulo experimental añade las tres rutas V2 de la tabla. Ridge se carga con SHA-256 independiente y, si el artefacto no está disponible, sus rutas de inferencia responden 503 sin degradar V1. Las contribuciones logísticas están en log-odds y las Ridge en °C. El intervalo es empírico, sin garantía nominal para series temporales dependientes. Ver [integración multimodelo V2](16_integracion_multimodelo_v2.md).
 
 Consultar `/health` al iniciar; `/stations` para contexto; `/observations` para gráficos paginados; `/predict/historical` si existe el CSV o `/predict/features` con 12 X; `/model/metrics` y `/model/comparison` para tablas; `/explain/features` para contribuciones. CORS permite por defecto solo `http://localhost:5173`; `IMATA_CORS_ORIGINS` admite una lista de orígenes HTTP(S) concretos separados por comas, sin `*` ni rutas. La API no afirma alerta oficial ni zona horaria/latencia verificadas.
 
 ## Verificación y límites
 
-`python -m unittest discover -s backend/tests -v`: **10/10** pruebas HTTP pasaron. Cubrieron salud, OpenAPI, CORS, estación, validación estricta, consistencia con paquete ML, ventana exacta `t−7` a `t`, cambio sintético de `t+1` sin efecto en inferencia de `t`, CSV/modelo ausentes o corruptos, duplicados horarios, métricas guardadas, explicación, paginación, fechas inválidas y días sin datos. Una prueba bloquea `Pipeline.fit` durante las llamadas. Uvicorn arrancó localmente; `/health`, `/docs` y `/openapi.json` devolvieron 200. Una consulta HTTP adicional con el CSV real en **2022-12-30** devolvió probabilidad 0,5330675660946533 y clase 1, idéntica al script ML; solo filtró observaciones hasta esa fecha pretest. No se volvió a evaluar el test.
+El 29-11-2026, `.venv\Scripts\python.exe -m unittest discover -s backend/tests -v` pasó **17/17** pruebas HTTP en un entorno con loopback permitido. Cubrieron salud, OpenAPI, CORS, validación, ventana hasta `t`, ausencia de fuga al variar sintéticamente `t+1`, recursos ausentes o corruptos, datos duplicados, métricas, XAI y los tres contratos V2. Una prueba bloquea `Pipeline.fit` durante las llamadas. El smoke con el CSV local consultó solo **2022-08-15** y registró estados y tiempos en `reports/metrics/v2_http_smoke_pretest.json`; no reabrió el test final. Los tiempos corresponden a una ejecución local, no a una garantía de despliegue.
 
 La etiqueta es helada detectada en lecturas horarias ≤0 °C en la **siguiente FECHA del CSV**. Zona horaria y latencia SENAMHI no confirmadas: servicio retrospectivo, no alerta en tiempo real. Solo IMATA fue evaluada. La fuente histórica no viaja con el repositorio y debe resolverse para desplegar consultas por fecha. Los coeficientes describen asociaciones condicionales, no causalidad.
 

@@ -1,0 +1,51 @@
+{
+  "emission_date": "2022-08-15",
+  "scope": "pretest only",
+  "requests": [
+    {
+      "name": "health",
+      "status": 200,
+      "elapsed_ms": 3.4
+    },
+    {
+      "name": "stations",
+      "status": 200,
+      "elapsed_ms": 1.9
+    },
+    {
+      "name": "observations",
+      "status": 200,
+      "elapsed_ms": 560.5
+    },
+    {
+      "name": "metrics",
+      "status": 200,
+      "elapsed_ms": 5.1
+    },
+    {
+      "name": "explain_global",
+      "status": 200,
+      "elapsed_ms": 1.4
+    },
+    {
+      "name": "predict_historical",
+      "status": 200,
+      "elapsed_ms": 569.0
+    },
+    {
+      "name": "explain_historical",
+      "status": 200,
+      "elapsed_ms": 546.6
+    },
+    {
+      "name": "multimodel_historical",
+      "status": 200,
+      "elapsed_ms": 605.0
+    },
+    {
+      "name": "multimodel_oof",
+      "status": 200,
+      "elapsed_ms": 21.3
+    }
+  ]
+}

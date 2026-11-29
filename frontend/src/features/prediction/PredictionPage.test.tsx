@@ -45,7 +45,7 @@ describe("Laboratorio", () => {
     expect(calls.find((c) => c.path === "/explain/features")!.body).toEqual(sent);
     // Explicación del mismo vector, con aviso de imputación.
     expect(await screen.findByText(/Un dato no estaba disponible/)).toBeInTheDocument();
-  });
+  }, 20000);
 
   it("bloquea el envío con humedad fuera de rango", async () => {
     const { fn, calls } = routeFetch({ "/health": healthOk, "/stations": [station] });

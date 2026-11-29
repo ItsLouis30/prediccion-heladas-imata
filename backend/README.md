@@ -23,7 +23,7 @@ Abrir `http://127.0.0.1:8000/docs`. Si no se configura el CSV, `/predict/feature
 python -m unittest discover -s backend/tests -v
 ```
 
-Las trece pruebas HTTP usan un CSV sintético para historia y el modelo exportado real. Cubren OpenAPI, CORS, entradas inválidas, ventana temporal exacta, CSV ausente o corrupto, horas duplicadas, contrato del artefacto, métricas, XAI y ausencia de `fit()`. No recalculan métricas del test. En el entorno de desarrollo se ejecutaron 13/13 correctamente.
+Las 17 pruebas HTTP usan un CSV sintético para historia y los artefactos reales. Cubren OpenAPI, CORS, entradas inválidas, ventana temporal, ausencia de fuga al modificar sintéticamente `t+1`, CSV ausente o corrupto, horas duplicadas, contratos V1/V2, métricas, XAI y ausencia de `fit()`. No recalculan métricas del test. Se ejecutaron 17/17 con loopback permitido el 29-11-2026. Para comprobar una fecha real **pretest** y tiempos locales: `python -m scripts.verification.verificar_http_v2` desde la raíz, con el CSV ya descargado.
 
 ## Render
 

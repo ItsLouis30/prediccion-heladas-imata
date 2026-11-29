@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+import { resolve } from "node:path";
 
 /** Navega con la barra lateral (escritorio) o el menú lateral (móvil). */
 async function goTo(page: Page, label: string) {
@@ -91,5 +93,29 @@ test("Predicción histórica responde al estado del CSV en el servidor", async (
     await page.getByLabel("Fecha", { exact: true }).fill("2016-04-01");
     await page.getByRole("button", { name: /Consultar predicción/ }).click();
     await expect(page.getByText("Esta fecha no es elegible: elige otra")).toBeVisible({ timeout: 60_000 });
+  }
+});
+
+test("Multimodelo V2: salidas, explicación y evidencia separada", async ({ page, request }, testInfo) => {
+  const apiBase = process.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+  const health = await (await request.get(`${apiBase}/api/v1/health`)).json();
+  await page.goto("/multimodelo");
+  await expect(page.getByRole("heading", { level: 1, name: "Dos perspectivas para una misma fecha" })).toBeVisible();
+  await expect(page.getByText(/Ridge no tiene test final independiente/)).toBeVisible();
+  await expect(page.getByText(/545 casos elegibles/)).toBeVisible();
+  await page.getByLabel("Fecha de emisión").fill("2022-08-15");
+  await page.getByRole("button", { name: /Consultar resultados/ }).click();
+  if (health.historical_data_available) {
+    await expect(page.getByText("Lectura conjunta")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
+    await expect(page.getByText("Intervalo empírico", { exact: true })).toBeVisible();
+    await expect(page.getByText(/La mínima horaria observada fue/)).toBeVisible();
+    await page.getByText("¿Cómo se explica cada resultado?").click();
+    await expect(page.getByText(/Estos aportes describen el cálculo/)).toBeVisible();
+    const figures = resolve("../reports/figures");
+    mkdirSync(figures, { recursive: true });
+    await page.screenshot({ path: resolve(figures, `v2_multimodelo_${testInfo.project.name}.png`), fullPage: true });
+  } else {
+    await expect(page.getByText(/no está disponible|no se pudo conectar/i).first()).toBeVisible();
   }
 });
