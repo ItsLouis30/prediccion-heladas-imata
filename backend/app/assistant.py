@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 from heladas_imata.config import PROJECT
+from heladas_imata.explainability import DESCRIPTIONS
 from .knowledge import OFFICIAL_SOURCES, SAFE_KNOWLEDGE
 from .schemas import AssistantIn, AssistantOut
 
@@ -29,6 +30,17 @@ _LOCK = threading.Lock()
 _MODEL = os.getenv("IMATA_GEMINI_MODEL", "gemini-3.5-flash-lite")
 _GEMINI_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="imata-gemini")
 _LOGGER = logging.getLogger(__name__)
+_EXTRA_LABELS = {
+    "tmin_delta1": "Cambio de mínima frente a ayer", "tmin_delta2": "Cambio de mínima frente a hace dos días",
+    "tmin_std3": "Variación de mínimas de tres días", "temp_range_t": "Amplitud térmica del día",
+    "rh_std3": "Variación de humedad de tres días", "rain_sum3": "Lluvia acumulada de tres días",
+    "rain_sum7": "Lluvia acumulada de siete días", "hourly_temp_std_t": "Variación horaria de temperatura",
+    "hourly_rh_std_t": "Variación horaria de humedad",
+}
+
+
+def _feature_label(name: str) -> str:
+    return _EXTRA_LABELS.get(name, DESCRIPTIONS.get(name, name))
 
 
 class GeneratedExplanation(BaseModel):
@@ -45,19 +57,19 @@ def _result_context(result: dict) -> dict:
     logistic_opposing = sorted((item for item in logistic["features"] if item["contribution_log_odds"] < 0), key=lambda item: item["contribution_log_odds"])[:3]
     ridge_warming = sorted((item for item in ridge["features"] if item["contribution_c"] > 0), key=lambda item: item["contribution_c"], reverse=True)[:3]
     ridge_cooling = sorted((item for item in ridge["features"] if item["contribution_c"] < 0), key=lambda item: item["contribution_c"])[:3]
-    inputs = [{"name": item["name"], "value": round(item["used_value"], 3), "imputed": item["imputed"]} for item in ridge["features"]]
+    inputs = [{"name": item["name"], "label": _feature_label(item["name"]), "value": round(item["used_value"], 2), "imputed": item["imputed"]} for item in ridge["features"]]
     return {
         "emission_date": str(result["emission_date"]) if result["emission_date"] else None,
         "probability": round(logistic["frost_probability"], 6), "classification": logistic["frost_class"],
-        "decision_threshold": logistic["threshold"], "estimated_min_c": round(ridge["prediction_c"], 3),
-        "interval_c": [round(ridge["lower_c"], 3), round(ridge["upper_c"], 3)],
+        "decision_threshold": logistic["threshold"], "estimated_min_c": round(ridge["prediction_c"], 2),
+        "interval_c": [round(ridge["lower_c"], 2), round(ridge["upper_c"], 2)],
         "agreement": result["agreement"], "observed_min_c": result["observed_target_min_c"],
         "meteorological_inputs": inputs,
-        "logistic_favoring_log_odds": [{"name": item["name"], "contribution": round(item["contribution_log_odds"], 3)} for item in logistic_favoring],
-        "logistic_opposing_log_odds": [{"name": item["name"], "contribution": round(item["contribution_log_odds"], 3)} for item in logistic_opposing],
-        "ridge_warming_c": [{"name": item["name"], "contribution": round(item["contribution_c"], 3)} for item in ridge_warming],
-        "ridge_cooling_c": [{"name": item["name"], "contribution": round(item["contribution_c"], 3)} for item in ridge_cooling],
-        "imputed": sorted(set(logistic["imputed_features"] + ridge["imputed_features"])),
+        "logistic_favoring_log_odds": [{"name": item["name"], "label": _feature_label(item["name"]), "contribution": round(item["contribution_log_odds"], 2)} for item in logistic_favoring],
+        "logistic_opposing_log_odds": [{"name": item["name"], "label": _feature_label(item["name"]), "contribution": round(item["contribution_log_odds"], 2)} for item in logistic_opposing],
+        "ridge_warming_c": [{"name": item["name"], "label": _feature_label(item["name"]), "contribution": round(item["contribution_c"], 2)} for item in ridge_warming],
+        "ridge_cooling_c": [{"name": item["name"], "label": _feature_label(item["name"]), "contribution": round(item["contribution_c"], 2)} for item in ridge_cooling],
+        "imputed": [{"name": name, "label": _feature_label(name)} for name in sorted(set(logistic["imputed_features"] + ridge["imputed_features"]))],
         "limitations": result["limitations"][:5],
     }
 
@@ -83,8 +95,8 @@ def _fallback(body: AssistantIn, a: dict, b: dict | None = None) -> AssistantOut
         ridge_top = max(ridge["features"], key=lambda item: abs(item["contribution_c"]))
         answer = (f"La regresión logística calcula {100 * p:.1f} % de helada y clasifica este caso como {'helada' if a['logistic']['frost_class'] else 'sin helada'}. "
                   f"Ridge estima una mínima de {ridge['prediction_c']:.2f} °C, con intervalo empírico de {ridge['lower_c']:.2f} a {ridge['upper_c']:.2f} °C. "
-                  f"Los mayores aportes absolutos son {logistic_top['name']} ({logistic_top['contribution_log_odds']:+.2f} log-odds) en logística y "
-                  f"{ridge_top['name']} ({ridge_top['contribution_c']:+.2f} °C) en Ridge.")
+                  f"Los mayores aportes absolutos son {_feature_label(logistic_top['name'])} ({logistic_top['contribution_log_odds']:+.2f} log-odds) en logística y "
+                  f"{_feature_label(ridge_top['name'])} ({ridge_top['contribution_c']:+.2f} °C) en Ridge.")
         recommendations = [SAFE_KNOWLEDGE["recommendations"][0], SAFE_KNOWLEDGE["recommendations"][2], SAFE_KNOWLEDGE["recommendations"][4]]
         evidence = ["classification", "probability", "temperature", "interval", "agreement", "limitations"]
         if observed is not None:
@@ -94,14 +106,14 @@ def _fallback(body: AssistantIn, a: dict, b: dict | None = None) -> AssistantOut
             answer = f"El intervalo empírico Ridge va de {ridge['lower_c']:.2f} a {ridge['upper_c']:.2f} °C, alrededor de la estimación de {ridge['prediction_c']:.2f} °C, y se calibró con datos anteriores a 2023."
             recommendations = ["Interpretación: compara el intervalo con 0 °C y con la estimación puntual; no equivale a una probabilidad de helada."]
             if "imput" in question:
-                answer += f" En este caso se completaron {len(imputed)} variables con medianas del entrenamiento: {', '.join(imputed) if imputed else 'ninguna'}."
+                answer += f" En este caso se completaron {len(imputed)} variables con medianas del entrenamiento: {', '.join(_feature_label(name) for name in imputed) if imputed else 'ninguna'}."
                 recommendations.append("Datos: revisa las variables completadas antes de interpretar los aportes individuales.")
             evidence = ["interval", "limitations"]
         elif "variable" in question or "influy" in question or "aporte" in question:
             logistic_top = sorted(a["logistic"]["features"], key=lambda item: abs(item["contribution_log_odds"]), reverse=True)[:2]
             ridge_top = sorted(ridge["features"], key=lambda item: abs(item["contribution_c"]), reverse=True)[:2]
-            answer = ("En este cálculo, los mayores aportes absolutos de logística son " + ", ".join(f"{item['name']} ({item['contribution_log_odds']:+.2f} log-odds)" for item in logistic_top)
-                      + "; en Ridge son " + ", ".join(f"{item['name']} ({item['contribution_c']:+.2f} °C)" for item in ridge_top) + ". Son aportes predictivos respecto a cada intercepto, no causas.")
+            answer = ("En este cálculo, los mayores aportes absolutos de logística son " + ", ".join(f"{_feature_label(item['name'])} ({item['contribution_log_odds']:+.2f} log-odds)" for item in logistic_top)
+                      + "; en Ridge son " + ", ".join(f"{_feature_label(item['name'])} ({item['contribution_c']:+.2f} °C)" for item in ridge_top) + ". Son aportes predictivos respecto a cada intercepto, no causas.")
             recommendations = ["Explicabilidad: abre los gráficos para revisar las 12 contribuciones logísticas y las 21 de Ridge."]
             evidence = ["xai", "limitations"]
         elif "discrep" in question or "coincid" in question:
@@ -166,6 +178,7 @@ def _gemini(body: AssistantIn, a: dict, b: dict | None) -> AssistantOut:
               "Indica explícitamente 'simulación manual' cuando mode sea features o 'consulta histórica' cuando mode sea historical, y ofrece recomendaciones prudentes y específicas para interpretar las entradas. "
               "Responde directamente las preguntas educativas sobre familias, agricultura, animales, consecuencias generales o cambios entre día y noche usando official_knowledge. No rechaces esas preguntas solo porque los modelos no cuantifican daños. "
               "En preguntas educativas comienza por la orientación solicitada y omite métricas o XAI que no sean necesarias para contestarla. Traduce los códigos internos a lenguaje natural: no muestres 0/1 ni identificadores como ambos_helada. "
+              "Usa siempre el campo label para nombrar variables; no muestres identificadores como tmean_t. Presenta la probabilidad con un decimal y temperaturas o aportes con dos decimales, como las tarjetas. "
               "Completa potential_consequences con efectos posibles, nunca daños confirmados. En recommendations usa hasta tres medidas preventivas concretas con una categoría al inicio, por ejemplo 'Hogar:', 'Personas vulnerables:', 'Animales:', 'Agricultura:' o 'Información oficial:'. Las recomendaciones son prevención ciudadana: no indiques revisar XAI, métricas o limitaciones como si fueran medidas preventivas. "
               "Separa el significado calculado de las consecuencias potenciales generales. No afirmes daños comprobados, causalidad, protección especializada, alerta oficial, tiempo real o certeza del intervalo. "
               "Usa official_knowledge para consecuencias y prevención; no inventes medidas ni fuentes fuera de esa base. "
@@ -236,8 +249,8 @@ def _mentions_core_metrics(text: str, scenario: dict) -> bool:
         expected = value * 100 if percent else value
         return any(abs(number - expected) <= 0.06 for number in claimed)
 
-    logistic_names = [item["name"].casefold() for key in ("logistic_favoring_log_odds", "logistic_opposing_log_odds") for item in scenario[key]]
-    ridge_names = [item["name"].casefold() for key in ("ridge_warming_c", "ridge_cooling_c") for item in scenario[key]]
+    logistic_names = [str(item[field]).casefold() for key in ("logistic_favoring_log_odds", "logistic_opposing_log_odds") for item in scenario[key] for field in ("name", "label")]
+    ridge_names = [str(item[field]).casefold() for key in ("ridge_warming_c", "ridge_cooling_c") for item in scenario[key] for field in ("name", "label")]
     lowered = text.casefold()
     logistic_values = [item["contribution"] for key in ("logistic_favoring_log_odds", "logistic_opposing_log_odds") for item in scenario[key]]
     ridge_values = [item["contribution"] for key in ("ridge_warming_c", "ridge_cooling_c") for item in scenario[key]]

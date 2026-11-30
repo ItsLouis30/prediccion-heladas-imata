@@ -9,6 +9,8 @@
 - Los resultados priorizan clase, probabilidad, mínima e intervalo. «Helada registrada» se reserva para observaciones; los colores no representan niveles oficiales de peligro.
 - La escala Ridge conserva el rango visual −20 a +10 °C y ubica 0 °C en 66,67 %. Se señala cuando el intervalo atraviesa ese umbral.
 - El asistente presenta dos tarjetas: significado con consecuencias posibles integradas y recomendaciones preventivas. El origen se identifica como `Gemini` o `Asistente local`. Ambos usan los resultados reales de la API; Gemini no modifica los modelos.
+- El pulido final reemplaza el ámbar de campos vacíos por gris azulado, conserva el azul institucional para valores ingresados y añade microinteracciones breves a sliders, botones, desplegables, resultados, XAI y respuestas. El movimiento reducido sigue teniendo prioridad.
+- El contexto textual conserva los identificadores internamente, pero proporciona etiquetas españolas y redondeos coherentes con las tarjetas para su presentación por el asistente.
 
 ## Base documental oficial
 

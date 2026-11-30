@@ -120,6 +120,10 @@ class MultimodelApiTests(unittest.TestCase):
                 self.assertIn(expected_category, " ".join(educational.json()["recommendations"]))
                 self.assertTrue(educational.json()["sources"])
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            variables = self.client.post("/api/v2/assistant", json={**payload, "question": "¿Qué variables influyen en este resultado?"})
+        self.assertNotIn("tmean_t", variables.json()["answer"])
+        self.assertIn("Temperatura", variables.json()["answer"])
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
             day_and_night = self.client.post("/api/v2/assistant", json={**payload, "question": "¿Por qué hay heladas si durante el día hace calor?"})
         self.assertIn("mínima", day_and_night.json()["answer"])
         self.assertIn("madrugada", day_and_night.json()["answer"])
@@ -158,6 +162,7 @@ class MultimodelApiTests(unittest.TestCase):
             self.assertLessEqual(kwargs["timeout"], 8)
             self.assertNotIn("clave_solo_de_prueba", kwargs["input"])
             self.assertIn("meteorological_inputs", kwargs["input"])
+            self.assertIn('"label":"Temperatura media observada en t"', kwargs["input"])
             self.assertIn("nunca lo traduzcas como 'cresta'", kwargs["input"])
             family = {"answer": "Estas son medidas preventivas generales para una simulación manual.",
                       "potential_consequences": "El frío puede afectar especialmente a personas vulnerables, sin confirmar daños.",

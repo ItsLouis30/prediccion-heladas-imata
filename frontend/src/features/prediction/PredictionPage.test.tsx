@@ -59,15 +59,18 @@ it("mantiene el nulo aunque muestra el slider y lo sincroniza en la primera inte
   const number = await screen.findByLabelText("Temperatura mínima del día");
   const slider = screen.getByRole("slider", { name: "Temperatura mínima del día, deslizador" });
   expect(number).toHaveValue(null);
+  expect(slider).toHaveAttribute("data-state", "empty");
   expect(slider).toHaveAttribute("aria-valuetext", expect.stringContaining("Sin dato"));
   expect(screen.getByRole("button", { name: "Simular predicción" })).toBeDisabled();
   expect(calls.some((call) => call.path === "/multimodel/features")).toBe(false);
   fireEvent.change(slider, { target: { value: "-5" } });
   expect(number).toHaveValue(-5);
   expect(slider).toHaveValue("-5");
+  expect(slider).toHaveAttribute("data-state", "filled");
   await user.clear(number);
   expect(number).toHaveValue(null);
   expect(slider).toBeInTheDocument();
+  expect(slider).toHaveAttribute("data-state", "empty");
   expect(slider).toHaveAttribute("aria-valuetext", expect.stringContaining("Sin dato"));
 });
 
