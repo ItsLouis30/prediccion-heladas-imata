@@ -27,11 +27,13 @@ El CSV nacional de 50,47 MB no se versiona ni se redistribuye dentro de Git. El 
 
 Durante el build, `scripts/data/preparar_render.py --solo-verificar` trabaja sin red y exige:
 
-1. SHA-256 exacto `ec70ebca…1932a`;
+1. SHA-256 normalizado LF exacto `bed5115a…7a93`, estable entre Windows y Linux;
 2. manifiesto enlazado al SHA-256 de la fuente nacional auditada;
 3. columnas `ESTACION`, `FECHA`, `HORA`, `TEMP`, `HR` y `PP` en ese orden;
 4. exclusivamente la estación `IMATA`;
 5. 83 253 filas y cobertura 2015-01-01 a 2024-06-30.
+
+Git almacena el CSV con saltos `LF` mediante `.gitattributes`. La verificación también reconoce la copia de trabajo `CRLF` generada en Windows, pero ambas deben producir el mismo hash normalizado y la misma estructura. Esto evita confundir una conversión de saltos de línea con una modificación de datos.
 
 Se comprobó que el recorte produce exactamente las mismas 21 características, observación objetivo y predicciones logística/Ridge que la fuente completa para una consulta histórica pretest. La regeneración solo se realiza localmente desde el CSV nacional previamente verificado; Render no depende de la disponibilidad o velocidad del servidor SENAMHI.
 

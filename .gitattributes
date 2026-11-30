@@ -1,0 +1,2 @@
+# El CSV derivado se almacena canónicamente con LF en Git y en Render.
+data/processed/imata_senamhi.csv text eol=lf

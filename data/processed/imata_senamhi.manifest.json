@@ -5,6 +5,8 @@
   "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
   "output_file": "data/processed/imata_senamhi.csv",
   "output_sha256": "ec70ebca18822f2b067e1006e1dcca112c0050e03a1c78f1f41f81201171932a",
+  "normalized_lf_sha256": "bed5115a52817f3340766d95af1b65c72558b8c91931bff637433e107c5e7a93",
+  "newline_note": "El hash normalizado identifica el contenido con LF; el hash de salida corresponde a la copia CRLF generada en Windows.",
   "columns": [
     "ESTACION",
     "FECHA",

@@ -32,8 +32,13 @@ COLUMNS = ["ESTACION", "FECHA", "HORA", "TEMP", "HR", "PP"]
 EXPECTED_ROWS = 83_253
 EXPECTED_FIRST_DATE = 20150101
 EXPECTED_LAST_DATE = 20240630
-EXPECTED_BYTES = 2_957_799
-EXPECTED_OUTPUT_SHA256 = "ec70ebca18822f2b067e1006e1dcca112c0050e03a1c78f1f41f81201171932a"
+EXPECTED_OUTPUT_VARIANTS = {
+    # Git/Render: LF canónico.
+    "bed5115a52817f3340766d95af1b65c72558b8c91931bff637433e107c5e7a93": 2_874_545,
+    # Copia de trabajo generada por pandas en Windows: CRLF.
+    "ec70ebca18822f2b067e1006e1dcca112c0050e03a1c78f1f41f81201171932a": 2_957_799,
+}
+EXPECTED_NORMALIZED_LF_SHA256 = "bed5115a52817f3340766d95af1b65c72558b8c91931bff637433e107c5e7a93"
 
 
 def sha256(path: Path) -> str:
@@ -44,27 +49,39 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def normalized_lf_sha256(path: Path) -> str:
+    """Hash textual estable ante la conversión CRLF↔LF de Git."""
+    digest = hashlib.sha256()
+    with path.open("r", encoding="utf-8", newline=None) as handle:
+        for line in handle:
+            digest.update(line.encode("utf-8"))
+    return digest.hexdigest()
+
+
 def verify_output() -> dict:
     """Verifica identidad, manifiesto y estructura sin acceder a la red."""
     if not OUTPUT.is_file() or not MANIFEST.is_file():
         raise FileNotFoundError("Falta el recorte versionado o su manifiesto")
     report = json.loads(MANIFEST.read_text(encoding="utf-8"))
     actual_hash = sha256(OUTPUT)
-    if OUTPUT.stat().st_size != EXPECTED_BYTES or actual_hash != EXPECTED_OUTPUT_SHA256:
+    actual_bytes = OUTPUT.stat().st_size
+    if EXPECTED_OUTPUT_VARIANTS.get(actual_hash) != actual_bytes:
         raise ValueError(
             "El recorte de despliegue no coincide con el artefacto auditado: "
-            f"bytes={OUTPUT.stat().st_size}, sha256={actual_hash}"
+            f"bytes={actual_bytes}, sha256={actual_hash}"
         )
+    normalized_hash = normalized_lf_sha256(OUTPUT)
+    if normalized_hash != EXPECTED_NORMALIZED_LF_SHA256:
+        raise ValueError(f"El contenido normalizado del recorte cambió: sha256={normalized_hash}")
     expected_manifest = {
         "source_sha256": EXPECTED_SOURCE_SHA256,
-        "output_sha256": EXPECTED_OUTPUT_SHA256,
+        "normalized_lf_sha256": EXPECTED_NORMALIZED_LF_SHA256,
         "output_file": OUTPUT.relative_to(PROJECT).as_posix(),
         "columns": COLUMNS,
         "station": "IMATA",
         "rows": EXPECTED_ROWS,
         "first_date": str(EXPECTED_FIRST_DATE),
         "last_date": str(EXPECTED_LAST_DATE),
-        "bytes": EXPECTED_BYTES,
     }
     for key, expected in expected_manifest.items():
         if report.get(key) != expected:
@@ -87,7 +104,12 @@ def verify_output() -> dict:
             "Estructura del recorte incompatible: "
             f"rows={rows}, first={minimum_date}, last={maximum_date}"
         )
-    return report
+    return {
+        **report,
+        "checkout_output_sha256": actual_hash,
+        "checkout_bytes": actual_bytes,
+        "normalized_lf_sha256": normalized_hash,
+    }
 
 
 def prepare() -> dict:
@@ -132,6 +154,8 @@ def prepare() -> dict:
         "source_sha256": source_identity["sha256"],
         "output_file": OUTPUT.relative_to(PROJECT).as_posix(),
         "output_sha256": sha256(OUTPUT),
+        "normalized_lf_sha256": normalized_lf_sha256(OUTPUT),
+        "newline_note": "El hash normalizado identifica el contenido independientemente de CRLF o LF.",
         "columns": COLUMNS,
         "station": "IMATA",
         "rows": rows,
