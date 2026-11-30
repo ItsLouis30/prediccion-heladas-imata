@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: imata-v2-api
+    name: imata-api
     runtime: python
     plan: free
     autoDeployTrigger: commit
@@ -14,7 +14,7 @@ services:
         value: data/processed/imata_senamhi.csv
       - key: IMATA_CORS_ORIGINS
         fromService:
-          name: imata-v2-web
+          name: prediccion-heladas-imata
           type: web
           envVarKey: RENDER_EXTERNAL_URL
       - key: IMATA_GEMINI_MODEL
@@ -23,7 +23,7 @@ services:
         sync: false
 
   - type: web
-    name: imata-v2-web
+    name: prediccion-heladas-imata
     runtime: static
     rootDir: frontend
     autoDeployTrigger: commit
@@ -34,7 +34,7 @@ services:
         value: 22.23.5
       - key: VITE_API_BASE_URL
         fromService:
-          name: imata-v2-api
+          name: imata-api
           type: web
           envVarKey: RENDER_EXTERNAL_URL
     routes:

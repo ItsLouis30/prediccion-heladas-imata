@@ -85,13 +85,13 @@ it("deriva solo variables sustentadas y usa el día del año correcto", () => {
   expect(season.day_cos).toBeCloseTo(Math.cos(2 * Math.PI / 365.25));
 });
 
-it("muestra siete secciones con Información al final", async () => {
+it("muestra ocho secciones con Dataset e Información al final", async () => {
   const { fn } = routeFetch({ "/health": healthOk, "/stations": [station] });
   vi.stubGlobal("fetch", vi.fn(fn));
   renderAt("/informacion");
   expect(await screen.findByRole("heading", { name: "Acerca del proyecto" })).toBeInTheDocument();
   const nav = screen.getAllByRole("navigation", { name: "Navegación principal" })[0];
-  expect(Array.from(nav.querySelectorAll("a")).map((item) => item.getAttribute("aria-label"))).toEqual(["Inicio", "Predicción histórica", "Laboratorio interactivo", "Corridas experimentales", "Explicabilidad", "Evaluación", "Información"]);
+  expect(Array.from(nav.querySelectorAll("a")).map((item) => item.getAttribute("aria-label"))).toEqual(["Inicio", "Predicción histórica", "Laboratorio interactivo", "Corridas experimentales", "Explicabilidad", "Evaluación", "Dataset", "Información"]);
 });
 
 it("deshabilita la consulta histórica si no hay CSV", async () => {

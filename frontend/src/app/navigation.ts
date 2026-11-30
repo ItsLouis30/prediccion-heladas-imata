@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, CalendarSearch, FlaskConical, House, Lightbulb, GitCompareArrows } from "lucide-react";
+import { BarChart3, BookOpen, CalendarSearch, Database, FlaskConical, House, Lightbulb, GitCompareArrows } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface NavItem {
@@ -16,5 +16,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/corridas", label: "Corridas experimentales", description: "Cuatro casos reales anteriores al test", icon: GitCompareArrows },
   { to: "/explicabilidad", label: "Explicabilidad", description: "Qué factores influyen en el modelo", icon: Lightbulb },
   { to: "/evaluacion", label: "Evaluación", description: "Cómo rindió el modelo en datos nunca vistos", icon: BarChart3 },
+  { to: "/dataset", label: "Dataset", description: "Fuente, calidad y preparación de los datos", icon: Database },
   { to: "/informacion", label: "Información", description: "Metodología, fuentes y limitaciones", icon: BookOpen },
 ];

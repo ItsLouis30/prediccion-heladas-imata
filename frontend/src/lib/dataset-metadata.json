@@ -1,0 +1,1049 @@
+{
+  "artifact": {
+    "version": 1,
+    "generatedFrom": "Fuente auditada; EDA y etiquetas limitados a 2015–2022",
+    "sourceSha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+    "reservedTestUsedForEda": false
+  },
+  "source": {
+    "name": "Variables meteorológicas de las estaciones automáticas de intercambio internacional",
+    "publisher": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
+    "platform": "Plataforma Nacional de Datos Abiertos del Estado Peruano",
+    "catalogUrl": "https://www.datosabiertos.gob.pe/dataset/variables-meteorologicas-de-las-estaciones-autom%C3%A1ticas-de-intercambio-internacional-servicio",
+    "downloadUrl": "https://repositorio.senamhi.gob.pe/bitstream/handle/20.500.12542/3635/Variables-meteorologicas-estaciones-autom%C3%A1ticas-intercambio-internacional_2024.csv?sequence=3&isAllowed=y",
+    "senamhiUrl": "https://www.senamhi.gob.pe/?p=senamhi",
+    "format": "CSV",
+    "license": "Open Data Commons Attribution License (ODC-By)",
+    "frequency": "Horaria",
+    "coverage": [
+      "2015-01-01",
+      "2024-06-30"
+    ],
+    "fileCutoff": "2024-06-30",
+    "stations": [
+      "CANDARAVE",
+      "CARANIA",
+      "IMATA",
+      "MATUCANA",
+      "SAN_JOSE_DE_UZUNA"
+    ],
+    "station": {
+      "name": "Imata",
+      "network": "RBON",
+      "longitude": -71.0906,
+      "latitude": -15.8427,
+      "altitudeM": 4475,
+      "department": "Arequipa",
+      "province": "Caylloma",
+      "district": "San Antonio De Chuca",
+      "ubigeo": "040514"
+    }
+  },
+  "counts": {
+    "originalRows": 416273,
+    "originalColumns": 16,
+    "originalStations": 5,
+    "imataRows": 83253,
+    "pretestHourlyRows": 70128,
+    "pretestObservedDays": 2922,
+    "pretestCalendarDays": 2922,
+    "pretestValidDays": 2744,
+    "supervisedExamples": 2715,
+    "totalEligibleExamples": 3260,
+    "trainExamples": 2715,
+    "testExamples": 545,
+    "logisticFeatures": 12,
+    "ridgeFeatures": 21,
+    "trainingFrost": 2220,
+    "trainingNoFrost": 495,
+    "pretestDuplicateStationHours": 0
+  },
+  "dictionary": [
+    {
+      "name": "ID",
+      "label": "Identificador del registro",
+      "description": "Identificador único publicado para la observación.",
+      "type": "entero",
+      "unit": "—",
+      "role": "no_utilizada",
+      "projectUse": "No aporta señal meteorológica."
+    },
+    {
+      "name": "ESTACION",
+      "label": "Estación",
+      "description": "Nombre de la estación meteorológica automática.",
+      "type": "texto",
+      "unit": "—",
+      "role": "identificador",
+      "projectUse": "Permite seleccionar IMATA."
+    },
+    {
+      "name": "FECHA",
+      "label": "Fecha",
+      "description": "Fecha civil de la observación en formato AAAAMMDD.",
+      "type": "entero",
+      "unit": "fecha",
+      "role": "temporal",
+      "projectUse": "Ordenamiento, agregación diaria y rezagos."
+    },
+    {
+      "name": "HORA",
+      "label": "Hora",
+      "description": "Hora de la lectura en formato HHMMSS.",
+      "type": "entero",
+      "unit": "hora",
+      "role": "temporal",
+      "projectUse": "Verifica cobertura y duplicados horarios."
+    },
+    {
+      "name": "LONGITUD",
+      "label": "Longitud",
+      "description": "Coordenada geográfica este-oeste de la estación.",
+      "type": "decimal",
+      "unit": "grados",
+      "role": "referencia",
+      "projectUse": "Describe la ubicación; no entra al modelo de una sola estación."
+    },
+    {
+      "name": "LATITUD",
+      "label": "Latitud",
+      "description": "Coordenada geográfica norte-sur de la estación.",
+      "type": "decimal",
+      "unit": "grados",
+      "role": "referencia",
+      "projectUse": "Describe la ubicación; no entra al modelo de una sola estación."
+    },
+    {
+      "name": "ALTITUD",
+      "label": "Altitud",
+      "description": "Elevación de la estación sobre el nivel del mar.",
+      "type": "decimal",
+      "unit": "m s. n. m.",
+      "role": "referencia",
+      "projectUse": "Es constante en Imata; no aporta variación predictiva."
+    },
+    {
+      "name": "TEMP",
+      "label": "Temperatura",
+      "description": "Temperatura del aire validada en la observación horaria.",
+      "type": "decimal",
+      "unit": "°C",
+      "role": "construccion",
+      "projectUse": "Construye mínimas, máxima, media, objetivo y variables derivadas."
+    },
+    {
+      "name": "HR",
+      "label": "Humedad relativa",
+      "description": "Humedad relativa del aire en la observación horaria.",
+      "type": "decimal",
+      "unit": "%",
+      "role": "construccion",
+      "projectUse": "Construye humedad media y variabilidad."
+    },
+    {
+      "name": "PP",
+      "label": "Precipitación",
+      "description": "Precipitación registrada para la observación.",
+      "type": "decimal",
+      "unit": "mm",
+      "role": "construccion",
+      "projectUse": "Construye acumulados diarios y móviles."
+    },
+    {
+      "name": "RED",
+      "label": "Red de observación",
+      "description": "Red básica internacional a la que pertenece la estación.",
+      "type": "texto",
+      "unit": "—",
+      "role": "referencia",
+      "projectUse": "Metadato; Imata pertenece a RBON."
+    },
+    {
+      "name": "DEPARTAMENTO",
+      "label": "Departamento",
+      "description": "Departamento donde se ubica la estación.",
+      "type": "texto",
+      "unit": "—",
+      "role": "referencia",
+      "projectUse": "Contexto geográfico, no predictor."
+    },
+    {
+      "name": "PROVINCIA",
+      "label": "Provincia",
+      "description": "Provincia donde se ubica la estación.",
+      "type": "texto",
+      "unit": "—",
+      "role": "referencia",
+      "projectUse": "Contexto geográfico, no predictor."
+    },
+    {
+      "name": "DISTRITO",
+      "label": "Distrito",
+      "description": "Distrito donde se ubica la estación.",
+      "type": "texto",
+      "unit": "—",
+      "role": "referencia",
+      "projectUse": "Contexto geográfico, no predictor."
+    },
+    {
+      "name": "UBIGEO",
+      "label": "Código UBIGEO",
+      "description": "Código oficial de la ubicación administrativa.",
+      "type": "decimal",
+      "unit": "código",
+      "role": "referencia",
+      "projectUse": "Identificador geográfico, no predictor."
+    },
+    {
+      "name": "FECHA_CORTE",
+      "label": "Fecha de corte",
+      "description": "Fecha de actualización del archivo publicado.",
+      "type": "entero",
+      "unit": "fecha",
+      "role": "referencia",
+      "projectUse": "Control de versión; nunca se usa como predictor."
+    }
+  ],
+  "sample": [
+    {
+      "ID": 166510,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 0,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -0.6,
+      "HR": 100.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166511,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 10000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -1.3,
+      "HR": 98.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166512,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 20000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -1.4,
+      "HR": 93.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166513,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 30000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -2.2,
+      "HR": 98.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166514,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 40000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -2.3,
+      "HR": 100.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166515,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 50000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -2.3,
+      "HR": 98.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166516,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 60000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -2.2,
+      "HR": 95.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166517,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 70000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": -0.9,
+      "HR": 92.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166518,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 80000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": 4.0,
+      "HR": 63.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166519,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 90000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": 7.3,
+      "HR": 31.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166520,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 100000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": 9.3,
+      "HR": 22.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    },
+    {
+      "ID": 166521,
+      "ESTACION": "IMATA",
+      "FECHA": 20150101,
+      "HORA": 110000,
+      "LONGITUD": -71.0906,
+      "LATITUD": -15.8427,
+      "ALTITUD": 4475.0,
+      "TEMP": 12.2,
+      "HR": 26.0,
+      "PP": 0.0,
+      "RED": "RBON",
+      "DEPARTAMENTO": "AREQUIPA",
+      "PROVINCIA": "CAYLLOMA",
+      "DISTRITO": "SAN_ANTONIO_DE_CHUCA",
+      "UBIGEO": 40514.0,
+      "FECHA_CORTE": 20240630
+    }
+  ],
+  "eda": {
+    "temperatureHistogram": [
+      {
+        "from": -25.0,
+        "to": -20.0,
+        "count": 0,
+        "label": "-25 a -20"
+      },
+      {
+        "from": -20.0,
+        "to": -15.0,
+        "count": 13,
+        "label": "-20 a -15"
+      },
+      {
+        "from": -15.0,
+        "to": -10.0,
+        "count": 1110,
+        "label": "-15 a -10"
+      },
+      {
+        "from": -10.0,
+        "to": -5.0,
+        "count": 6646,
+        "label": "-10 a -5"
+      },
+      {
+        "from": -5.0,
+        "to": 0.0,
+        "count": 13254,
+        "label": "-5 a 0"
+      },
+      {
+        "from": 0.0,
+        "to": 5.0,
+        "count": 20827,
+        "label": "0 a 5"
+      },
+      {
+        "from": 5.0,
+        "to": 10.0,
+        "count": 13007,
+        "label": "5 a 10"
+      },
+      {
+        "from": 10.0,
+        "to": 15.0,
+        "count": 10694,
+        "label": "10 a 15"
+      },
+      {
+        "from": 15.0,
+        "to": 20.0,
+        "count": 566,
+        "label": "15 a 20"
+      },
+      {
+        "from": 20.0,
+        "to": 25.0,
+        "count": 0,
+        "label": "20 a 25"
+      },
+      {
+        "from": 25.0,
+        "to": 30.0,
+        "count": 0,
+        "label": "25 a 30"
+      }
+    ],
+    "humidityHistogram": [
+      {
+        "from": 0.0,
+        "to": 10.0,
+        "count": 794,
+        "label": "0 a 10"
+      },
+      {
+        "from": 10.0,
+        "to": 20.0,
+        "count": 4749,
+        "label": "10 a 20"
+      },
+      {
+        "from": 20.0,
+        "to": 30.0,
+        "count": 6224,
+        "label": "20 a 30"
+      },
+      {
+        "from": 30.0,
+        "to": 40.0,
+        "count": 6248,
+        "label": "30 a 40"
+      },
+      {
+        "from": 40.0,
+        "to": 50.0,
+        "count": 6052,
+        "label": "40 a 50"
+      },
+      {
+        "from": 50.0,
+        "to": 60.0,
+        "count": 6343,
+        "label": "50 a 60"
+      },
+      {
+        "from": 60.0,
+        "to": 70.0,
+        "count": 6157,
+        "label": "60 a 70"
+      },
+      {
+        "from": 70.0,
+        "to": 80.0,
+        "count": 5633,
+        "label": "70 a 80"
+      },
+      {
+        "from": 80.0,
+        "to": 90.0,
+        "count": 5132,
+        "label": "80 a 90"
+      },
+      {
+        "from": 90.0,
+        "to": 100.0,
+        "count": 6857,
+        "label": "90 a 100"
+      },
+      {
+        "from": 100.0,
+        "to": 110.0,
+        "count": 11761,
+        "label": "100 a 110"
+      }
+    ],
+    "rainCategories": [
+      {
+        "label": "0 mm",
+        "count": 61481
+      },
+      {
+        "label": ">0 a 1 mm",
+        "count": 3608
+      },
+      {
+        "label": ">1 a 5 mm",
+        "count": 978
+      },
+      {
+        "label": ">5 a 20 mm",
+        "count": 31
+      },
+      {
+        "label": ">20 mm",
+        "count": 0
+      }
+    ],
+    "frostByTargetMonth": [
+      {
+        "month": "Ene",
+        "frost": 107,
+        "total": 216,
+        "rate": 0.4954
+      },
+      {
+        "month": "Feb",
+        "frost": 69,
+        "total": 191,
+        "rate": 0.3613
+      },
+      {
+        "month": "Mar",
+        "frost": 80,
+        "total": 208,
+        "rate": 0.3846
+      },
+      {
+        "month": "Abr",
+        "frost": 161,
+        "total": 208,
+        "rate": 0.774
+      },
+      {
+        "month": "May",
+        "frost": 223,
+        "total": 226,
+        "rate": 0.9867
+      },
+      {
+        "month": "Jun",
+        "frost": 240,
+        "total": 240,
+        "rate": 1.0
+      },
+      {
+        "month": "Jul",
+        "frost": 240,
+        "total": 240,
+        "rate": 1.0
+      },
+      {
+        "month": "Ago",
+        "frost": 236,
+        "total": 236,
+        "rate": 1.0
+      },
+      {
+        "month": "Sep",
+        "frost": 226,
+        "total": 227,
+        "rate": 0.9956
+      },
+      {
+        "month": "Oct",
+        "frost": 238,
+        "total": 245,
+        "rate": 0.9714
+      },
+      {
+        "month": "Nov",
+        "frost": 217,
+        "total": 235,
+        "rate": 0.9234
+      },
+      {
+        "month": "Dic",
+        "frost": 183,
+        "total": 243,
+        "rate": 0.7531
+      }
+    ],
+    "seasonalDailyMinimum": [
+      {
+        "month": "Ene",
+        "median": 0.1,
+        "q25": -0.9,
+        "q75": 0.9,
+        "count": 219
+      },
+      {
+        "month": "Feb",
+        "median": 0.5,
+        "q25": -0.4,
+        "q75": 1.6,
+        "count": 194
+      },
+      {
+        "month": "Mar",
+        "median": 0.4,
+        "q25": -0.4,
+        "q75": 1.4,
+        "count": 211
+      },
+      {
+        "month": "Abr",
+        "median": -1.6,
+        "q25": -4.1,
+        "q75": -0.2,
+        "count": 209
+      },
+      {
+        "month": "May",
+        "median": -6.8,
+        "q25": -8.6,
+        "q75": -4.3,
+        "count": 229
+      },
+      {
+        "month": "Jun",
+        "median": -8.7,
+        "q25": -10.625,
+        "q75": -6.9,
+        "count": 240
+      },
+      {
+        "month": "Jul",
+        "median": -9.2,
+        "q25": -10.3,
+        "q75": -7.8,
+        "count": 243
+      },
+      {
+        "month": "Ago",
+        "median": -9.3,
+        "q25": -10.3,
+        "q75": -7.4,
+        "count": 239
+      },
+      {
+        "month": "Sep",
+        "median": -7.1,
+        "q25": -9.025,
+        "q75": -4.975,
+        "count": 232
+      },
+      {
+        "month": "Oct",
+        "median": -5.3,
+        "q25": -8.3,
+        "q75": -3.125,
+        "count": 246
+      },
+      {
+        "month": "Nov",
+        "median": -4.6,
+        "q25": -7.5,
+        "q75": -2.1,
+        "count": 237
+      },
+      {
+        "month": "Dic",
+        "median": -1.6,
+        "q25": -4.0,
+        "q75": 0.0,
+        "count": 245
+      }
+    ],
+    "missingPretest": [
+      {
+        "name": "ID",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "ESTACION",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "FECHA",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "HORA",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "LONGITUD",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "LATITUD",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "ALTITUD",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "TEMP",
+        "missing": 4011,
+        "percent": 5.7195
+      },
+      {
+        "name": "HR",
+        "missing": 4178,
+        "percent": 5.9577
+      },
+      {
+        "name": "PP",
+        "missing": 4030,
+        "percent": 5.7466
+      },
+      {
+        "name": "RED",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "DEPARTAMENTO",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "PROVINCIA",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "DISTRITO",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "UBIGEO",
+        "missing": 0,
+        "percent": 0.0
+      },
+      {
+        "name": "FECHA_CORTE",
+        "missing": 0,
+        "percent": 0.0
+      }
+    ],
+    "correlationFeatures": [
+      "tmin_t",
+      "tmax_t",
+      "tmean_t",
+      "rh_t",
+      "rain_t",
+      "tmin_lag1",
+      "tmin_lag2",
+      "tmin_lag7",
+      "tmin_mean3",
+      "rh_lag1",
+      "day_sin",
+      "day_cos"
+    ],
+    "correlationMatrix": [
+      [
+        1.0,
+        -0.1866,
+        0.7992,
+        0.8531,
+        0.432,
+        0.8776,
+        0.8019,
+        0.671,
+        0.9407,
+        0.8168,
+        0.4246,
+        0.6282
+      ],
+      [
+        -0.1866,
+        1.0,
+        0.3841,
+        -0.4231,
+        -0.2821,
+        -0.1597,
+        -0.1227,
+        -0.0542,
+        -0.1639,
+        -0.3674,
+        -0.3399,
+        0.2503
+      ],
+      [
+        0.7992,
+        0.3841,
+        1.0,
+        0.506,
+        0.2107,
+        0.7144,
+        0.6679,
+        0.5848,
+        0.766,
+        0.517,
+        0.1656,
+        0.7425
+      ],
+      [
+        0.8531,
+        -0.4231,
+        0.506,
+        1.0,
+        0.4994,
+        0.8171,
+        0.7536,
+        0.5999,
+        0.851,
+        0.9188,
+        0.508,
+        0.4548
+      ],
+      [
+        0.432,
+        -0.2821,
+        0.2107,
+        0.4994,
+        1.0,
+        0.4085,
+        0.375,
+        0.3298,
+        0.4265,
+        0.4339,
+        0.2277,
+        0.3444
+      ],
+      [
+        0.8776,
+        -0.1597,
+        0.7144,
+        0.8171,
+        0.4085,
+        1.0,
+        0.8771,
+        0.6814,
+        0.9672,
+        0.8486,
+        0.4352,
+        0.6186
+      ],
+      [
+        0.8019,
+        -0.1227,
+        0.6679,
+        0.7536,
+        0.375,
+        0.8771,
+        1.0,
+        0.6993,
+        0.9405,
+        0.8162,
+        0.4452,
+        0.6121
+      ],
+      [
+        0.671,
+        -0.0542,
+        0.5848,
+        0.5999,
+        0.3298,
+        0.6814,
+        0.6993,
+        1.0,
+        0.7201,
+        0.612,
+        0.4929,
+        0.5757
+      ],
+      [
+        0.9407,
+        -0.1639,
+        0.766,
+        0.851,
+        0.4265,
+        0.9672,
+        0.9405,
+        0.7201,
+        1.0,
+        0.8711,
+        0.4585,
+        0.6526
+      ],
+      [
+        0.8168,
+        -0.3674,
+        0.517,
+        0.9188,
+        0.4339,
+        0.8486,
+        0.8162,
+        0.612,
+        0.8711,
+        1.0,
+        0.5174,
+        0.4445
+      ],
+      [
+        0.4246,
+        -0.3399,
+        0.1656,
+        0.508,
+        0.2277,
+        0.4352,
+        0.4452,
+        0.4929,
+        0.4585,
+        0.5174,
+        1.0,
+        -0.0201
+      ],
+      [
+        0.6282,
+        0.2503,
+        0.7425,
+        0.4548,
+        0.3444,
+        0.6186,
+        0.6121,
+        0.5757,
+        0.6526,
+        0.4445,
+        -0.0201,
+        1.0
+      ]
+    ]
+  },
+  "periods": {
+    "pretest": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "validationYears": [
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "finalTestTarget": [
+      "2023-01-01",
+      "2024-06-30"
+    ],
+    "folds": [
+      {
+        "year": 2019,
+        "train": 1304,
+        "validation": 331
+      },
+      {
+        "year": 2020,
+        "train": 1635,
+        "validation": 360
+      },
+      {
+        "year": 2021,
+        "train": 1995,
+        "validation": 356
+      },
+      {
+        "year": 2022,
+        "train": 2351,
+        "validation": 364
+      }
+    ]
+  }
+}

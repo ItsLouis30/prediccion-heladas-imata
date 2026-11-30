@@ -55,7 +55,7 @@ Sustituir `<api>` y `<web>` por las URLs asignadas por Render:
 2. `<api>/api/v1/health` indica que la logística oficial está cargada y que los datos históricos están disponibles; `readiness` añade la comprobación de Ridge.
 3. `<api>/docs` carga OpenAPI.
 4. `<web>` carga el inicio sin errores CORS.
-5. Una recarga directa en `<web>/laboratorio`, `<web>/historica` y `<web>/evaluacion` devuelve la SPA, no un 404.
+5. Una recarga directa en `<web>/laboratorio`, `<web>/historica`, `<web>/evaluacion` y `<web>/dataset` devuelve la SPA, no un 404.
 6. Una simulación manual devuelve logística, Ridge, intervalo y XAI.
 7. Una fecha histórica pretest devuelve las mismas salidas científicas que localmente.
 8. Con Gemini habilitado, verificar una única consulta; sin él o ante fallo externo, confirmar el respaldo determinista.

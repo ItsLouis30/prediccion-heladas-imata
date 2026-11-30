@@ -73,7 +73,7 @@ def main() -> None:
                          if key.lower() == "access-control-allow-origin"), None)
     expect(status == 200 and allow_origin == args.web, "CORS no autoriza el frontend público")
 
-    for path in ("/", "/historica", "/laboratorio", "/evaluacion"):
+    for path in ("/", "/historica", "/laboratorio", "/evaluacion", "/dataset"):
         status, page, _ = request(f"{args.web}{path}")
         expect(status == 200 and b'<div id="root">' in page,
                f"La ruta SPA {path} no devolvió index.html")

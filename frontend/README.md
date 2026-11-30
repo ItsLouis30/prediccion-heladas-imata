@@ -1,6 +1,6 @@
 # Frontend de Imata
 
-Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú). Integra la clasificación logística oficial y la regresión Ridge experimental en siete secciones, con XAI visual completo, cuatro corridas y asistente contextual. **Todas las predicciones provienen de FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
+Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú). Integra la clasificación logística oficial y la regresión Ridge experimental en ocho secciones, con XAI visual completo, cuatro corridas, pestaña académica Dataset y asistente contextual. **Todas las predicciones provienen de FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
 
 > Inferencia retrospectiva con fines académicos sobre la siguiente fecha del CSV. No es una alerta meteorológica oficial ni un pronóstico en tiempo real.
 
@@ -50,6 +50,7 @@ En Render, el Blueprint de la raíz obtiene `VITE_API_BASE_URL` de la URL públi
 | `/corridas` | Corridas experimentales | Cuatro casos reales pretest con OOF guardado separado de la inferencia serializada; edición y carga en laboratorio. | `v2/multimodel/historical`, `v2/multimodel/features`, `v2/assistant` |
 | `/explicabilidad` | Explicabilidad | Coeficientes globales de ambos modelos y aportes locales en log-odds y °C. | `v1/explain/global`, `v2/ridge/global` |
 | `/evaluacion` | Evaluación | Test independiente del clasificador separado de validación pretest Ridge; tablas por fold y baselines. | `v1/model/metrics`, `v1/model/comparison` |
+| `/dataset` | Dataset | Fuente oficial, diccionario, muestra real pretest, EDA congelado, calidad, características, objetivos y división temporal. | JSON estático reproducible; no consulta el CSV ni Gemini |
 | `/multimodelo` | Compatibilidad | Vista V2 original accesible mediante enlace directo, fuera de la navegación principal. | `v2/multimodel/historical`, `v2/multimodel/oof` |
 | `/informacion` | Información | Objetivo, fuente, arquitectura, algoritmo, ciclo de vida, reproducibilidad, limitaciones e interpretación responsable. | `stations`, `health` |
 
@@ -76,6 +77,7 @@ frontend/
 │   │   ├── assistant/           # Informe y chat contextual
 │   │   ├── explainability/      # XAI global/local y gráfico de aportes
 │   │   ├── evaluation/          # Evaluación científica
+│   │   ├── dataset/             # Procedencia, calidad, EDA y ciclo de datos
 │   │   ├── multimodel/           # Resultado compartido de ambos modelos y vista heredada
 │   │   └── about/               # Información
 │   ├── hooks/use-api.ts         # TanStack Query: claves, caché, mutaciones
@@ -113,8 +115,8 @@ npm test
 $env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la variable, requiere `npx playwright install chromium`
 ```
 
-- **Vitest (36 pruebas):** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y limpieza de chat al cambiar de contexto.
-- **Playwright (escritorio y móvil):** contra FastAPI real; recorre las siete secciones, sincronización de deslizador y número, laboratorio, ambos gráficos XAI, chat de respaldo, cuatro corridas y consulta histórica. Las capturas están en `reports/figures/v2_final_ui/`. La preferencia de movimiento reducido también se verifica.
+- **Vitest:** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y la nueva pestaña Dataset. Sus pruebas focalizadas verifican cifras, fuentes, búsqueda del diccionario, muestra pretest y exclusión del test en el EDA.
+- **Playwright (escritorio y móvil):** la auditoría integral previa recorrió las siete secciones existentes entonces, sincronización de deslizador y número, laboratorio, ambos gráficos XAI, chat de respaldo, cuatro corridas y consulta histórica. Dataset se verificó en esta fase mediante typecheck, build y pruebas focalizadas, sin iniciar una nueva auditoría visual extensa.
 
 ## Limitaciones conocidas
 

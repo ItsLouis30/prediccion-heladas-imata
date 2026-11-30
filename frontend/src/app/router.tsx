@@ -10,6 +10,7 @@ const PredictionPage = lazy(() => import("@/features/prediction/MultimodelLabPag
 const ExperimentalRunsPage = lazy(() => import("@/features/runs/ExperimentalRunsPage"));
 const ExplainabilityPage = lazy(() => import("@/features/explainability/ExplainabilityPage"));
 const EvaluationPage = lazy(() => import("@/features/evaluation/EvaluationPage"));
+const DatasetPage = lazy(() => import("@/features/dataset/DatasetPage"));
 const MultimodelPage = lazy(() => import("@/features/multimodel/MultimodelPage"));
 const AboutPage = lazy(() => import("@/features/about/AboutPage"));
 
@@ -28,6 +29,7 @@ export const routes: RouteObject[] = [
           { path: "corridas", element: <ExperimentalRunsPage /> },
           { path: "explicabilidad", element: <ExplainabilityPage /> },
           { path: "evaluacion", element: <EvaluationPage /> },
+          { path: "dataset", element: <DatasetPage /> },
           { path: "multimodelo", element: <MultimodelPage /> },
           { path: "informacion", element: <AboutPage /> },
           { path: "*", element: <NotFoundPage /> },
