@@ -96,6 +96,12 @@ Ningún comando anterior lee otra carpeta del workspace. `comparar_piloto.py` ve
 
 Los notebooks usan el kernel `heladas-imata`. El script `scripts/notebooks/verificar_notebooks.py` comprueba las celdas pretest sin kernel y excluye el 07. La verificación mediante Jupyter está en [docs/03_verificacion_notebooks.md](docs/03_verificacion_notebooks.md).
 
+## Despliegue en Render
+
+La raíz incluye [render.yaml](render.yaml), un Blueprint que crea `imata-v2-api` como servicio FastAPI y `imata-v2-web` como sitio estático Vite. Fija Python 3.12.4 y Node 22.23.5, conecta automáticamente la URL pública del backend con `VITE_API_BASE_URL`, configura el origen CORS exacto del frontend y mantiene `GEMINI_API_KEY` únicamente como secreto del backend.
+
+El build del backend ejecuta [preparar_render.py](scripts/data/preparar_render.py): descarga y verifica el CSV oficial auditado, extrae solo las 83 253 filas de Imata y genera un recorte de aproximadamente 3 MB. El archivo nacional y los datos procesados continúan fuera de Git. `/api/v1/readiness` exige ambos modelos y el recorte histórico antes de considerar listo el servicio. [verificar_render.py](scripts/verification/verificar_render.py) permite probar luego disponibilidad, CORS, consulta histórica y rutas SPA sin llamar a Gemini. El proceso completo, controles posteriores, diagnóstico y reversión están en [la guía de despliegue](docs/25_despliegue_render.md).
+
 ## Resultados de validación reproducidos
 
 Se obtuvieron **24 filas** (seis métodos × cuatro años), iguales a las métricas del piloto con diferencia máxima 0 dentro de tolerancia `1e-10`. Regresión logística: balanced accuracy media **0,847681**; persistencia **0,788100**. Logística superó persistencia en los cuatro folds. Brier medio logística **0,074005**; climatología mensual **0,104201**. Ver `reports/metrics/validacion_por_fold.csv` y `validacion_resumen.json`. La selección de logística se fijó antes de abrir el test.
@@ -140,7 +146,7 @@ El frontend integra ambos modelos en la consulta histórica, el laboratorio de 2
 
 ## Verificación del proyecto
 
-Tras la consolidación arquitectónica del 29-11-2026 pasaron **12/12 pruebas científicas**, **20/20 HTTP** más tres subpruebas, **35/35 unitarias del frontend**, typecheck, build y **8/8 flujos Playwright** en escritorio y móvil contra FastAPI real con el CSV local. Los hashes de ambos modelos son idénticos a los anteriores al traslado. Playwright regeneró las capturas, que se restauraron para conservar la evidencia previa en `reports/figures/v2_final_ui/`. Ver [registro de consolidación](docs/22_consolidacion_arquitectonica_v2.md) y [verificación integrada anterior](docs/21_verificacion_final_integrada.md). No se reabrió el test final.
+Tras la consolidación arquitectónica del 29-11-2026 pasaron **12/12 pruebas científicas**, **20/20 HTTP** más tres subpruebas, **36/36 unitarias del frontend**, typecheck, build y **8/8 flujos Playwright** en escritorio y móvil contra FastAPI real con el CSV local. Los hashes de ambos modelos son idénticos a los anteriores al traslado. Playwright regeneró las capturas, que se restauraron para conservar la evidencia previa en `reports/figures/v2_final_ui/`. Ver [registro de consolidación](docs/22_consolidacion_arquitectonica_v2.md) y [verificación integrada anterior](docs/21_verificacion_final_integrada.md). No se reabrió el test final.
 
 ## Asistente explicativo opcional
 

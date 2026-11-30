@@ -6,7 +6,7 @@ Aplicación web React + TypeScript para explorar las heladas de la estación SEN
 
 ## Requisitos
 
-- Node.js 20 o superior (verificado con Node 24.11 y npm 11.6).
+- Node.js 20 o superior (despliegue fijado y verificado con Node 22.23.5 y npm 11.7).
 - Backend FastAPI del proyecto en ejecución (ver [README raíz](../README.md)). Para las vistas históricas, el backend necesita el CSV SENAMHI descargado con `scripts/data/descargar_datos.py`.
 
 ## Instalación y ejecución
@@ -37,6 +37,8 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ### `VITE_API_BASE_URL`
 
 URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.example](.env.example); por defecto `http://127.0.0.1:8000`. Se fija en tiempo de build, por lo que cada entorno compila con su propia URL. El origen público del frontend debe añadirse a `IMATA_CORS_ORIGINS` en el backend. El hosting de la SPA necesita fallback a `index.html` para las rutas del cliente.
+
+En Render, el Blueprint de la raíz obtiene `VITE_API_BASE_URL` de la URL pública del servicio `imata-v2-api`; no debe configurarse manualmente ni contener secretos. Publica `dist/` como sitio estático y aplica el fallback SPA. Ver [la guía de despliegue](../docs/25_despliegue_render.md).
 
 ## Pantallas
 
@@ -111,7 +113,7 @@ npm test
 $env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la variable, requiere `npx playwright install chromium`
 ```
 
-- **Vitest (35 pruebas):** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y limpieza de chat al cambiar de contexto.
+- **Vitest (36 pruebas):** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y limpieza de chat al cambiar de contexto.
 - **Playwright (escritorio y móvil):** contra FastAPI real; recorre las siete secciones, sincronización de deslizador y número, laboratorio, ambos gráficos XAI, chat de respaldo, cuatro corridas y consulta histórica. Las capturas están en `reports/figures/v2_final_ui/`. La preferencia de movimiento reducido también se verifica.
 
 ## Limitaciones conocidas

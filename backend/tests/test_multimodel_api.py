@@ -82,6 +82,11 @@ class MultimodelApiTests(unittest.TestCase):
             service.pipeline = pipeline
 
     def test_oof_pagination_and_openapi(self):
+        readiness = self.client.get("/api/v1/readiness")
+        self.assertEqual(readiness.status_code, 200, readiness.text)
+        with patch.dict(os.environ, {"IMATA_SOURCE_CSV": str(Path(self.tmp.name) / "missing.csv")}):
+            unavailable = self.client.get("/api/v1/readiness")
+        self.assertEqual(unavailable.status_code, 503, unavailable.text)
         response = self.client.get("/api/v2/multimodel/oof?offset=0&limit=5")
         self.assertEqual(response.status_code, 200, response.text)
         body = response.json()

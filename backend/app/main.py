@@ -49,6 +49,14 @@ def health(request: Request):
             "historical_data_available": data_available()}
 
 
+@app.get("/api/v1/readiness", include_in_schema=False)
+def readiness(request: Request):
+    """Readiness de despliegue: exige ambos modelos y el recorte histórico."""
+    if model(request).pipeline is None or ridge_model(request).pipeline is None or not data_available():
+        raise HTTPException(503, detail="Artefactos científicos o datos históricos no disponibles")
+    return {"status": "ready"}
+
+
 @app.get("/api/v1/stations", response_model=list[StationOut])
 def stations():
     return [{"id": "IMATA", "name": "Imata", "region": "Arequipa", "country": "Perú",
