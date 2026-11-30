@@ -44,3 +44,15 @@ La llamada auténtica final con 21 entradas manuales obtuvo `provider_status=gem
 El `.env` local quedó configurado con `IMATA_GEMINI_MODEL=gemini-3.5-flash-lite`; reiniciar cualquier proceso de backend que estuviera abierto antes del cambio. En despliegue, configurar esa variable **solo en el backend**. La clave permanece en `.env` local o en las variables secretas del despliegue; nunca en `VITE_*`, Git, capturas ni documentación. La disponibilidad, cuota y latencia pueden cambiar. El modelo `gemini-3.8-flash` figura en la [lista oficial de modelos](https://ai.google.dev/gemini-api/docs/models), pero su presencia en la lista y un GET 200 no garantizan generación disponible para esta clave en cada momento.
 
 Después de los cambios, las pruebas científicas y HTTP pasaron **32/32**; las pruebas frontend pasaron **35/35** y Playwright pasó **8/8** en escritorio y móvil contra FastAPI real. Se conservaron capturas nuevas del laboratorio con ambos gráficos XAI completos. La clave no aparece en el diff y `.env` no está seguido por Git. No se reentrenó ni evaluó ningún modelo científico.
+
+### Verificación focal del refinamiento ciudadano
+
+Tras ampliar el contrato a `answer`, `potential_consequences`, `recommendations`, `sources` y `evidence_fields`, se ejecutó nuevamente el script con las mismas entradas sintéticas. El modelo configurado fue `gemini-3.5-flash-lite`:
+
+| Caso | Estado | Latencia |
+|---|---|---:|
+| Interpretación inicial | HTTP 200, `fallback` por no superar todas las validaciones de salida | 6,030 s |
+| Pregunta contextual sobre intervalo e imputación | HTTP 200, `gemini` | 4,159 s |
+| Proveedor deshabilitado durante la prueba | HTTP 200, `fallback` | 0,011 s |
+
+La respuesta aceptada de Gemini incluyó la probabilidad, la estimación y el intervalo reales, valores meteorológicos concretos, aportes de ambos modelos, consecuencias expresadas como posibilidades y recomendaciones por categoría. El primer caso demuestra que una respuesta del proveedor puede ser rechazada aun cuando el servicio externo responda; el respaldo preservó las cifras calculadas y utilizó la base oficial. Esta mezcla es el comportamiento de seguridad esperado, no una disponibilidad garantizada del proveedor. Ningún caso leyó el CSV ni el test histórico.

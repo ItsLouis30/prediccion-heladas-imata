@@ -9,13 +9,17 @@ import {
   Database,
   ExternalLink,
   FlaskConical,
+  HeartPulse,
   Lightbulb,
   LineChart,
   Mountain,
   Navigation,
+  PawPrint,
   Snowflake,
   Thermometer,
   TrendingUp,
+  WalletCards,
+  Wheat,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { ErrorState } from "@/components/common/ErrorState";
@@ -145,6 +149,12 @@ function StationTiles() {
 }
 
 function ProblemSection() {
+  const impacts: Array<{ icon: LucideIcon; title: string; text: string; source: string; href: string }> = [
+    { icon: HeartPulse, title: "Salud y bienestar", text: "El frío puede afectar especialmente a niñas y niños, personas adultas mayores y personas con enfermedades crónicas.", source: "MINSA", href: "https://www.gob.pe/68966-que-son-las-bajas-temperaturas-medidas-preventivas" },
+    { icon: Wheat, title: "Agricultura", text: "Los efectos sobre un cultivo dependen de la intensidad y duración del frío, además de la especie y su etapa de desarrollo.", source: "SENAMHI", href: "https://idesep.senamhi.gob.pe/portalidesep/idesep_tema_atlas_helada.jsp" },
+    { icon: PawPrint, title: "Ganadería", text: "La preparación ante bajas temperaturas incluye resguardo, alimento y atención especial para animales vulnerables.", source: "MIDAGRI", href: "https://www.gob.pe/institucion/agrorural/noticias/1377978-midagri-recomienda-acciones-para-contribuir-a-la-reduccion-de-impactos-frente-a-las-bajas-temperaturas" },
+    { icon: WalletCards, title: "Economía familiar", text: "La agricultura y la ganadería son medios de vida de numerosas familias rurales; una afectación productiva puede repercutir en su bienestar.", source: "CENEPRED", href: "https://www.gob.pe/institucion/cenepred/campa%C3%B1as/67666-escenario-por-heladas-y-friajes-en-el-marco-del-plan-multisectorial-2025-2027" },
+  ];
   return (
     <section aria-labelledby="problema" className="grid gap-5 xl:grid-cols-[1fr_1.15fr]">
       <Reveal>
@@ -179,6 +189,10 @@ function ProblemSection() {
               </Badge>
             ))}
           </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {impacts.map((impact) => <article key={impact.title} className="rounded-2xl border border-line bg-snow p-4"><div className="flex items-center gap-2"><span className="grid size-9 place-items-center rounded-xl bg-ice text-deep"><impact.icon className="size-5" aria-hidden /></span><h3 className="font-semibold text-ink">{impact.title}</h3></div><p className="mt-2 text-xs leading-relaxed text-ink-soft">{impact.text}</p><a href={impact.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-deep hover:underline">Fuente: {impact.source}<ExternalLink className="size-3" aria-hidden /></a></article>)}
+          </div>
+          <p className="mt-3 text-xs text-ink-muted">Son efectos potenciales generales. Imata V2 no estima daños sanitarios, agropecuarios ni económicos.</p>
         </Card>
       </Reveal>
       <Reveal delay={0.08}>

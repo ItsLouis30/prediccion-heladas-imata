@@ -328,7 +328,9 @@ class AssistantIn(BaseModel):
 
 class AssistantOut(BaseModel):
     answer: str
+    potential_consequences: str | None = None
     recommendations: list[str]
+    sources: list[dict[str, str]] = Field(default_factory=list)
     evidence_fields: list[str]
     provider_status: Literal["gemini", "fallback"]
     context_mode: Literal["historical", "features", "comparison"]

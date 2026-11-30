@@ -42,7 +42,9 @@ def main() -> None:
                             "model_version": data.get("model_version"),
                             "context_mode": data.get("context_mode"),
                             "answer": data.get("answer"),
+                            "potential_consequences": data.get("potential_consequences"),
                             "recommendations": data.get("recommendations"),
+                            "sources": data.get("sources"),
                             "evidence_fields": data.get("evidence_fields")})
             print(f"case={len(results)} status={response.status_code} provider={data.get('provider_status')} elapsed_s={elapsed:.3f}", flush=True)
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
@@ -55,7 +57,9 @@ def main() -> None:
                             "model_version": data.get("model_version"),
                             "context_mode": data.get("context_mode"),
                             "answer": data.get("answer"),
+                            "potential_consequences": data.get("potential_consequences"),
                             "recommendations": data.get("recommendations"),
+                            "sources": data.get("sources"),
                             "evidence_fields": data.get("evidence_fields")})
     print(json.dumps({"configured_model": _MODEL, "key_loaded": True,
                       "inputs": "características manuales sintéticas, sin CSV ni test histórico",

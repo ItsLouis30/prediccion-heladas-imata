@@ -35,7 +35,7 @@ test("navegación, ciencia separada y capturas de siete pantallas", async ({ pag
 
 test("laboratorio: 21 entradas, salida doble, XAI visual y chat con respaldo", async ({ page }, info) => {
   await page.goto("/laboratorio");
-  await page.getByRole("button", { name: "Medianas pretest" }).first().click();
+  await page.getByRole("button", { name: "Cargar valores de referencia" }).first().click();
   const minimum = page.getByLabel("Temperatura mínima del día", { exact: true }).first();
   const slider = page.getByRole("slider", { name: /Temperatura mínima del día/ }).first();
   await minimum.fill("-7");
@@ -51,7 +51,7 @@ test("laboratorio: 21 entradas, salida doble, XAI visual y chat con respaldo", a
   await expect(page.getByText(/Comparación A\/B/)).toHaveCount(0);
   await expect(page.getByText("Interpretación y recomendaciones")).toBeVisible();
   await page.getByText("Preguntar sobre este resultado").click();
-  await page.getByRole("button", { name: "¿Qué significa este intervalo?" }).click();
+  await page.getByRole("button", { name: "¿Qué significa el intervalo?" }).click();
   await page.getByRole("button", { name: "Preguntar", exact: true }).click();
   await expect(page.getByText(/Asistente:/)).toBeVisible();
   await shot(page, "laboratorio_xai_chat", info.project.name);
@@ -78,7 +78,7 @@ test("cuatro corridas reales pretest y consulta histórica", async ({ page }, in
 test("respeta la preferencia de movimiento reducido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/laboratorio");
-  await page.getByRole("button", { name: "Medianas pretest" }).first().click();
+  await page.getByRole("button", { name: "Cargar valores de referencia" }).first().click();
   await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
   await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
   const duration = await page.getByRole("img", { name: /Probabilidad de helada/ }).locator("div").evaluate((element) => element.ownerDocument.defaultView!.getComputedStyle(element).transitionDuration);

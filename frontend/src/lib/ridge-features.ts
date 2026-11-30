@@ -70,7 +70,7 @@ export function physicalErrors(f: RidgeFeaturesIn): string[] {
     if (!Number.isFinite(value)) errors.push(`${name}: número no válido.`);
     if ((name === "rh_t" || name === "rh_lag1") && (value < 0 || value > 100)) errors.push(`${name}: la humedad debe estar entre 0 y 100 %.`);
     if ((name === "day_sin" || name === "day_cos") && (value < -1 || value > 1)) errors.push(`${name}: el componente estacional debe estar entre −1 y 1.`);
-    if ((name.startsWith("rain_") || name.endsWith("std3") || name.startsWith("hourly_") || name === "temp_range_t") && value < 0) errors.push(`${name}: no puede ser negativo.`);
+    if ((name === "rain_t" || name.startsWith("rain_") || name.endsWith("std3") || name.startsWith("hourly_") || name === "temp_range_t") && value < 0) errors.push(`${name}: no puede ser negativo.`);
   }
   return errors;
 }

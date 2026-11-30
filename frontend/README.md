@@ -42,9 +42,9 @@ URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.examp
 
 | Ruta | Sección | Contenido | Endpoints |
 |---|---|---|---|
-| `/` | Inicio | Hero, ficha de la estación, problemática con cifras citadas (INEI/SENAMHI), capacidades, resumen del test final y flujo del sistema. | `health`, `stations`, `model/metrics` |
+| `/` | Inicio | Hero, ficha de la estación, problemática y posibles efectos generales en salud, agricultura, ganadería y economía familiar con fuentes oficiales; capacidades, test final y flujo. | `health`, `stations`, `model/metrics` |
 | `/historica` | Predicción histórica | Fecha de emisión, ambas salidas, intervalos, XAI local, asistente y observaciones; 21 características disponibles en detalle. | `v2/multimodel/historical`, `v2/assistant`, `v1/observations` |
-| `/laboratorio` | Laboratorio interactivo | 21 entradas con deslizador y número, derivados legítimos, imputación visible, ambos modelos y XAI completo. | `v2/multimodel/features`, `v2/assistant` |
+| `/laboratorio` | Laboratorio interactivo | 21 entradas agrupadas, fecha que deriva estacionalidad, nulos diferenciados, imputación visible, ambos modelos y XAI completo. | `v2/multimodel/features`, `v2/assistant` |
 | `/corridas` | Corridas experimentales | Cuatro casos reales pretest con OOF guardado separado de la inferencia serializada; edición y carga en laboratorio. | `v2/multimodel/historical`, `v2/multimodel/features`, `v2/assistant` |
 | `/explicabilidad` | Explicabilidad | Coeficientes globales de ambos modelos y aportes locales en log-odds y °C. | `v1/explain/global`, `v2/ridge/global` |
 | `/evaluacion` | Evaluación | Test independiente del clasificador separado de validación pretest Ridge; tablas por fold y baselines. | `v1/model/metrics`, `v1/model/comparison` |
@@ -92,6 +92,9 @@ frontend/
 - Los aportes XAI se grafican en **log-odds** (paleta divergente validada para daltonismo: azul favorece, coral desfavorece); nunca como grados ni puntos porcentuales.
 - `probability_difference_percentage_points` ya viene en puntos porcentuales y no se multiplica.
 - El Laboratorio calcula solo media/variación/diferencias de mínimas y amplitud térmica cuando las entradas necesarias existen; `day_sin`/`day_cos` provienen de la fecha elegida con periodo 365,25. Las sumas de lluvia y variaciones horarias se dejan ausentes si el usuario no dispone de ellas. Los deslizadores usan percentiles pretest 1–99; no cambian el rango físico admitido por el backend.
+- Un control nulo no muestra una selección ficticia. El laboratorio bloquea el envío completamente vacío; los valores parciales ausentes siguen la imputación del pipeline y se comunican en el resultado. «Cargar valores de referencia» usa valores del conjunto de entrenamiento solo como ayuda de entrada.
+- Las tarjetas usan coral o verde para comunicar la clase, no intensidad ni peligro oficial. Ridge usa una escala −20 a +10 °C con el cero en dos tercios del recorrido y destaca cuando el intervalo empírico atraviesa 0 °C.
+- El asistente presenta significado, consecuencias potenciales y prevención como secciones distintas. Las consecuencias y medidas proceden de una base oficial acotada; no convierten la salida en diagnóstico de daños ni en alerta operativa.
 - La elegibilidad de una fecha la decide el servidor; la interfaz solo limita al rango de cobertura.
 - La validación cronológica y la optimización experimental no las expone la API: se muestran como contenido documental con su archivo de origen ([lib/documented.ts](src/lib/documented.ts)), separadas del test final.
 

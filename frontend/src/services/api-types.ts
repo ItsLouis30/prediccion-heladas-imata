@@ -232,7 +232,9 @@ export interface AssistantIn {
 }
 
 export interface AssistantOut {
-  answer: string; recommendations: string[]; evidence_fields: string[];
+  answer: string; potential_consequences?: string | null; recommendations: string[];
+  sources?: Array<{ institution: string; title: string; url: string; scope: string }>;
+  evidence_fields: string[];
   provider_status: "gemini" | "fallback"; context_mode: string; model_version: string | null;
 }
 export interface MultimodelOOFRow {

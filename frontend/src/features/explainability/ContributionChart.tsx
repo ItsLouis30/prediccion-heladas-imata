@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { featureLabel, featureShort } from "@/lib/features";
+import { ridgeFeatureLabel } from "@/lib/ridge-features";
 import { formatSigned } from "@/lib/format";
 
 /** Paleta divergente validada (CVD ΔE ≥ 12): azul = favorece helada, coral = la desfavorece. */
@@ -35,7 +35,7 @@ function ContributionTooltip({ active, payload, positiveLabel, negativeLabel, va
   const d = payload[0].payload;
   return (
     <div className="rounded-xl border border-line bg-white px-3 py-2 text-xs shadow-lg">
-      <p className="font-semibold text-ink">{featureLabel(d.name)}</p>
+      <p className="font-semibold text-ink">{ridgeFeatureLabel(d.name)}</p>
       <p className="mt-0.5 tabular text-ink-soft">
         {formatSigned(d.value, 3)} {valueUnit} · {d.value > 0 ? positiveLabel : d.value < 0 ? negativeLabel : "neutral"}
       </p>
@@ -105,7 +105,7 @@ export function ContributionChart({
               width={150}
               tickLine={false}
               axisLine={false}
-              tickFormatter={(name: string) => featureShort(name)}
+              tickFormatter={(name: string) => ridgeFeatureLabel(name)}
               interval={0}
             />
             <ReferenceLine x={0} stroke="#0F2747" strokeOpacity={0.55} />
