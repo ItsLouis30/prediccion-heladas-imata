@@ -156,7 +156,8 @@ function ProblemSection() {
     { icon: WalletCards, title: "Economía familiar", text: "La agricultura y la ganadería son medios de vida de numerosas familias rurales; una afectación productiva puede repercutir en su bienestar.", source: "CENEPRED", href: "https://www.gob.pe/institucion/cenepred/campa%C3%B1as/67666-escenario-por-heladas-y-friajes-en-el-marco-del-plan-multisectorial-2025-2027" },
   ];
   return (
-    <section aria-labelledby="problema" className="grid gap-5 xl:grid-cols-[1fr_1.15fr]">
+    <section aria-labelledby="problema" className="space-y-5">
+      <div className="grid gap-5 xl:grid-cols-[1fr_1.15fr]">
       <Reveal>
         <Card className="h-full">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-strong">La problemática</p>
@@ -189,10 +190,6 @@ function ProblemSection() {
               </Badge>
             ))}
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {impacts.map((impact) => <article key={impact.title} className="rounded-2xl border border-line bg-snow p-4"><div className="flex items-center gap-2"><span className="grid size-9 place-items-center rounded-xl bg-ice text-deep"><impact.icon className="size-5" aria-hidden /></span><h3 className="font-semibold text-ink">{impact.title}</h3></div><p className="mt-2 text-xs leading-relaxed text-ink-soft">{impact.text}</p><a href={impact.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-deep hover:underline">Fuente: {impact.source}<ExternalLink className="size-3" aria-hidden /></a></article>)}
-          </div>
-          <p className="mt-3 text-xs text-ink-muted">Son efectos potenciales generales. Imata V2 no estima daños sanitarios, agropecuarios ni económicos.</p>
         </Card>
       </Reveal>
       <Reveal delay={0.08}>
@@ -223,6 +220,16 @@ function ProblemSection() {
             utilizado termina en junio de 2024 y la evaluación cubre 2023 – junio de 2024.
           </Notice>
         </Card>
+      </Reveal>
+      </div>
+      <Reveal delay={0.12}>
+        <div>
+          <h3 className="text-lg font-semibold text-ink">¿Cómo afectan las heladas a la población?</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {impacts.map((impact) => <article key={impact.title} className="rounded-2xl border border-line bg-snow p-4"><div className="flex items-center gap-2"><span className="grid size-9 place-items-center rounded-xl bg-ice text-deep"><impact.icon className="size-5" aria-hidden /></span><h4 className="font-semibold text-ink">{impact.title}</h4></div><p className="mt-2 text-xs leading-relaxed text-ink-soft">{impact.text}</p><a href={impact.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-deep hover:underline">Fuente: {impact.source}<ExternalLink className="size-3" aria-hidden /></a></article>)}
+          </div>
+          <p className="mt-3 text-xs text-ink-muted">Son efectos potenciales generales. Imata V2 no estima daños sanitarios, agropecuarios ni económicos.</p>
+        </div>
       </Reveal>
     </section>
   );

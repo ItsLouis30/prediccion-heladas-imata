@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RouterProvider, createMemoryRouter } from "react-router-dom";
 import { AppProviders, createQueryClient } from "@/app/providers";
@@ -29,7 +29,7 @@ it("envía 21 características solo al confirmar y conserva faltantes explícito
   renderAt("/laboratorio");
   await user.type(await screen.findByLabelText("Temperatura mínima del día"), "-3.5");
   expect(calls.some((call) => call.path === "/multimodel/features")).toBe(false);
-  await user.click(screen.getByRole("button", { name: "Analizar ambos modelos" }));
+  await user.click(screen.getByRole("button", { name: "Simular predicción" }));
   expect(await screen.findByText(/Probabilidad estimada de helada/)).toBeInTheDocument();
   expect(await screen.findByRole("img", { name: "Doce contribuciones de la regresión logística" }, { timeout: 8000 })).toBeInTheDocument();
   expect(await screen.findByRole("img", { name: "Veintiuna contribuciones de Ridge" }, { timeout: 8000 })).toBeInTheDocument();
@@ -47,8 +47,28 @@ it("bloquea humedad fuera del intervalo físico", async () => {
   const user = userEvent.setup();
   renderAt("/laboratorio");
   await user.type(await screen.findByLabelText("Humedad promedio del día"), "150");
-  expect(screen.getByRole("button", { name: "Analizar ambos modelos" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Simular predicción" })).toBeDisabled();
   expect(calls.some((call) => call.path === "/multimodel/features")).toBe(false);
+});
+
+it("mantiene el nulo aunque muestra el slider y lo sincroniza en la primera interacción", async () => {
+  const { fn, calls } = routeFetch({});
+  vi.stubGlobal("fetch", vi.fn(fn));
+  const user = userEvent.setup();
+  renderAt("/laboratorio");
+  const number = await screen.findByLabelText("Temperatura mínima del día");
+  const slider = screen.getByRole("slider", { name: "Temperatura mínima del día, deslizador" });
+  expect(number).toHaveValue(null);
+  expect(slider).toHaveAttribute("aria-valuetext", expect.stringContaining("Sin dato"));
+  expect(screen.getByRole("button", { name: "Simular predicción" })).toBeDisabled();
+  expect(calls.some((call) => call.path === "/multimodel/features")).toBe(false);
+  fireEvent.change(slider, { target: { value: "-5" } });
+  expect(number).toHaveValue(-5);
+  expect(slider).toHaveValue("-5");
+  await user.clear(number);
+  expect(number).toHaveValue(null);
+  expect(slider).toBeInTheDocument();
+  expect(slider).toHaveAttribute("aria-valuetext", expect.stringContaining("Sin dato"));
 });
 
 it("deriva solo variables sustentadas y usa el día del año correcto", () => {

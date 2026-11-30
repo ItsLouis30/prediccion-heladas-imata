@@ -42,7 +42,7 @@ test("laboratorio: 21 entradas, salida doble, XAI visual y chat con respaldo", a
   await expect(slider).toHaveValue("-7");
   await slider.fill("-6");
   await expect(minimum).toHaveValue("-6");
-  await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
+  await page.getByRole("button", { name: "Simular predicción" }).click();
   await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
   await expect(page.getByText(/Mínima horaria estimada/)).toBeVisible();
   await expect(page.getByRole("img", { name: "Doce contribuciones de la regresión logística" })).toBeVisible();
@@ -79,7 +79,7 @@ test("respeta la preferencia de movimiento reducido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/laboratorio");
   await page.getByRole("button", { name: "Cargar valores de referencia" }).first().click();
-  await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
+  await page.getByRole("button", { name: "Simular predicción" }).click();
   await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
   const duration = await page.getByRole("img", { name: /Probabilidad de helada/ }).locator("div").evaluate((element) => element.ownerDocument.defaultView!.getComputedStyle(element).transitionDuration);
   expect(parseFloat(duration)).toBeLessThan(0.01);

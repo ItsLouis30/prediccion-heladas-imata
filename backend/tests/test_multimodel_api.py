@@ -110,6 +110,7 @@ class MultimodelApiTests(unittest.TestCase):
         self.assertTrue(answer["sources"])
         for question, expected_category in (
             ("¿Qué consecuencias podría tener esta helada?", "Hogar"),
+            ("¿Cómo podrían protegerse las familias del frío?", "Hogar"),
             ("¿Qué precauciones podrían tomar los agricultores?", "Agricultura"),
             ("¿Cómo podrían protegerse los animales?", "Animales"),
         ):
@@ -118,16 +119,21 @@ class MultimodelApiTests(unittest.TestCase):
                 self.assertEqual(educational.status_code, 200, educational.text)
                 self.assertIn(expected_category, " ".join(educational.json()["recommendations"]))
                 self.assertTrue(educational.json()["sources"])
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            day_and_night = self.client.post("/api/v2/assistant", json={**payload, "question": "¿Por qué hay heladas si durante el día hace calor?"})
+        self.assertIn("mínima", day_and_night.json()["answer"])
+        self.assertIn("madrugada", day_and_night.json()["answer"])
         self.assertEqual(self.client.post("/api/v2/assistant", json={**payload, "question": ""}).status_code, 422)
         self.assertEqual(self.client.post("/api/v2/assistant", json={**payload, "features": {"tmin_t": 1}}).status_code, 422)
 
     def test_assistant_provider_failure_falls_back_without_changing_models(self):
         body = {name: None for name in RIDGE_FEATURES}
         payload = {"mode": "features", "features": body, "question": "Explica el caso", "history": []}
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("backend.app.assistant._gemini", side_effect=TimeoutError):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("backend.app.assistant._gemini", side_effect=TimeoutError), self.assertLogs("backend.app.assistant", level="WARNING") as logs:
             response = self.client.post("/api/v2/assistant", json=payload)
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["provider_status"], "fallback")
+        self.assertTrue(any("reason=provider_timeout" in line for line in logs.output))
         original = self.client.post("/api/v2/multimodel/features", json=body).json()
         self.assertIn(f"{original['ridge']['prediction_c']:.2f}", response.json()["answer"])
 
@@ -137,9 +143,9 @@ class MultimodelApiTests(unittest.TestCase):
         result = self.client.post("/api/v2/multimodel/features", json=body).json()
         logistic_top = max(result["logistic"]["features"], key=lambda row: abs(row["contribution_log_odds"]))
         ridge_top = max(result["ridge"]["features"], key=lambda row: abs(row["contribution_c"]))
-        valid = {"answer": f"En esta simulación manual, la probabilidad es {100 * result['logistic']['frost_probability']:.1f} % y Ridge estima {result['ridge']['prediction_c']:.2f} °C; destacan {logistic_top['name']} con {logistic_top['contribution_log_odds']:.2f} log-odds y {ridge_top['name']} con {ridge_top['contribution_c']:.2f} °C.",
+        valid = {"answer": f"En esta simulación manual, la probabilidad es {100 * result['logistic']['frost_probability']:.1f} % y Ridge estima {result['ridge']['prediction_c']:.2f} °C, con intervalo de {result['ridge']['lower_c']:.2f} a {result['ridge']['upper_c']:.2f} °C; destacan {logistic_top['name']} con {logistic_top['contribution_log_odds']:.2f} log-odds y {ridge_top['name']} con {ridge_top['contribution_c']:.2f} °C.",
                  "potential_consequences": "Las bajas temperaturas pueden afectar a personas vulnerables y medios de vida, sin que este resultado confirme daños.",
-                 "recommendations": [f"Revisa el intervalo de {result['ridge']['lower_c']:.2f} a {result['ridge']['upper_c']:.2f} °C y las variables imputadas."],
+                 "recommendations": ["Hogar: usa ropa abrigadora y evita la exposición prolongada al frío."],
                  "evidence_fields": ["probability", "temperature", "interval", "observation"]}
         with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("google.genai.Client") as client:
             client.return_value.interactions.create.return_value.output_text = json.dumps(valid)
@@ -153,6 +159,14 @@ class MultimodelApiTests(unittest.TestCase):
             self.assertNotIn("clave_solo_de_prueba", kwargs["input"])
             self.assertIn("meteorological_inputs", kwargs["input"])
             self.assertIn("nunca lo traduzcas como 'cresta'", kwargs["input"])
+            family = {"answer": "Estas son medidas preventivas generales para una simulación manual.",
+                      "potential_consequences": "El frío puede afectar especialmente a personas vulnerables, sin confirmar daños.",
+                      "recommendations": ["Animales: usa un cobertizo."], "evidence_fields": ["limitations"]}
+            client.return_value.interactions.create.return_value.output_text = json.dumps(family)
+            family_response = self.client.post("/api/v2/assistant", json={**payload, "question": "¿Cómo podrían protegerse las familias del frío?"})
+            self.assertEqual(family_response.json()["provider_status"], "gemini")
+            self.assertIn("Hogar", " ".join(family_response.json()["recommendations"]))
+            self.assertNotIn("Animales", " ".join(family_response.json()["recommendations"]))
             client.return_value.interactions.create.return_value.output_text = '{"answer":"Dato inventado 99", "potential_consequences":"Daño confirmado inventado", "recommendations":[], "evidence_fields":[]}'
             fallback = self.client.post("/api/v2/assistant", json={**payload, "question": "Otra pregunta"})
             self.assertEqual(fallback.status_code, 200, fallback.text)

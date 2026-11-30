@@ -4,11 +4,11 @@
 
 ## Alcance implementado
 
-- El inicio incorpora cuatro bloques compactos sobre salud, agricultura, ganadería y economía familiar. Son consecuencias potenciales generales; el sistema no estima daños.
-- El laboratorio agrupa las 21 entradas, explica sus unidades, calcula la estacionalidad desde una fecha y deja las nueve variables adicionales de Ridge en opciones avanzadas. Un formulario vacío no genera una predicción aparentemente personalizada.
+- El inicio incorpora, bajo los dos bloques principales, una franja completa de cuatro bloques compactos sobre salud, agricultura, ganadería y economía familiar. Son consecuencias potenciales generales; el sistema no estima daños.
+- El laboratorio agrupa las 21 entradas, explica sus unidades, calcula la estacionalidad desde una fecha y deja las nueve variables adicionales de Ridge en opciones avanzadas. Todos los sliders de las secciones abiertas son visibles; una variable nula conserva un marcador neutral sin asignar el valor hasta la interacción. Un formulario vacío no genera una predicción.
 - Los resultados priorizan clase, probabilidad, mínima e intervalo. «Helada registrada» se reserva para observaciones; los colores no representan niveles oficiales de peligro.
 - La escala Ridge conserva el rango visual −20 a +10 °C y ubica 0 °C en 66,67 %. Se señala cuando el intervalo atraviesa ese umbral.
-- El asistente y el respaldo determinista separan significado, consecuencias posibles y recomendaciones. Ambos usan los resultados reales de la API; Gemini no modifica los modelos.
+- El asistente presenta dos tarjetas: significado con consecuencias posibles integradas y recomendaciones preventivas. El origen se identifica como `Gemini` o `Asistente local`. Ambos usan los resultados reales de la API; Gemini no modifica los modelos.
 
 ## Base documental oficial
 
@@ -26,7 +26,7 @@ La base está codificada como contenido controlado en `backend/app/knowledge.py`
 
 - TypeScript typecheck incluido en el build: correcto.
 - Build de producción: correcto.
-- Vitest focal: **9/9** pruebas.
+- Vitest focal: **10/10** pruebas.
 - Contratos HTTP focales de V2/asistente: **7/7** pruebas.
 - Gemini real: una salida aceptada y una salida sustituida por respaldo; respaldo forzado correcto.
 - No se ejecutaron Playwright, capturas ni auditoría visual integral, de acuerdo con el alcance de esta fase.

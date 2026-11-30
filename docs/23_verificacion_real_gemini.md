@@ -56,3 +56,11 @@ Tras ampliar el contrato a `answer`, `potential_consequences`, `recommendations`
 | Proveedor deshabilitado durante la prueba | HTTP 200, `fallback` | 0,011 s |
 
 La respuesta aceptada de Gemini incluyó la probabilidad, la estimación y el intervalo reales, valores meteorológicos concretos, aportes de ambos modelos, consecuencias expresadas como posibilidades y recomendaciones por categoría. El primer caso demuestra que una respuesta del proveedor puede ser rechazada aun cuando el servicio externo responda; el respaldo preservó las cifras calculadas y utilizó la base oficial. Esta mezcla es el comportamiento de seguridad esperado, no una disponibilidad garantizada del proveedor. Ningún caso leyó el CSV ni el test histórico.
+
+### Diagnóstico focal de la orientación ciudadana
+
+No había un backend escuchando en el puerto 8000 al iniciar el diagnóstico, por lo que no fue posible recuperar los logs del proceso utilizado en la revisión manual. El `.env` sí contenía una clave y `gemini-3.5-flash-lite`, comprobado sin mostrar el secreto. El frontend mantenía el informe automático cinco minutos por contexto y el cliente abandonaba a los quince segundos, mientras ejecuciones anteriores demostraron que el SDK podía exceder ese límite. Esas condiciones explican una respuesta anterior en caché o el mensaje de conexión, pero no permiten afirmar retrospectivamente cuál de ambas ocurrió.
+
+Se añadió registro seguro del motivo de fallback (`provider_timeout`, `provider_quota`, `provider_auth_or_permission`, `provider_unavailable`, `response_validation` o `provider_error`) y una espera máxima de diez segundos alrededor de la llamada externa. El frontend invalida la clave de caché anterior, evita refetch por foco/reconexión y muestra `Gemini` únicamente para `provider_status=gemini`.
+
+Una única consulta real controlada preguntó «¿Cómo podrían protegerse las familias del frío?». Respondió HTTP 200 con `provider_status=gemini`, modelo `gemini-3.5-flash-lite` y latencia de **5,208 s**. Utilizó la base oficial y propuso medidas concretas de hogar y población vulnerable. No hubo evidencia de cuota 429, autenticación, permisos, sobrecarga o timeout en esa llamada. Las recomendaciones de preguntas educativas se filtran por tema mediante la base controlada para evitar categorías irrelevantes. No se consultó el CSV ni el test histórico.

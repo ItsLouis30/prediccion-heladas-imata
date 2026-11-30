@@ -1,5 +1,5 @@
 import { useState, type ComponentType } from "react";
-import { CalendarDays, Clock3, CloudRain, Droplets, Info, Sun, Thermometer, ThermometerSnowflake, Wind } from "lucide-react";
+import { CalendarDays, Clock3, CloudRain, Droplets, Sun, Thermometer, ThermometerSnowflake, Wind } from "lucide-react";
 import { Notice } from "@/components/common/Notice";
 import { InfoTip } from "@/components/common/InfoTip";
 import { Button } from "@/components/ui/button";
@@ -70,9 +70,11 @@ export function RidgeFeatureEditor({ value, onChange, initialDate = "" }: { valu
     const sliderMax = Math.min(max ?? Infinity, Math.ceil(range.p99 / step) * step);
     const Icon = iconFor(name);
     const missing = value[name] === null;
+    const visualValue = missing ? range.median : value[name]!;
     return <div key={name} className={cn("rounded-xl border p-3 transition-colors", missing ? "border-dashed border-amber-ink/30 bg-amber-soft/20" : "border-line bg-white/70")}>
       <div className="mb-2 flex items-start justify-between gap-2"><div className="flex min-w-0 items-center gap-2"><Icon className="size-4 shrink-0 text-sky-strong" aria-hidden /><label htmlFor={`${name}-number`} className="text-sm font-medium text-ink">{label}</label><InfoTip>{help}</InfoTip></div><span className="shrink-0 text-xs text-ink-muted">{unit}</span></div>
-      <div className="flex items-center gap-2">{missing ? <button type="button" onClick={() => set(name, range.median)} className="flex min-h-8 flex-1 items-center justify-center rounded-lg border border-dashed border-amber-ink/40 bg-white text-xs font-medium text-amber-ink hover:bg-amber-soft"><Info className="mr-1 size-3.5" aria-hidden /> Sin dato · usar referencia</button> : <input type="range" aria-label={`${label}, deslizador`} min={sliderMin} max={sliderMax} step={step} value={Math.min(sliderMax, Math.max(sliderMin, value[name]!))} onChange={(event) => set(name, Number(event.target.value))} className="min-w-0 flex-1 accent-sky-strong" />}<input id={`${name}-number`} type="number" min={min} max={max} step="any" value={missing ? "" : Number(value[name]!.toFixed(4))} placeholder="Sin dato" onChange={(event) => set(name, event.target.value === "" ? null : Number(event.target.value))} className={cn("w-28 rounded-lg border px-2 py-1.5 text-sm tabular text-ink", missing ? "border-dashed border-amber-ink/40 bg-white" : "border-line bg-white")} /></div>
+      <div className="flex items-center gap-2"><input type="range" aria-label={`${label}, deslizador`} aria-valuetext={missing ? "Sin dato; marcador en la referencia visual" : `${value[name]} ${unit}`} min={sliderMin} max={sliderMax} step={step} value={Math.min(sliderMax, Math.max(sliderMin, visualValue))} onChange={(event) => set(name, Number(event.target.value))} className={cn("min-w-0 flex-1", missing ? "accent-slate-400 opacity-60" : "accent-sky-strong")} /><input id={`${name}-number`} type="number" min={min} max={max} step="any" value={missing ? "" : Number(value[name]!.toFixed(4))} placeholder="Sin dato" onChange={(event) => set(name, event.target.value === "" ? null : Number(event.target.value))} className={cn("w-28 rounded-lg border px-2 py-1.5 text-sm tabular text-ink", missing ? "border-dashed border-amber-ink/40 bg-white" : "border-line bg-white")} /></div>
+      {missing && <p className="mt-1 text-[11px] font-medium text-amber-ink">Sin dato · el marcador indica solo una referencia visual.</p>}
       <p className="mt-1.5 text-[11px] text-ink-muted">{referenceText(name, range.p01, range.p99, unit)}{DERIVED.has(name) ? " · calculable desde datos recientes" : ""}</p>
     </div>;
   };

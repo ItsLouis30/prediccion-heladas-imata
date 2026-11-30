@@ -1,6 +1,7 @@
 """Smoke local del asistente con entradas sintéticas; nunca imprime la clave."""
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from time import perf_counter
@@ -14,6 +15,9 @@ from heladas_imata.ridge_v2 import RIDGE_FEATURES
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Smoke seguro del asistente Imata")
+    parser.add_argument("--single", action="store_true", help="realiza una sola llamada real con una pregunta educativa")
+    args = parser.parse_args()
     if not os.getenv("GEMINI_API_KEY"):
         raise SystemExit("GEMINI_API_KEY no se cargó desde el entorno o .env")
 
@@ -30,6 +34,9 @@ def main() -> None:
          "history": [{"role": "user", "text": "Interpreta las dos salidas y recomienda qué revisar en este caso."},
                      {"role": "assistant", "text": "Primero comparé ambas salidas y sus límites."}]},
     ]
+    if args.single:
+        requests = [{"mode": "features", "features": features,
+                     "question": "¿Cómo podrían protegerse las familias del frío?", "history": []}]
     results = []
     with TestClient(app) as client:
         for body in requests:
