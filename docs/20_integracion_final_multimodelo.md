@@ -24,7 +24,7 @@ Las cuatro fechas proceden de `ridge_oof_predictions.csv`, solo de 2019–2022. 
 |---|---|---:|---:|---:|---|
 | Mínima muy baja | 2022-06-11 → 2022-06-12 | −15,9 °C | −14,01 °C | >99,9 % | Ambos modelos indican helada. |
 | Ligeramente bajo cero | 2019-01-05 → 2019-01-06 | −0,6 °C | −0,91 °C | 62,0 % | Ambos indican helada. |
-| Cerca del umbral | 2019-01-18 → 2019-01-19 | 0,0 °C | +0,57 °C | 23,8 % | **0,0 °C es helada por la regla ≤0**; ambos modelos la omiten en el fold. |
+| Ligeramente superior a 0 °C | 2022-01-24 → 2022-01-25 | +0,9 °C | +0,92 °C | 25,9 % | Ambos modelos OOF identifican correctamente la ausencia de helada cerca del umbral. |
 | Sin helada | 2020-02-22 → 2020-02-23 | +3,5 °C | +2,71 °C | 9,0 % | Ambos indican ausencia. |
 
 La selección prioriza las cuatro temperaturas solicitadas y no incluye intencionalmente ambas clases de discordancia entre modelos. Cada corrida carga características desde la fecha histórica real. La tabla OOF muestra predicciones del fold, mientras el botón Ejecutar presenta la inferencia del pipeline serializado entrenado con 2015–2022; los valores pueden diferir. Al editar entradas se transforma en simulación y se oculta la comparación con la observación.

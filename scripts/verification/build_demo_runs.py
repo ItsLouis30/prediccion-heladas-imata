@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CASES = [
     ("Helada con mínima muy baja", "2022-06-11"),
     ("Helada ligeramente inferior a 0 °C", "2019-01-05"),
-    ("Temperatura cercana al umbral", "2019-01-18"),
+    ("Temperatura ligeramente superior a 0 °C", "2022-01-24"),
     ("Ausencia de helada", "2020-02-22"),
 ]
 

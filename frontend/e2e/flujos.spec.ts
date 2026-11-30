@@ -59,7 +59,7 @@ test("laboratorio: 21 entradas, salida doble, XAI visual y chat con respaldo", a
 
 test("cuatro corridas reales pretest y consulta histórica", async ({ page }, info) => {
   await page.goto("/corridas");
-  for (const [index, date] of ["2022-06-11", "2019-01-05", "2019-01-18", "2020-02-22"].entries()) {
+  for (const [index, date] of ["2022-06-11", "2019-01-05", "2022-01-24", "2020-02-22"].entries()) {
     await page.getByRole("button", { name: new RegExp(`Corrida ${index + 1}`) }).click();
     await expect(page.getByText(`Emisión: ${date}`)).toBeVisible();
     await expect(page.getByText(/OOF Ridge:/)).toBeVisible();
