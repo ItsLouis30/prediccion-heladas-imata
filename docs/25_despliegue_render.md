@@ -4,8 +4,8 @@
 
 El repositorio queda preparado para desplegar Imata Multimodelo V2 como dos servicios administrados por un único Blueprint `render.yaml`:
 
-- `imata-v2-api`: servicio web Python/FastAPI.
-- `imata-v2-web`: sitio estático Vite/React.
+- `imata-api`: servicio web Python/FastAPI.
+- `prediccion-heladas-imata`: sitio estático Vite/React.
 
 El despliegue no entrena modelos ni recalcula el test. Los dos `.joblib` y sus metadatos se cargan desde `models/`. Ridge conserva su denominación y nivel de evidencia experimental.
 
@@ -23,18 +23,17 @@ La comprobación `GET /api/v1/readiness` solo responde 200 cuando están cargado
 
 ## Preparación verificable de los datos
 
-El CSV nacional no se versiona ni se redistribuye dentro de Git. Durante el build del backend, `scripts/data/preparar_render.py`:
+El CSV nacional de 50,47 MB no se versiona ni se redistribuye dentro de Git. El repositorio sí contiene `data/processed/imata_senamhi.csv`, un derivado mínimo de 2 957 799 bytes con solo seis columnas y las 83 253 filas de IMATA, junto con su manifiesto de procedencia.
 
-1. descarga la fuente oficial mediante el descargador existente;
-2. verifica su tamaño, MD5 y SHA-256 auditados;
-3. conserva exclusivamente la estación `IMATA` y las columnas usadas por la API;
-4. exige 83 253 filas y cobertura 2015-01-01 a 2024-06-30;
-5. genera `data/processed/imata_senamhi.csv` y un manifiesto con los hashes de entrada y salida;
-6. elimina del artefacto efímero de build el CSV nacional ya verificado.
+Durante el build, `scripts/data/preparar_render.py --solo-verificar` trabaja sin red y exige:
 
-El recorte local auditado ocupa aproximadamente 3 MB frente a 50,47 MB de la fuente completa. Se comprobó que produce exactamente las mismas 21 características, observación objetivo y predicciones logística/Ridge para una consulta histórica pretest. El original científico local no se modifica: `--eliminar-fuente` se utiliza únicamente en el entorno efímero de build de Render.
+1. SHA-256 exacto `ec70ebca…1932a`;
+2. manifiesto enlazado al SHA-256 de la fuente nacional auditada;
+3. columnas `ESTACION`, `FECHA`, `HORA`, `TEMP`, `HR` y `PP` en ese orden;
+4. exclusivamente la estación `IMATA`;
+5. 83 253 filas y cobertura 2015-01-01 a 2024-06-30.
 
-Si la fuente oficial no está accesible o deja de coincidir con la versión auditada, el build falla deliberadamente. Render conserva entonces el último despliegue válido; no se continúa con datos distintos o incompletos.
+Se comprobó que el recorte produce exactamente las mismas 21 características, observación objetivo y predicciones logística/Ridge que la fuente completa para una consulta histórica pretest. La regeneración solo se realiza localmente desde el CSV nacional previamente verificado; Render no depende de la disponibilidad o velocidad del servidor SENAMHI.
 
 ## Procedimiento en Render
 
@@ -45,7 +44,7 @@ Si la fuente oficial no está accesible o deja de coincidir con la versión audi
 5. Aplicar el Blueprint y esperar el build de ambos servicios.
 6. No copiar la clave a variables `VITE_*`: todo valor Vite queda incorporado al JavaScript público durante el build.
 
-No se requiere disco persistente: el recorte se reconstruye de forma verificable en cada despliegue. Tampoco se deben añadir el CSV ni `.env` al repositorio.
+No se requiere disco persistente. El recorte auditado sí debe permanecer en Git; el CSV nacional y `.env` deben continuar excluidos.
 
 ## Verificación posterior
 
@@ -92,7 +91,7 @@ Estas comprobaciones no abrieron el test, no reentrenaron modelos y no realizaro
 - `readiness` 503: revisar en los logs la carga de modelos, hashes y preparación del CSV.
 - Error de CORS: comprobar que `IMATA_CORS_ORIGINS` contiene la URL pública exacta del sitio, sin rutas ni barra final.
 - Frontend sin conexión: confirmar que `VITE_API_BASE_URL` se resolvió a la URL pública HTTPS del backend y volver a desplegar el sitio si cambió.
-- Fallo en la descarga: no relajar hashes ni conteos. Conservar el último despliegue válido y auditar la fuente antes de aceptar una versión nueva.
+- Fallo al verificar el recorte: confirmar que Git incluyó el CSV derivado y su manifiesto. No relajar hashes ni conteos ni sustituir el archivo durante el build.
 - Fallo de Gemini: revisar únicamente el secreto y la cuota. La predicción y el asistente local no dependen de Gemini.
 
 La reversión debe realizarse desde el historial de despliegues de Render o desplegando un commit anterior conocido. Nunca se reemplazan modelos ni datos para hacer pasar el health check.

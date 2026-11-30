@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "purpose": "Recorte de despliegue; no sustituye al CSV científico original",
+  "source_file": "data/raw/senamhi_estaciones.csv",
+  "source_sha256": "3d3e8a0a75e070d0b8111faf921be17140c3a0f9db2b4c25d72d99a15a950eab",
+  "output_file": "data/processed/imata_senamhi.csv",
+  "output_sha256": "ec70ebca18822f2b067e1006e1dcca112c0050e03a1c78f1f41f81201171932a",
+  "columns": [
+    "ESTACION",
+    "FECHA",
+    "HORA",
+    "TEMP",
+    "HR",
+    "PP"
+  ],
+  "station": "IMATA",
+  "rows": 83253,
+  "first_date": "20150101",
+  "last_date": "20240630",
+  "bytes": 2957799
+}

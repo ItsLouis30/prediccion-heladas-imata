@@ -21,6 +21,8 @@ backend/.venv/
 data/raw/*
 data/interim/*
 data/processed/*
+!data/processed/imata_senamhi.csv
+!data/processed/imata_senamhi.manifest.json
 models/*
 *.joblib
 *.pkl

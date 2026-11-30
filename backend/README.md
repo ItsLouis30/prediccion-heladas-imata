@@ -33,6 +33,6 @@ Las **20 pruebas HTTP y 3 subpruebas** usan un CSV sintético para historia y lo
 
 ## Render
 
-El Blueprint de la raíz crea el backend y el sitio estático, fija Python 3.12.4, enlaza las URLs públicas y solicita `GEMINI_API_KEY` como secreto. El build descarga y verifica la fuente oficial y genera un recorte de Imata de aproximadamente 3 MB mediante `scripts/data/preparar_render.py`; no depende de un disco persistente ni versiona el CSV. El inicio es `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT` y el health check estricto es `/api/v1/readiness`.
+El Blueprint de la raíz crea el backend y el sitio estático, fija Python 3.12.4, enlaza las URLs públicas y solicita `GEMINI_API_KEY` como secreto. El build verifica el recorte versionado de Imata de aproximadamente 3 MB mediante `scripts/data/preparar_render.py --solo-verificar`; no depende del servidor SENAMHI ni de un disco persistente. El CSV nacional original permanece fuera de Git. El inicio es `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT` y el health check estricto es `/api/v1/readiness`.
 
 `IMATA_CORS_ORIGINS` solo admite orígenes HTTP(S) concretos, separados por comas; se rechazan `*` y rutas. Los dos `.joblib` y sus JSON ya están centralizados en Git. La preparación, verificación posterior, limitaciones del plan gratuito y reversión están documentadas en [despliegue en Render](../docs/25_despliegue_render.md).

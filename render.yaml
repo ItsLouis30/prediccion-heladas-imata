@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     autoDeployTrigger: commit
-    buildCommand: pip install -r backend/requirements.txt && pip install --no-deps -e . && python scripts/data/preparar_render.py --eliminar-fuente
+    buildCommand: pip install -r backend/requirements.txt && pip install --no-deps -e . && python scripts/data/preparar_render.py --solo-verificar
     startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/readiness
     envVars:

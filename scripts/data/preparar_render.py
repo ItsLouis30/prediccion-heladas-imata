@@ -1,8 +1,8 @@
-"""Prepara un recorte verificable de Imata para el artefacto de despliegue.
+"""Prepara o verifica el recorte de Imata usado en el despliegue.
 
-Primero obtiene y verifica byte a byte el CSV oficial auditado. Después conserva
-solo las columnas que usa la API y las filas de la estación IMATA. El recorte no
-reemplaza al original científico: es una optimización de lectura para producción.
+Render verifica el recorte versionado y no depende de la disponibilidad del
+servidor SENAMHI durante cada build. La regeneración local sigue partiendo del
+CSV oficial completo, cuya identidad se comprueba antes de extraer las filas.
 """
 from __future__ import annotations
 
@@ -19,7 +19,12 @@ PROJECT = Path(__file__).resolve().parents[2]
 if str(PROJECT) not in sys.path:
     sys.path.insert(0, str(PROJECT))
 
-from scripts.data.descargar_datos import DESTINATION as SOURCE, download, verify
+from scripts.data.descargar_datos import (
+    DESTINATION as SOURCE,
+    EXPECTED_SHA256 as EXPECTED_SOURCE_SHA256,
+    download,
+    verify,
+)
 
 OUTPUT = PROJECT / "data" / "processed" / "imata_senamhi.csv"
 MANIFEST = OUTPUT.with_suffix(".manifest.json")
@@ -27,6 +32,8 @@ COLUMNS = ["ESTACION", "FECHA", "HORA", "TEMP", "HR", "PP"]
 EXPECTED_ROWS = 83_253
 EXPECTED_FIRST_DATE = 20150101
 EXPECTED_LAST_DATE = 20240630
+EXPECTED_BYTES = 2_957_799
+EXPECTED_OUTPUT_SHA256 = "ec70ebca18822f2b067e1006e1dcca112c0050e03a1c78f1f41f81201171932a"
 
 
 def sha256(path: Path) -> str:
@@ -37,7 +44,54 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def verify_output() -> dict:
+    """Verifica identidad, manifiesto y estructura sin acceder a la red."""
+    if not OUTPUT.is_file() or not MANIFEST.is_file():
+        raise FileNotFoundError("Falta el recorte versionado o su manifiesto")
+    report = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    actual_hash = sha256(OUTPUT)
+    if OUTPUT.stat().st_size != EXPECTED_BYTES or actual_hash != EXPECTED_OUTPUT_SHA256:
+        raise ValueError(
+            "El recorte de despliegue no coincide con el artefacto auditado: "
+            f"bytes={OUTPUT.stat().st_size}, sha256={actual_hash}"
+        )
+    expected_manifest = {
+        "source_sha256": EXPECTED_SOURCE_SHA256,
+        "output_sha256": EXPECTED_OUTPUT_SHA256,
+        "output_file": OUTPUT.relative_to(PROJECT).as_posix(),
+        "columns": COLUMNS,
+        "station": "IMATA",
+        "rows": EXPECTED_ROWS,
+        "first_date": str(EXPECTED_FIRST_DATE),
+        "last_date": str(EXPECTED_LAST_DATE),
+        "bytes": EXPECTED_BYTES,
+    }
+    for key, expected in expected_manifest.items():
+        if report.get(key) != expected:
+            raise ValueError(f"Manifiesto incompatible en {key}: {report.get(key)!r} != {expected!r}")
+
+    rows = 0
+    minimum_date: int | None = None
+    maximum_date: int | None = None
+    for chunk in pd.read_csv(OUTPUT, chunksize=50_000, low_memory=False):
+        if chunk.columns.tolist() != COLUMNS:
+            raise ValueError(f"Columnas de despliegue incompatibles: {chunk.columns.tolist()}")
+        if not chunk["ESTACION"].eq("IMATA").all():
+            raise ValueError("El recorte contiene estaciones distintas de IMATA")
+        rows += len(chunk)
+        chunk_min, chunk_max = int(chunk["FECHA"].min()), int(chunk["FECHA"].max())
+        minimum_date = chunk_min if minimum_date is None else min(minimum_date, chunk_min)
+        maximum_date = chunk_max if maximum_date is None else max(maximum_date, chunk_max)
+    if (rows, minimum_date, maximum_date) != (EXPECTED_ROWS, EXPECTED_FIRST_DATE, EXPECTED_LAST_DATE):
+        raise ValueError(
+            "Estructura del recorte incompatible: "
+            f"rows={rows}, first={minimum_date}, last={maximum_date}"
+        )
+    return report
+
+
 def prepare() -> dict:
+    """Regenera el recorte a partir del CSV nacional verificado."""
     download()
     source_identity = verify(SOURCE)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -92,13 +146,18 @@ def prepare() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--solo-verificar",
+        action="store_true",
+        help="Valida el recorte versionado sin descargar ni regenerar datos.",
+    )
+    parser.add_argument(
         "--eliminar-fuente",
         action="store_true",
         help="Elimina del artefacto de build el CSV completo después de verificar y extraer Imata.",
     )
     args = parser.parse_args()
-    report = prepare()
-    if args.eliminar_fuente:
+    report = verify_output() if args.solo_verificar else prepare()
+    if args.eliminar_fuente and SOURCE.is_file():
         verify(SOURCE)
         SOURCE.unlink()
     print(json.dumps(report, ensure_ascii=False, indent=2))
