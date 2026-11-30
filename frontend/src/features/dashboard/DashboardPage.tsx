@@ -9,7 +9,6 @@ import {
   Database,
   ExternalLink,
   FlaskConical,
-  GitCompareArrows,
   Lightbulb,
   LineChart,
   Mountain,
@@ -220,7 +219,7 @@ const CAPABILITIES: Array<{ icon: LucideIcon; title: string; text: string; to: s
   { icon: CalendarSearch, title: "Predicciones retrospectivas", text: "Elige una fecha pasada y descubre qué habría estimado el modelo para el día siguiente.", to: "/historica", cta: "Consultar fecha" },
   { icon: FlaskConical, title: "Explorar condiciones", text: "Ingresa valores propios y observa cómo responde la probabilidad de helada.", to: "/laboratorio", cta: "Abrir Laboratorio" },
   { icon: Lightbulb, title: "Entender el modelo", text: "Descubre qué señales favorecen o desfavorecen la helada en cada resultado.", to: "/explicabilidad", cta: "Ver explicaciones" },
-  { icon: GitCompareArrows, title: "Comparar escenarios", text: "Contrasta dos situaciones y mide la diferencia en puntos porcentuales.", to: "/laboratorio#comparar", cta: "Comparar" },
+  { icon: LineChart, title: "Revisar aportes completos", text: "Visualiza las 12 contribuciones de logística y las 21 de Ridge para cada análisis.", to: "/explicabilidad", cta: "Explorar XAI" },
   { icon: BarChart3, title: "Evaluar resultados", text: "Consulta cómo rindió el modelo frente a métodos de referencia en datos nunca vistos.", to: "/evaluacion", cta: "Ver evaluación" },
 ];
 

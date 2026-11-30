@@ -14,7 +14,7 @@ Un segundo flujo añade nueve características calculadas hasta `t` (21 en total
 
 - **V1:** 12 características, clasificación, observaciones, métricas oficiales y explicabilidad logística en log-odds.
 - **V2:** reconstrucción histórica de 21 características, salida logística más Ridge, intervalo empírico y contribuciones Ridge en °C. La observación de `t+1` solo se añade en la respuesta histórica para comparar después del hecho; no alimenta la inferencia.
-- **Frontend:** siete secciones principales; `/multimodelo` permanece como ruta heredada. Las consultas histórica, manual, A/B y cuatro corridas pretest presentan ambos modelos. TanStack Query gestiona peticiones, caché y errores. El asistente contextual combina respaldo determinista con Gemini opcional mediante FastAPI. Las métricas del test oficial siguen separadas de la validación pretest de Ridge.
+- **Frontend:** siete secciones principales; `/multimodelo` permanece como ruta heredada. Las consultas histórica, manual y cuatro corridas pretest presentan ambos modelos y reutilizan una descomposición XAI visual completa. TanStack Query gestiona peticiones, caché y errores. El endpoint A/B se conserva por compatibilidad, pero ya no forma parte del Laboratorio. El asistente contextual combina respaldo determinista con Gemini opcional mediante FastAPI. Las métricas del test oficial siguen separadas de la validación pretest de Ridge.
 
 La fecha de emisión se restringe a la cobertura del CSV. La definición del día civil, huso horario y latencia de publicación del producto SENAMHI aún no están confirmados; por ello la aplicación es de análisis histórico, no un servicio operativo.
 

@@ -26,13 +26,14 @@ test("navegación, ciencia separada y capturas de siete pantallas", async ({ pag
     if (path === "/evaluacion") await expect(page.getByText(/Ridge experimental · validación pretest/)).toBeVisible();
     if (path === "/explicabilidad") {
       await page.getByRole("button", { name: "Reconstruir estimaciones" }).click();
-      await expect(page.getByText(/Ridge: mínima del pipeline/)).toBeVisible({ timeout: 60000 });
+      await expect(page.getByRole("img", { name: "Doce contribuciones de la regresión logística" })).toBeVisible({ timeout: 60000 });
+      await expect(page.getByRole("img", { name: "Veintiuna contribuciones de Ridge" })).toBeVisible({ timeout: 60000 });
     }
     await shot(page, name, info.project.name);
   }
 });
 
-test("laboratorio: 21 entradas, salida doble, A/B y chat con respaldo", async ({ page }, info) => {
+test("laboratorio: 21 entradas, salida doble, XAI visual y chat con respaldo", async ({ page }, info) => {
   await page.goto("/laboratorio");
   await page.getByRole("button", { name: "Medianas pretest" }).first().click();
   const minimum = page.getByLabel("Temperatura mínima del día", { exact: true }).first();
@@ -44,16 +45,16 @@ test("laboratorio: 21 entradas, salida doble, A/B y chat con respaldo", async ({
   await page.getByRole("button", { name: "Analizar ambos modelos" }).click();
   await expect(page.getByText("Probabilidad estimada de helada")).toBeVisible();
   await expect(page.getByText(/Mínima horaria estimada/)).toBeVisible();
+  await expect(page.getByRole("img", { name: "Doce contribuciones de la regresión logística" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Veintiuna contribuciones de Ridge" })).toBeVisible();
+  await expect(page.getByText("Comparación histórica")).toHaveCount(0);
+  await expect(page.getByText(/Comparación A\/B/)).toHaveCount(0);
   await expect(page.getByText("Interpretación y recomendaciones")).toBeVisible();
   await page.getByText("Preguntar sobre este resultado").click();
   await page.getByRole("button", { name: "¿Qué significa este intervalo?" }).click();
   await page.getByRole("button", { name: "Preguntar", exact: true }).click();
   await expect(page.getByText(/Asistente:/)).toBeVisible();
-  await shot(page, "laboratorio_chat", info.project.name);
-  await page.getByRole("button", { name: "Duplicar A en B" }).click();
-  await page.getByRole("button", { name: "Comparar A/B" }).click();
-  await expect(page.getByText("Diferencia entre escenarios")).toBeVisible();
-  await shot(page, "comparacion_ab", info.project.name);
+  await shot(page, "laboratorio_xai_chat", info.project.name);
 });
 
 test("cuatro corridas reales pretest y consulta histórica", async ({ page }, info) => {

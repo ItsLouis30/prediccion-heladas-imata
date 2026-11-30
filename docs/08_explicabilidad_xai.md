@@ -32,4 +32,4 @@ Invoke-RestMethod -Uri http://localhost:8000/api/v1/explain/global
 
 ## React y límites
 
-React puede mostrar una tabla de coeficientes globales, barras positivas y negativas de aportes locales, imputaciones y comparador A/B. Las barras deben llevar la unidad log-odds y distinguirse de la probabilidad. No presentar escenarios como intervenciones causales, garantías de helada o alertas oficiales. La aplicación es retrospectiva para Imata; zona horaria y latencia SENAMHI no confirmadas. Entradas manuales pueden ser físicamente incoherentes aunque cada campo sea válido.
+React muestra coeficientes globales, barras divergentes de aportes locales, imputaciones y reconstrucciones exactas. En V2 son visibles las 12 contribuciones logísticas en log-odds y las 21 de Ridge en °C; las tablas permanecen expandibles. El endpoint A/B se conserva por compatibilidad, pero el comparador se retiró del Laboratorio. No presentar escenarios como intervenciones causales, garantías de helada o alertas oficiales. La aplicación es retrospectiva para Imata; zona horaria y latencia SENAMHI no confirmadas. Entradas manuales pueden ser físicamente incoherentes aunque cada campo sea válido.

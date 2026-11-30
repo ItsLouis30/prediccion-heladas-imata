@@ -1,6 +1,6 @@
 # Frontend de Imata
 
-Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú). Integra la clasificación logística oficial y la regresión Ridge experimental en siete secciones, con XAI, comparación A/B, cuatro corridas y asistente contextual. **Todas las predicciones provienen de FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
+Aplicación web React + TypeScript para explorar las heladas de la estación SENAMHI IMATA (Arequipa, Perú). Integra la clasificación logística oficial y la regresión Ridge experimental en siete secciones, con XAI visual completo, cuatro corridas y asistente contextual. **Todas las predicciones provienen de FastAPI**; el navegador nunca lee el CSV ni los artefactos `.joblib`.
 
 > Inferencia retrospectiva con fines académicos sobre la siguiente fecha del CSV. No es una alerta meteorológica oficial ni un pronóstico en tiempo real.
 
@@ -44,7 +44,7 @@ URL base del backend, **sin** `/api/v1` ni barra final. Plantilla en [.env.examp
 |---|---|---|---|
 | `/` | Inicio | Hero, ficha de la estación, problemática con cifras citadas (INEI/SENAMHI), capacidades, resumen del test final y flujo del sistema. | `health`, `stations`, `model/metrics` |
 | `/historica` | Predicción histórica | Fecha de emisión, ambas salidas, intervalos, XAI local, asistente y observaciones; 21 características disponibles en detalle. | `v2/multimodel/historical`, `v2/assistant`, `v1/observations` |
-| `/laboratorio` | Laboratorio interactivo | 21 entradas con deslizador y número, derivados legítimos, imputación visible, ambos modelos, XAI y A/B. | `v2/multimodel/features`, `v2/assistant` |
+| `/laboratorio` | Laboratorio interactivo | 21 entradas con deslizador y número, derivados legítimos, imputación visible, ambos modelos y XAI completo. | `v2/multimodel/features`, `v2/assistant` |
 | `/corridas` | Corridas experimentales | Cuatro casos reales pretest con OOF guardado separado de la inferencia serializada; edición y carga en laboratorio. | `v2/multimodel/historical`, `v2/multimodel/features`, `v2/assistant` |
 | `/explicabilidad` | Explicabilidad | Coeficientes globales de ambos modelos y aportes locales en log-odds y °C. | `v1/explain/global`, `v2/ridge/global` |
 | `/evaluacion` | Evaluación | Test independiente del clasificador separado de validación pretest Ridge; tablas por fold y baselines. | `v1/model/metrics`, `v1/model/comparison` |
@@ -107,7 +107,7 @@ $env:PW_CHANNEL='msedge'; npm run test:e2e   # usa Edge/Chrome instalado; sin la
 ```
 
 - **Vitest (35 pruebas):** cubre contratos, interpretación V2, 21 entradas, derivaciones legítimas, límites físicos, navegación y limpieza de chat al cambiar de contexto.
-- **Playwright (escritorio y móvil):** contra FastAPI real; recorre las siete secciones, sincronización de deslizador y número, laboratorio, A/B, chat de respaldo, cuatro corridas y consulta histórica. Las capturas están en `reports/figures/v2_final_ui/`. La preferencia de movimiento reducido también se verifica.
+- **Playwright (escritorio y móvil):** contra FastAPI real; recorre las siete secciones, sincronización de deslizador y número, laboratorio, ambos gráficos XAI, chat de respaldo, cuatro corridas y consulta histórica. Las capturas están en `reports/figures/v2_final_ui/`. La preferencia de movimiento reducido también se verifica.
 
 ## Limitaciones conocidas
 

@@ -31,6 +31,10 @@ it("envía 21 características solo al confirmar y conserva faltantes explícito
   expect(calls.some((call) => call.path === "/multimodel/features")).toBe(false);
   await user.click(screen.getByRole("button", { name: "Analizar ambos modelos" }));
   expect(await screen.findByText(/Probabilidad estimada de helada/)).toBeInTheDocument();
+  expect(await screen.findByRole("img", { name: "Doce contribuciones de la regresión logística" }, { timeout: 8000 })).toBeInTheDocument();
+  expect(await screen.findByRole("img", { name: "Veintiuna contribuciones de Ridge" }, { timeout: 8000 })).toBeInTheDocument();
+  expect(screen.queryByText("Comparación histórica")).not.toBeInTheDocument();
+  expect(screen.queryByText(/Comparación A\/B/)).not.toBeInTheDocument();
   const sent = calls.find((call) => call.path === "/multimodel/features")!.body as Record<string, number | null>;
   expect(Object.keys(sent)).toHaveLength(21);
   expect(sent.tmin_t).toBe(-3.5);

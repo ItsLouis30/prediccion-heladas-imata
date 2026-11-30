@@ -122,18 +122,24 @@ class MultimodelApiTests(unittest.TestCase):
     def test_assistant_structured_provider_contract_and_invalid_output_fallback(self):
         body = {name: None for name in RIDGE_FEATURES}
         payload = {"mode": "features", "features": body, "question": "Explica este caso", "history": []}
-        valid = {"answer": "La probabilidad y la temperatura se interpretan por separado.",
-                 "recommendations": ["Revisa el intervalo empírico y las variables imputadas."],
-                 "evidence_fields": ["probability", "temperature", "interval"]}
+        result = self.client.post("/api/v2/multimodel/features", json=body).json()
+        logistic_top = max(result["logistic"]["features"], key=lambda row: abs(row["contribution_log_odds"]))
+        ridge_top = max(result["ridge"]["features"], key=lambda row: abs(row["contribution_c"]))
+        valid = {"answer": f"En esta simulación manual, la probabilidad es {100 * result['logistic']['frost_probability']:.1f} % y Ridge estima {result['ridge']['prediction_c']:.2f} °C; destacan {logistic_top['name']} con {logistic_top['contribution_log_odds']:.2f} log-odds y {ridge_top['name']} con {ridge_top['contribution_c']:.2f} °C.",
+                 "recommendations": [f"Revisa el intervalo de {result['ridge']['lower_c']:.2f} a {result['ridge']['upper_c']:.2f} °C y las variables imputadas."],
+                 "evidence_fields": ["probability", "temperature", "interval", "observation"]}
         with patch.dict(os.environ, {"GEMINI_API_KEY": "clave_solo_de_prueba"}), patch("google.genai.Client") as client:
             client.return_value.interactions.create.return_value.output_text = json.dumps(valid)
             response = self.client.post("/api/v2/assistant", json=payload)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()["provider_status"], "gemini")
+            self.assertNotIn("observation", response.json()["evidence_fields"])
             kwargs = client.return_value.interactions.create.call_args.kwargs
             self.assertEqual(kwargs["response_format"]["mime_type"], "application/json")
             self.assertLessEqual(kwargs["timeout"], 8)
             self.assertNotIn("clave_solo_de_prueba", kwargs["input"])
+            self.assertIn("meteorological_inputs", kwargs["input"])
+            self.assertIn("nunca lo traduzcas como 'cresta'", kwargs["input"])
             client.return_value.interactions.create.return_value.output_text = '{"answer":"Dato inventado 99", "recommendations":[], "evidence_fields":[]}'
             fallback = self.client.post("/api/v2/assistant", json={**payload, "question": "Otra pregunta"})
             self.assertEqual(fallback.status_code, 200, fallback.text)

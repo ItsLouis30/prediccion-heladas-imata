@@ -14,8 +14,9 @@ export interface ContributionDatum {
 
 interface ContributionChartProps {
   data: ContributionDatum[];
-  /** Texto del eje y la ayuda: siempre en log-odds. */
+  /** Texto del eje, unidad mostrada en tooltip y etiquetas semánticas. */
   unitLabel?: string;
+  valueUnit?: string;
   positiveLabel?: string;
   negativeLabel?: string;
   ariaLabel: string;
@@ -26,16 +27,17 @@ interface TipProps {
   payload?: Array<{ payload: ContributionDatum }>;
   positiveLabel: string;
   negativeLabel: string;
+  valueUnit: string;
 }
 
-function ContributionTooltip({ active, payload, positiveLabel, negativeLabel }: TipProps) {
+function ContributionTooltip({ active, payload, positiveLabel, negativeLabel, valueUnit }: TipProps) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
     <div className="rounded-xl border border-line bg-white px-3 py-2 text-xs shadow-lg">
       <p className="font-semibold text-ink">{featureLabel(d.name)}</p>
       <p className="mt-0.5 tabular text-ink-soft">
-        {formatSigned(d.value, 3)} log-odds · {d.value > 0 ? positiveLabel : d.value < 0 ? negativeLabel : "neutral"}
+        {formatSigned(d.value, 3)} {valueUnit} · {d.value > 0 ? positiveLabel : d.value < 0 ? negativeLabel : "neutral"}
       </p>
       {d.detail && <p className="mt-0.5 text-ink-muted">{d.detail}</p>}
     </div>
@@ -71,6 +73,7 @@ function ValueLabel(props: { x?: number | string; y?: number | string; width?: n
 export function ContributionChart({
   data,
   unitLabel = "Aporte al logit (log-odds)",
+  valueUnit = "log-odds",
   positiveLabel = "favorece helada",
   negativeLabel = "desfavorece helada",
   ariaLabel,
@@ -82,7 +85,7 @@ export function ContributionChart({
   const domain = [-limit, limit];
 
   return (
-    <figure aria-label={ariaLabel}>
+    <figure role="img" aria-label={ariaLabel}>
       <div style={{ height: sorted.length * 34 + 48 }} className="w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={sorted} layout="vertical" margin={{ top: 4, right: 56, bottom: 20, left: 4 }} barCategoryGap={6}>
@@ -108,7 +111,7 @@ export function ContributionChart({
             <ReferenceLine x={0} stroke="#0F2747" strokeOpacity={0.55} />
             <Tooltip
               cursor={{ fill: "#EAF4FF", opacity: 0.6 }}
-              content={<ContributionTooltip positiveLabel={positiveLabel} negativeLabel={negativeLabel} />}
+              content={<ContributionTooltip positiveLabel={positiveLabel} negativeLabel={negativeLabel} valueUnit={valueUnit} />}
             />
             <Bar
               dataKey="value"
